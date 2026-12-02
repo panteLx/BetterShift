@@ -302,6 +302,10 @@ function HomeContent() {
   // Navigation keeps the selection inside the visible period
   const handleDateChange = (date: Date) => {
     setCurrentDate(date);
+    if (viewMode === "day") {
+      selectDay(date);
+      return;
+    }
     if (viewMode === "week") {
       if (!isSameWeek(selectedDay, date, { weekStartsOn: 1 })) {
         const now = new Date();
@@ -320,7 +324,7 @@ function HomeContent() {
 
   const handleViewModeChange = (mode: CalendarViewMode) => {
     // Week anchors on the focused day; leaving week re-anchors on it when the two drifted apart
-    if (!isSameMonth(selectedDay, currentDate) || mode === "week") setCurrentDate(selectedDay);
+    if (!isSameMonth(selectedDay, currentDate) || mode === "week" || mode === "day") setCurrentDate(selectedDay);
     setViewMode(mode);
   };
 

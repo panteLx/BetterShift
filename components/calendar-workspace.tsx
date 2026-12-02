@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { startOfMonth, startOfWeek } from "date-fns";
+import { startOfMonth, startOfWeek , isSameDay} from "date-fns";
 import { RefreshCw, WifiOff } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -269,7 +269,36 @@ export function CalendarWorkspace({
         onDayContextMenu={canAddNote ? onDayContextMenu : undefined}
         scrollTarget={scrollTarget}
       />
-    ) : viewMode === "week" ? (
+    ) : viewMode === "day" ? (
+        <div className="mx-[18px] mt-3.5 flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-surface-panel p-4">
+          <div className="mb-3 flex items-center justify-between border-b border-line pb-2.5">
+            <div className="text-[15px] font-semibold text-fg-strong">
+              {formatPeriodCaption(selectedDay, "day", locale)}
+            </div>
+            <div className="text-[12px] text-fg-tertiary">
+              {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).length} shifts
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
+            {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).map((shift) => (
+              <button
+                key={shift.id}
+                type="button"
+                onClick={() => onDayClick(selectedDay)}
+                className="flex items-center justify-between rounded-lg border border-line bg-background px-3.5 py-2.5 text-left transition-colors hover:border-accent"
+              >
+                <span className="font-medium text-fg-strong">{shift.title || "Shift"}</span>
+                {shift.notes && <span className="ml-3 truncate text-[12px] text-fg-secondary">{shift.notes}</span>}
+              </button>
+            ))}
+            {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).length === 0 && (
+              <div className="flex flex-1 items-center justify-center text-[13px] text-fg-tertiary">
+                No shifts scheduled for this day
+              </div>
+            )}
+          </div>
+        </div>
+      ) : viewMode === "week" ? (
       <WeekGrid
         variant={variant}
         days={calendarDays}
