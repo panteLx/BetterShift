@@ -1,66 +1,79 @@
 import { NextRequest, NextResponse } from "next/server";
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { announcements, user as userTable } from "@/lib/db/schema";
+import { announcements, calendars, user as userTable } from "@/lib/db/schema";
 import {
   getValidatedAdminUser,
   isErrorResponse,
-  type AdminUser,
 } from "@/lib/auth/admin-helpers";
 import { canManageSystemSettings } from "@/lib/auth/admin";
-import { sanitizeAnnouncementInput } from "@/lib/announcements";
+import {
+  canCreateAnnouncementForCalendar,
+  listOwnedCalendars,
+  sanitizeAnnouncementInput,
+} from "@/lib/announcements";
 import { rateLimit } from "@/lib/rate-limiter";
 import { logAdminAction, type AdminAnnouncementCreatedMetadata } from "@/lib/audit-log";
 
-/**
- * Admin Announcements API
- *
- * GET  /api/admin/announcements  -- every row, including disabled and expired
- * POST /api/admin/announcements
- *
- * Permission: Admin or Superadmin (canManageSystemSettings)
- */
-/** Timestamps defaulted by SQLite are "YYYY-MM-DD HH:MM:SS" text in UTC; app-written ones are unix seconds. */
 function toDate(value: unknown): Date {
-  if (typeof value === "number") return new Date(value * 1000);
+  if (value instanceof Date) return value;
+  if (typeof value === "number") {
+    return new Date(value > 1e12 ? value : value * 1000);
+  }
   if (typeof value === "string") {
-    if (/^\d+$/.test(value)) return new Date(Number(value) * 1000);
+    if (/^\d+$/.test(value)) {
+      const num = Number(value);
+      return new Date(num > 1e12 ? num : num * 1000);
+    }
     const utc = new Date(`${value.replace(" ", "T")}Z`);
     return isNaN(utc.getTime()) ? new Date(value) : utc;
   }
   return new Date();
 }
 
-// Same column can hold either shape (see toDate above); normalise to seconds
-// here too so ORDER BY reflects actual time rather than SQLite's storage-class
-// ordering (INTEGER before TEXT), which would otherwise separate the two.
-const createdAtEpoch = sql`case when typeof(${announcements.createdAt}) = 'text' then cast(strftime('%s', ${announcements.createdAt}) as integer) else ${announcements.createdAt} end`;
-
-export type AnnouncementAccess =
-  | { error: NextResponse; currentUser?: undefined }
-  | { error?: undefined; currentUser: AdminUser };
-
-export async function requireAnnouncementAccess(
-  request: NextRequest
-): Promise<AnnouncementAccess> {
-  const currentUser = await getValidatedAdminUser(request);
-  if (isErrorResponse(currentUser)) {
-    return { error: currentUser };
-  }
-  if (!canManageSystemSettings(currentUser)) {
-    return { error: NextResponse.json({ error: "Admin access required" }, { status: 403 }) };
-  }
-  return { currentUser };
-}
+const createdAtEpoch = sql<number>`case when typeof(${announcements.createdAt}) = 'text' then cast(strftime('%s', ${announcements.createdAt}) as integer) else ${announcements.createdAt} end`;
 
 export async function GET(request: NextRequest) {
-  const access = await requireAnnouncementAccess(request);
-  if (access.error) return access.error;
+  const currentUser = await getValidatedAdminUser(request);
+  if (isErrorResponse(currentUser)) return currentUser;
+
+  const isGlobalAdmin = canManageSystemSettings(currentUser);
+  const ownedCalendars = isGlobalAdmin ? [] : await listOwnedCalendars(currentUser.id);
+
+  if (!isGlobalAdmin && ownedCalendars.length === 0) {
+    return NextResponse.json({ error: "Admin or calendar owner access required" }, { status: 403 });
+  }
+
+  const { searchParams } = new URL(request.url);
+  const calendarId = searchParams.get("calendarId");
+  const scope = searchParams.get("scope");
+
+  const conditions = [];
+
+  if (!isGlobalAdmin) {
+    const ownedIds = ownedCalendars.map((c) => c.id);
+    if (calendarId) {
+      if (!ownedIds.includes(calendarId)) {
+        return NextResponse.json({ announcements: [] });
+      }
+      conditions.push(eq(announcements.calendarId, calendarId));
+    } else {
+      conditions.push(inArray(announcements.calendarId, ownedIds));
+    }
+  } else {
+    if (scope === "global") {
+      conditions.push(isNull(announcements.calendarId));
+    } else if (calendarId) {
+      conditions.push(eq(announcements.calendarId, calendarId));
+    }
+  }
 
   try {
     const rows = await db
       .select({
         id: announcements.id,
+        calendarId: announcements.calendarId,
+        calendarName: calendars.name,
         title: announcements.title,
         body: announcements.body,
         tone: announcements.tone,
@@ -73,7 +86,9 @@ export async function GET(request: NextRequest) {
         createdByName: userTable.name,
       })
       .from(announcements)
+      .leftJoin(calendars, eq(announcements.calendarId, calendars.id))
       .leftJoin(userTable, eq(announcements.createdBy, userTable.id))
+      .where(conditions.length > 0 ? and(...conditions) : undefined)
       .orderBy(desc(createdAtEpoch));
 
     const items = rows.map((row) => ({ ...row, createdAt: toDate(row.createdAt) }));
@@ -86,17 +101,31 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const access = await requireAnnouncementAccess(request);
-  if (access.error) return access.error;
-  const currentUser = access.currentUser;
+  const currentUser = await getValidatedAdminUser(request);
+  if (isErrorResponse(currentUser)) return currentUser;
 
   const rateLimitResponse = rateLimit(request, currentUser.id, "admin-announcement-mutations");
   if (rateLimitResponse) return rateLimitResponse;
 
+  let rawBody: unknown;
   try {
-    const parsed = sanitizeAnnouncementInput(await request.json());
-    if (!parsed.ok) {
-      return NextResponse.json({ error: parsed.error }, { status: 400 });
+    rawBody = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
+  }
+
+  const parsed = sanitizeAnnouncementInput(rawBody);
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: 400 });
+  }
+
+  try {
+    const permission = await canCreateAnnouncementForCalendar(
+      currentUser,
+      parsed.value.calendarId
+    );
+    if (!permission.allowed) {
+      return NextResponse.json({ error: permission.error }, { status: permission.status });
     }
 
     const [created] = await db
@@ -123,7 +152,10 @@ export async function POST(request: NextRequest) {
       request,
     });
 
-    return NextResponse.json({ announcement: created }, { status: 201 });
+    return NextResponse.json(
+      { announcement: { ...created, createdAt: toDate(created.createdAt) } },
+      { status: 201 }
+    );
   } catch (err) {
     console.error("Failed to create announcement:", err);
     return NextResponse.json({ error: "Failed to create announcement" }, { status: 500 });
