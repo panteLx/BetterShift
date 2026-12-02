@@ -297,3 +297,55 @@ export async function getActiveCalendarAnnouncements(
     )
     .orderBy(desc(announcements.createdAt));
 }
+
+export const ANNOUNCEMENT_PLACEMENTS = ["auth", "dashboard"] as const;
+export type AnnouncementPlacement = (typeof ANNOUNCEMENT_PLACEMENTS)[number];
+
+export async function getVisibleAnnouncements(
+  placement: AnnouncementPlacement,
+  activeCalendarId?: string | null
+) {
+  const now = new Date();
+  const placementFilter =
+    placement === "auth"
+      ? eq(announcements.showOnAuth, true)
+      : eq(announcements.showOnDashboard, true);
+
+  const scopeFilter =
+    placement === "auth"
+      ? isNull(announcements.calendarId)
+      : activeCalendarId
+        ? or(
+            eq(announcements.calendarId, activeCalendarId),
+            isNull(announcements.calendarId)
+          )
+        : isNull(announcements.calendarId);
+
+  return db
+    .select()
+    .from(announcements)
+    .where(
+      and(
+        eq(announcements.enabled, true),
+        placementFilter,
+        scopeFilter,
+        or(isNull(announcements.startsAt), lte(announcements.startsAt, now)),
+        or(isNull(announcements.endsAt), gt(announcements.endsAt, now))
+      )
+    )
+    .orderBy(desc(announcements.createdAt));
+}
+
+export interface PublicAnnouncement {
+  id: string;
+  calendarId: string | null;
+  title: string;
+  body: string | null;
+  tone: AnnouncementTone;
+  showOnAuth: boolean;
+  showOnDashboard: boolean;
+  enabled: boolean;
+  startsAt: Date | string | null;
+  endsAt: Date | string | null;
+  createdAt?: Date | string | null;
+}

@@ -161,3 +161,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Failed to create announcement" }, { status: 500 });
   }
 }
+
+export async function requireAnnouncementAccess(request: NextRequest) {
+  const currentUser = await getValidatedAdminUser(request);
+  if (isErrorResponse(currentUser)) {
+    return { error: currentUser, currentUser: null as never };
+  }
+  return { error: null, currentUser };
+}

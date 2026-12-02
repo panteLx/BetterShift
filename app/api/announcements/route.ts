@@ -9,7 +9,7 @@ import { rateLimit } from "@/lib/rate-limiter";
 /**
  * Public Announcements API
  *
- * GET /api/announcements?placement=auth|dashboard
+ * GET /api/announcements?placement=auth|dashboard[&calendarId=...]
  *
  * No session required -- the auth pages call it while logged out. Returns only
  * announcements visible right now; the browser never decides visibility.
@@ -23,8 +23,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Invalid placement" }, { status: 400 });
   }
 
+  const calendarId = request.nextUrl.searchParams.get("calendarId") || undefined;
+
   try {
-    const announcements = await getVisibleAnnouncements(placement as AnnouncementPlacement);
+    const announcements = await getVisibleAnnouncements(
+      placement as AnnouncementPlacement,
+      calendarId
+    );
     return NextResponse.json({ announcements });
   } catch (error) {
     console.error("Failed to load announcements:", error);

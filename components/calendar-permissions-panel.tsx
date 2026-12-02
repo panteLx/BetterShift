@@ -8,6 +8,7 @@ import { PanelBody, PanelFooter } from "@/components/panel-dialog";
 import { SegmentedControl } from "@/components/segmented-control";
 import { InfoNote, SectionLabel, ToggleRow } from "@/components/form-kit";
 import { PermissionBundleEditor } from "@/components/permission-bundle-editor";
+import { CalendarAnnouncementsSection } from "@/components/calendar-announcements-section";
 import { PermissionAssignments } from "@/components/permission-bundle-assignments";
 import { AccessLinkCreated } from "@/components/calendar-token-form";
 import { useBundleDisplayName } from "@/components/permission-bundle-picker";
@@ -17,7 +18,7 @@ import { usePermissionLinkForm } from "@/hooks/usePermissionLinkForm";
 import { useAuthFeatures } from "@/hooks/useAuthFeatures";
 import { useReportDirty } from "@/hooks/useDirtyState";
 
-type PermissionsTab = "groups" | "assignments";
+type PermissionsTab = "groups" | "assignments" | "announcements";
 
 interface PermissionsPanelProps {
   calendarId: string;
@@ -100,6 +101,9 @@ export function PermissionsPanel({ calendarId, onClose, onDirtyChange }: Permiss
   const tabs: { value: PermissionsTab; label: string }[] = [
     { value: "groups", label: t("permissionBundles.tabGroups") },
     { value: "assignments", label: t("permissionBundles.tabAssignments") },
+    ...(canManageSettings
+      ? [{ value: "announcements" as const, label: "Announcements" }]
+      : []),
   ];
 
   return (
@@ -146,6 +150,10 @@ export function PermissionsPanel({ calendarId, onClose, onDirtyChange }: Permiss
               )}
             </section>
           </>
+        )}
+
+        {tab === "announcements" && canManageSettings && (
+          <CalendarAnnouncementsSection calendarId={calendarId} />
         )}
 
         {tab === "assignments" && (
