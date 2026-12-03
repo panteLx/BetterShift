@@ -11,6 +11,7 @@ import { MonthGrid } from "@/components/month-grid";
 import { WeekGrid } from "@/components/week-grid";
 import { ListSort, ShiftListView } from "@/components/shift-list-view";
 import { DayInspector, DayActions, DayViewModel } from "@/components/day-inspector";
+import { ShiftDetailRow } from "@/components/day-detail";
 import { MobileDayFooter, MobileDaySheet, MobileStatsSheet } from "@/components/mobile-day-sheet";
 import { MobilePresetBar, StampDock, orderStampPresets } from "@/components/stamp-dock";
 import { AnnouncementBanners } from "@/components/announcement-banners";
@@ -281,15 +282,17 @@ export function CalendarWorkspace({
           </div>
           <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
             {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).map((shift) => (
-              <button
+              <ShiftDetailRow
                 key={shift.id}
-                type="button"
-                onClick={() => onDayClick(selectedDay)}
-                className="flex items-center justify-between rounded-lg border border-line bg-background px-3.5 py-2.5 text-left transition-colors hover:border-accent"
-              >
-                <span className="font-medium text-fg-strong">{shift.title || "Shift"}</span>
-                {shift.notes && <span className="ml-3 truncate text-[12px] text-fg-secondary">{shift.notes}</span>}
-              </button>
+                shift={shift}
+                fullTitle
+                expanded
+                canEdit={model.canEditShift(shift)}
+                canDelete={model.canDeleteShift(shift)}
+                actions="menu"
+                onEdit={actions.onEditShift}
+                onDelete={actions.onDeleteShift}
+              />
             ))}
             {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).length === 0 && (
               <div className="flex flex-1 items-center justify-center text-[13px] text-fg-tertiary">
