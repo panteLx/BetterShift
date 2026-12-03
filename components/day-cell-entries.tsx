@@ -1,5 +1,7 @@
 "use client";
 
+import { useViewSettings } from "@/hooks/useViewSettings";
+
 import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { CalendarClock, RefreshCw, Split, StickyNote, UserPlus } from "lucide-react";
@@ -17,7 +19,7 @@ import {
   formatTimeRange,
   shiftVars,
 } from "@/lib/shift-display";
-import { cn } from "@/lib/utils";
+import { cn, getUserInitials } from "@/lib/utils";
 import { useCalendars } from "@/hooks/useCalendars";
 import { useAuthFeatures } from "@/hooks/useAuthFeatures";
 import { useAuth } from "@/hooks/useAuth";
@@ -142,6 +144,7 @@ export function signupBadgeLabel(shift: ShiftWithCalendar, enabled: boolean): st
 /** Compact "N" / "N/capacity" badge. */
 export function SignupBadge({ shift, enabled }: { shift: ShiftWithCalendar; enabled: boolean }) {
   const t = useTranslations();
+  const { personal } = useViewSettings();
   const text = signupBadgeLabel(shift, enabled);
   if (text === null) return null;
   const capacity = shift.signupCapacity ?? null;
@@ -149,6 +152,33 @@ export function SignupBadge({ shift, enabled }: { shift: ShiftWithCalendar; enab
     capacity != null
       ? formatSignupCapacityLabel(t, shift.signups?.length ?? 0, capacity)
       : null;
+  const signups = shift.signups ?? [];
+  if (personal.showFullNames && signups.length > 0) {
+    const fullNames = signups
+      .map((person) => person.name?.trim() || getUserInitials({ name: person.name }))
+      .filter(Boolean);
+    const firstNames = signups.map((person) => {
+      const raw = person.name?.trim();
+      return raw ? raw.split(/\s+/)[0] : getUserInitials({ name: person.name });
+    });
+    const displayNames =
+      firstNames.length <= 2
+        ? firstNames.join(", ")
+        : `${firstNames[0]} +${firstNames.length - 1}`;
+    const tooltipText = label?.text
+      ? `${fullNames.join(", ")} (${label.text})`
+      : fullNames.join(", ");
+
+    return (
+      <span
+        className="max-w-[130px] shrink-0 truncate rounded-[4px] bg-surface-sunken/80 px-1.5 py-0.5 text-[10px] font-medium leading-4 text-fg-primary"
+        title={tooltipText}
+      >
+        {displayNames}
+      </span>
+    );
+  }
+
   return (
     <span
       className={cn(
