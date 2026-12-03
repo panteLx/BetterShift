@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { startOfMonth, startOfWeek } from "date-fns";
+import { startOfMonth, startOfWeek , isSameDay} from "date-fns";
 import { RefreshCw, WifiOff } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { MonthGrid } from "@/components/month-grid";
 import { WeekGrid } from "@/components/week-grid";
 import { ListSort, ShiftListView } from "@/components/shift-list-view";
 import { DayInspector, DayActions, DayViewModel } from "@/components/day-inspector";
+import { ShiftDetailRow } from "@/components/day-detail";
 import { MobileDayFooter, MobileDaySheet, MobileStatsSheet } from "@/components/mobile-day-sheet";
 import { MobilePresetBar, StampDock, orderStampPresets } from "@/components/stamp-dock";
 import { AnnouncementBanners } from "@/components/announcement-banners";
@@ -269,7 +270,38 @@ export function CalendarWorkspace({
         onDayContextMenu={canAddNote ? onDayContextMenu : undefined}
         scrollTarget={scrollTarget}
       />
-    ) : viewMode === "week" ? (
+    ) : viewMode === "day" ? (
+        <div className="mx-[18px] mt-3.5 flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-surface-panel p-4">
+          <div className="mb-3 flex items-center justify-between border-b border-line pb-2.5">
+            <div className="text-[15px] font-semibold text-fg-strong">
+              {formatPeriodCaption(selectedDay, "day", locale)}
+            </div>
+            <div className="text-[12px] text-fg-tertiary">
+              {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).length} shifts
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
+            {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).map((shift) => (
+              <ShiftDetailRow
+                key={shift.id}
+                shift={shift}
+                fullTitle
+                expanded
+                canEdit={model.canEditShift(shift)}
+                canDelete={model.canDeleteShift(shift)}
+                actions="menu"
+                onEdit={actions.onEditShift}
+                onDelete={actions.onDeleteShift}
+              />
+            ))}
+            {visibleShifts.filter((s) => isSameDay(s.date ? new Date(s.date) : new Date(0), selectedDay)).length === 0 && (
+              <div className="flex flex-1 items-center justify-center text-[13px] text-fg-tertiary">
+                No shifts scheduled for this day
+              </div>
+            )}
+          </div>
+        </div>
+      ) : viewMode === "week" ? (
       <WeekGrid
         variant={variant}
         days={calendarDays}
@@ -313,7 +345,7 @@ export function CalendarWorkspace({
         {header}
         <div className="flex min-h-0 flex-1">
           <main className="relative flex min-w-0 flex-1 flex-col pb-[18px]">
-            <AnnouncementBanners placement="dashboard" className="px-[18px] pt-3.5" />
+            <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-[18px] pt-3.5" />
             {hasBanner && <div className="flex flex-col gap-2 px-[18px] pt-3.5">{banners}</div>}
             <div className={isOnline ? "contents" : "contents [&>div]:opacity-60"}>{surface}</div>
             {stampingEnabled && (
@@ -336,7 +368,7 @@ export function CalendarWorkspace({
       {header}
       {/* In list mode the list brings its own scroller, so <main> must not scroll too */}
       <main className={cn("flex min-h-0 flex-1 flex-col", viewMode !== "list" && "overflow-y-auto")}>
-        <AnnouncementBanners placement="dashboard" className="px-3 pt-3" />
+        <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-3 pt-3" />
         {hasBanner && <div className="flex flex-col gap-2 px-3 pt-3">{banners}</div>}
         <div className="flex items-center gap-2 px-3.5 pb-[9px] pt-3">
           <h1 className="min-w-0 flex-1 truncate text-[19px] font-semibold tracking-[-0.015em] text-fg-strong">

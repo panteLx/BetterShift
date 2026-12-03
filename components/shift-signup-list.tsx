@@ -1,5 +1,8 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { useViewSettings } from "@/hooks/useViewSettings";
+
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Trash2, UserPlus } from "lucide-react";
@@ -48,6 +51,7 @@ export function ShiftSignupList({
   onPendingUserIdsChange,
 }: ShiftSignupListProps) {
   const t = useTranslations();
+  const { personal, updatePersonal } = useViewSettings();
   const { user: currentUser } = useAuth();
   const { canManageOwn, canManageOthers, signupsEnabled } = useShiftSignupPermission(calendarId);
   const live = useShiftSignups(shiftId);
@@ -136,6 +140,34 @@ export function ShiftSignupList({
           />
         </Field>
       )}
+
+      <div className="flex items-center justify-between gap-3 rounded-[11px] border border-control px-3 py-2.5">
+        <div className="min-w-0">
+          <p className="text-[13px] font-medium text-fg-primary">
+            Show full names
+          </p>
+          <p className="text-[12px] text-fg-tertiary">
+            Display full staff names instead of initials in Day and Week views.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={personal.showFullNames}
+          onClick={() => updatePersonal({ showFullNames: !personal.showFullNames })}
+          className={cn(
+            "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors",
+            personal.showFullNames ? "bg-brand" : "bg-surface-sunken"
+          )}
+        >
+          <span
+            className={cn(
+              "pointer-events-none inline-block size-4 rounded-full bg-white shadow-sm transition-transform",
+              personal.showFullNames ? "translate-x-4" : "translate-x-0"
+            )}
+          />
+        </button>
+      </div>
 
       {signupUsers.length === 0 && (
         <p className="rounded-[11px] border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">

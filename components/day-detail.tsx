@@ -1,5 +1,7 @@
 "use client";
 
+import { useViewSettings } from "@/hooks/useViewSettings";
+
 import { useLocale, useTranslations } from "next-intl";
 import { format } from "date-fns";
 import {
@@ -38,11 +40,14 @@ import { useCustomFields } from "@/hooks/useCustomFields";
 function ShiftSignupBadge({
   shift,
   signupsEnabled,
+  expanded = false,
 }: {
   shift: ShiftWithCalendar;
   signupsEnabled: boolean;
+  expanded?: boolean;
 }) {
   const t = useTranslations();
+  const { personal } = useViewSettings();
   const signups = shift.signups ?? [];
   const capacity = shift.signupCapacity ?? null;
   if (!signupsEnabled || (signups.length === 0 && capacity == null)) return null;
@@ -54,19 +59,53 @@ function ShiftSignupBadge({
       ? formatSignupCapacityLabel(t, signups.length, capacity).text
       : undefined;
 
+  if (personal.showFullNames) {
+    return (
+      <div className="flex flex-wrap items-center justify-end gap-1.5" title={tooltip}>
+        {visible.map((person) => (
+          <span
+            key={person.id}
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-sunken px-2.5 py-1 text-xs font-medium text-fg-primary"
+          >
+            <Avatar className="size-5 border border-surface-card">
+              {person.image && <AvatarImage src={person.image} alt="" />}
+              <AvatarFallback className="bg-surface-card text-[10px] font-semibold text-fg-secondary">
+                {getUserInitials({ name: person.name })}
+              </AvatarFallback>
+            </Avatar>
+            <span className="whitespace-nowrap">
+              {person.name || getUserInitials({ name: person.name })}
+            </span>
+          </span>
+        ))}
+        {overflow > 0 && (
+          <span
+            className="inline-flex items-center rounded-full border border-line bg-surface-sunken px-2 py-1 text-xs font-semibold text-fg-secondary"
+            aria-label={t("shiftSignup.andMore", { count: overflow })}
+          >
+            +{overflow}
+          </span>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="flex shrink-0 items-center -space-x-1.5" title={tooltip}>
       {visible.map((person) => (
-        <Avatar key={person.id} className="size-5 border border-surface-card">
+        <Avatar key={person.id} className={cn(expanded ? "size-7" : "size-5", "border border-surface-card")}>
           {person.image && <AvatarImage src={person.image} alt="" />}
-          <AvatarFallback className="bg-surface-sunken text-[9px] font-semibold text-fg-secondary">
+          <AvatarFallback className={cn("bg-surface-sunken font-semibold text-fg-secondary", expanded ? "text-xs" : "text-[9px]")}>
             {getUserInitials({ name: person.name })}
           </AvatarFallback>
         </Avatar>
       ))}
       {overflow > 0 && (
         <span
-          className="flex size-5 items-center justify-center rounded-full border border-surface-card bg-surface-sunken text-[9px] font-semibold text-fg-secondary"
+          className={cn(
+            "flex items-center justify-center rounded-full border border-surface-card bg-surface-sunken font-semibold text-fg-secondary",
+            expanded ? "size-7 text-xs" : "size-5 text-[9px]"
+          )}
           aria-label={t("shiftSignup.andMore", { count: overflow })}
         >
           +{overflow}
@@ -116,6 +155,7 @@ interface ShiftDetailRowProps {
   /** What a click on the row itself does; defaults to `onEdit`, which the menu always keeps */
   onOpen?: (shift: ShiftWithCalendar) => void;
   onDelete: (shift: ShiftWithCalendar) => void;
+  expanded?: boolean;
 }
 
 export function ShiftDetailRow({
@@ -127,6 +167,7 @@ export function ShiftDetailRow({
   onEdit,
   onOpen,
   onDelete,
+  expanded = false,
 }: ShiftDetailRowProps) {
   const t = useTranslations();
   const locale = useLocale();
@@ -143,10 +184,10 @@ export function ShiftDetailRow({
   return (
     <div
       onClick={() => (onOpen ?? onEdit)(shift)}
-      className="flex cursor-pointer items-center gap-[11px] rounded-lg border border-line bg-surface-card px-3 py-[11px] transition-colors hover:bg-surface-panel"
+      className={cn("flex cursor-pointer items-center gap-[11px] rounded-lg border border-line bg-surface-card px-3 transition-colors hover:bg-surface-panel", expanded ? "py-3.5" : "py-[11px]")}
     >
       <span
-        className="shift-rail h-[34px] w-1 shrink-0 rounded-full"
+        className={cn("shift-rail w-1 shrink-0 rounded-full", expanded ? "h-[42px]" : "h-[34px]")}
         style={shiftVars(shift.color)}
       />
       <div className="min-w-0 flex-1">
@@ -167,7 +208,7 @@ export function ShiftDetailRow({
           variant="detail"
         />
       </div>
-      <ShiftSignupBadge shift={shift} signupsEnabled={signupsEnabled} />
+      <ShiftSignupBadge shift={shift} signupsEnabled={signupsEnabled} expanded={expanded} />
       <QuickSignupButton shift={shift} />
       {synced && (
         <span
@@ -253,7 +294,7 @@ export function ShiftDetailRow({
               </button>
             )}
           </div>
-        ))}
+    ))}
     </div>
   );
 }

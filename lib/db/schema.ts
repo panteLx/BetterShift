@@ -561,35 +561,44 @@ export const calendarNotes = sqliteTable("calendar_notes", {
     .default(sql`CURRENT_TIMESTAMP`),
 });
 
-export const announcements = sqliteTable("announcements", {
-  id: text("id")
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  title: text("title").notNull(),
-  body: text("body"),
-  tone: text("tone", { enum: ["info", "warning", "danger"] })
-    .notNull()
-    .default("info"),
-  showOnAuth: integer("show_on_auth", { mode: "boolean" }).notNull().default(true),
-  showOnDashboard: integer("show_on_dashboard", { mode: "boolean" })
-    .notNull()
-    .default(true),
-  enabled: integer("enabled", { mode: "boolean" }).notNull().default(true),
-  // Both null means the enabled flag alone decides visibility.
-  startsAt: integer("starts_at", { mode: "timestamp" }),
-  endsAt: integer("ends_at", { mode: "timestamp" }),
-  // null = no known creator, see calendarNotes.createdBy above.
-  createdBy: text("created_by").references(() => user.id, {
-    onDelete: "set null",
-  }),
-  createdAt: integer("created_at", { mode: "timestamp" })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP`),
-  updatedAt: integer("updated_at", { mode: "timestamp" })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP`)
-    .$onUpdate(() => new Date()),
-});
+export const announcements = sqliteTable(
+  "announcements",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    calendarId: text("calendar_id").references(() => calendars.id, {
+      onDelete: "cascade",
+    }),
+    title: text("title").notNull(),
+    body: text("body"),
+    tone: text("tone", { enum: ["info", "warning", "danger"] })
+      .notNull()
+      .default("info"),
+    showOnAuth: integer("show_on_auth", { mode: "boolean" })
+      .notNull()
+      .default(true),
+    showOnDashboard: integer("show_on_dashboard", { mode: "boolean" })
+      .notNull()
+      .default(true),
+    enabled: integer("enabled", { mode: "boolean" }).notNull().default(true),
+    // Both null means the enabled flag alone decides visibility.
+    startsAt: integer("starts_at", { mode: "timestamp" }),
+    endsAt: integer("ends_at", { mode: "timestamp" }),
+    // null = no known creator, see calendarNotes.createdBy above.
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP`),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP`)
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [index("announcements_calendarId_idx").on(table.calendarId)]
+);
 
 export const syncLogs = sqliteTable("sync_logs", {
   id: text("id")
@@ -745,6 +754,9 @@ export const shiftSignups = sqliteTable(
 
 export type Calendar = typeof calendars.$inferSelect;
 export type NewCalendar = typeof calendars.$inferInsert;
+
+export type Announcement = typeof announcements.$inferSelect;
+export type NewAnnouncement = typeof announcements.$inferInsert;
 
 export type CalendarAccessToken = typeof calendarAccessTokens.$inferSelect;
 export type NewCalendarAccessToken = typeof calendarAccessTokens.$inferInsert;
@@ -978,6 +990,10 @@ export const auditLogsRelations = relations(auditLogs, ({ one }) => ({
 }));
 
 export const announcementsRelations = relations(announcements, ({ one }) => ({
+  calendar: one(calendars, {
+    fields: [announcements.calendarId],
+    references: [calendars.id],
+  }),
   createdByUser: one(user, {
     fields: [announcements.createdBy],
     references: [user.id],

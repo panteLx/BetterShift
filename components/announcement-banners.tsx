@@ -34,13 +34,15 @@ function readDismissed(): string[] {
 
 export function AnnouncementBanners({
   placement,
+  calendarId,
   className,
 }: {
   placement: AnnouncementPlacement;
+  calendarId?: string | null;
   className?: string;
 }) {
   const t = useTranslations();
-  const announcements = useAnnouncements(placement);
+  const announcements = useAnnouncements(placement, calendarId);
   const [dismissed, setDismissed] = useState<string[]>([]);
   // Storage is only read after mount: reading during render would make the
   // server and the first client render disagree.
@@ -72,7 +74,7 @@ export function AnnouncementBanners({
         <StatusBanner
           key={announcement.id}
           tone={announcement.tone}
-          icon={TONE_ICONS[announcement.tone]}
+          icon={TONE_ICONS[(announcement.tone as keyof typeof TONE_ICONS) ?? "info"]}
           title={announcement.title}
           action={
             <button

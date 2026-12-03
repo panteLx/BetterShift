@@ -23,6 +23,8 @@ async function throwIfFailed(response: Response) {
 }
 
 export interface AdminAnnouncement {
+  calendarId?: string | null;
+  calendarName?: string | null;
   id: string;
   title: string;
   body: string | null;

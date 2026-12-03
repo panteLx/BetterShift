@@ -62,6 +62,13 @@ export function AnnouncementTable({
                 </span>
                 <Pill>{t(`admin.announcements.status${STATUS_SUFFIX[status]}`)}</Pill>
                 <Pill>{t(`admin.announcements.tone${TONE_SUFFIX[announcement.tone]}`)}</Pill>
+                <Pill>
+                  {announcement.calendarId
+                    ? announcement.calendarName
+                      ? `Calendar: ${announcement.calendarName}`
+                      : "Calendar"
+                    : "Global"}
+                </Pill>
               </div>
               {announcement.body && (
                 <p className="mt-0.5 line-clamp-2 text-[12.5px] text-fg-secondary">

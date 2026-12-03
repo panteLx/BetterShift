@@ -854,7 +854,11 @@
     "note": "Notiz",
     "event": "Event",
     "eventCount": "{count, plural, one {# Event} other {# Events}}",
-    "statsSheetDescription": "Schichten, Stunden und freie Tage für Woche, Monat oder Jahr"
+    "statsSheetDescription": "Schichten, Stunden und freie Tage für Woche, Monat oder Jahr",
+    "viewDay": "Tag",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "weekdaysOnly": "Werktage"
   },
   "calendarCompare": {
     "title": "Vergleich",

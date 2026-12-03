@@ -232,6 +232,13 @@
       "when": 1790165253212,
       "tag": "0032_heavy_wolfsbane",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1796236369654,
+      "tag": "0033_faithful_robin_chapel",
+      "breakpoints": true
     }
   ]
 }

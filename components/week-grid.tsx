@@ -8,6 +8,7 @@ import { CalendarNote, ExternalSync } from "@/lib/db/schema";
 import { formatDateToLocal } from "@/lib/date-utils";
 import { DayLayoutOptions } from "@/lib/shift-display";
 import { cn } from "@/lib/utils";
+import { useHideWeekends } from "@/hooks/useHideWeekends";
 import {
   DayContent,
   EventChip,
@@ -60,6 +61,7 @@ export function WeekGrid({
   onDayContextMenu,
   swipeHandlers,
 }: WeekGridProps) {
+  const [hideWeekends] = useHideWeekends();
   const t = useTranslations();
   const locale = useLocale();
   const signupsEnabled = useSignupsEnabled();
@@ -124,17 +126,18 @@ export function WeekGrid({
     content.events.length === 0 &&
     content.notes.length === 0;
 
+  const visibleDays = hideWeekends ? days.filter((d) => d.getDay() !== 0 && d.getDay() !== 6) : days;
   return (
     <div
       onTouchStart={swipeHandlers?.onTouchStart}
       onTouchEnd={swipeHandlers?.onTouchEnd}
       className={cn(
         desktop
-          ? "mx-[18px] mt-3.5 grid min-h-0 flex-1 grid-cols-7 gap-px border-y border-line bg-line-grid"
+          ? cn("mx-[18px] mt-3.5 grid min-h-0 flex-1 gap-px border-y border-line bg-line-grid", hideWeekends ? "grid-cols-5" : "grid-cols-7")
           : "flex flex-col px-2"
       )}
     >
-      {days.map((day) => {
+      {visibleDays.map((day) => {
         const key = formatDateToLocal(day);
         const content = contents.get(key)!;
         const today = isToday(day);
