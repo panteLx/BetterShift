@@ -854,7 +854,11 @@
     "note": "Nota",
     "event": "Evento",
     "eventCount": "{count, plural, one {# evento} other {# eventi}}",
-    "statsSheetDescription": "Turni, ore e giorni liberi per settimana, mese o anno"
+    "statsSheetDescription": "Turni, ore e giorni liberi per settimana, mese o anno",
+    "viewDay": "Giorno",
+    "previousDay": "Giorno precedente",
+    "nextDay": "Giorno successivo",
+    "weekdaysOnly": "Feriali"
   },
   "calendarCompare": {
     "title": "Confronto",

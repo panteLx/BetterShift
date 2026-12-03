@@ -854,7 +854,11 @@
     "note": "Note",
     "event": "Event",
     "eventCount": "{count, plural, one {# event} other {# events}}",
-    "statsSheetDescription": "Shifts, hours and free days for the week, month or year"
+    "statsSheetDescription": "Shifts, hours and free days for the week, month or year",
+    "viewDay": "Day",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "weekdaysOnly": "Weekdays"
   },
   "calendarCompare": {
     "title": "Compare",

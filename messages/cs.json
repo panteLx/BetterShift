@@ -854,7 +854,11 @@
     "note": "Poznámka",
     "event": "Událost",
     "eventCount": "{count, plural, one {# událost} few {# události} other {# událostí}}",
-    "statsSheetDescription": "Směny, hodiny a volné dny za týden, měsíc nebo rok"
+    "statsSheetDescription": "Směny, hodiny a volné dny za týden, měsíc nebo rok",
+    "viewDay": "Den",
+    "previousDay": "Předchozí den",
+    "nextDay": "Další den",
+    "weekdaysOnly": "Pracovní dny"
   },
   "calendarCompare": {
     "title": "Porovnání",

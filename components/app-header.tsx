@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { addMonths, addWeeks, getISOWeek } from "date-fns";
+import { addMonths, addWeeks, getISOWeek , addDays} from "date-fns";
 import {
   Bell,
   CalendarDays,
@@ -22,6 +22,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useAuthFeatures } from "@/hooks/useAuthFeatures";
 import { useVersionUpdateCheck } from "@/hooks/useVersionUpdate";
 import { CalendarViewMode } from "@/hooks/useCalendarViewMode";
+import { useHideWeekends } from "@/hooks/useHideWeekends";
 import { formatPeriodCaption, PeriodStep } from "@/lib/date-utils";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ interface AppHeaderProps {
 }
 
 export function stepDate(date: Date, step: PeriodStep, direction: 1 | -1): Date {
+  if (step === "day") return addDays(date, direction);
   return step === "week" ? addWeeks(date, direction) : addMonths(date, direction);
 }
 
@@ -95,7 +97,7 @@ export function MonthArrows({
         type="button"
         className={stepClass}
         onClick={() => onDateChange(stepDate(currentDate, step, -1))}
-        aria-label={step === "week" ? t("calendarView.previousWeek") : t("calendarView.previousMonth")}
+        aria-label={step === "day" ? t("calendarView.previousDay") : step === "week" ? t("calendarView.previousWeek") : t("calendarView.previousMonth")}
       >
         <ChevronLeft className="size-[18px]" />
       </button>
@@ -104,7 +106,7 @@ export function MonthArrows({
         type="button"
         className={stepClass}
         onClick={() => onDateChange(stepDate(currentDate, step, 1))}
-        aria-label={step === "week" ? t("calendarView.nextWeek") : t("calendarView.nextMonth")}
+        aria-label={step === "day" ? t("calendarView.nextDay") : step === "week" ? t("calendarView.nextWeek") : t("calendarView.nextMonth")}
       >
         <ChevronRight className="size-[18px]" />
       </button>
@@ -303,6 +305,8 @@ export function AppHeader({
     </>
   );
 
+  const [hideWeekends, , toggleHideWeekends] = useHideWeekends();
+
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-line bg-background">
@@ -320,11 +324,24 @@ export function AppHeader({
           <MonthStepper
             currentDate={currentDate}
             onDateChange={onDateChange}
-            step={viewMode === "week" ? "week" : "month"}
+            step={viewMode === "day" ? "day" : viewMode === "week" ? "week" : "month"}
           />
-          {viewMode && onViewModeChange && (
-            <ViewModeSwitcher value={viewMode} onChange={onViewModeChange} variant="text" />
-          )}
+          {viewMode && onViewModeChange && (<>
+              <button
+                type="button"
+                aria-pressed={hideWeekends}
+                onClick={toggleHideWeekends}
+                className={cn(
+                  "h-9 shrink-0 rounded-lg border px-3 text-[13px] font-medium transition-colors",
+                  hideWeekends
+                    ? "border-accent bg-accent/15 text-accent"
+                    : "border-line text-fg-secondary hover:bg-surface-panel"
+                )}
+              >
+                {t("calendarView.weekdaysOnly")}
+              </button>
+              <ViewModeSwitcher value={viewMode} onChange={onViewModeChange} variant="text" />
+            </>)}
           <div className="flex-1" />
           {showUpdate && (
             <UpdatePill

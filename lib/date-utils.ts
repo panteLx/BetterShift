@@ -37,7 +37,7 @@ export function formatLongDate(
   return formatter.format(date);
 }
 
-export type PeriodStep = "month" | "week";
+export type PeriodStep = "month" | "week" | "day";
 
 const weekRangeFormatters = new Map<string, Intl.DateTimeFormat>();
 
@@ -64,6 +64,7 @@ export function formatPeriodCaption(
   { compact = false }: { compact?: boolean } = {}
 ): string {
   if (step === "month") return format(date, "LLLL yyyy", { locale: getDateLocale(locale) });
+  if (step === "day") return format(date, compact ? "EEE, d MMM" : "EEEE, d MMMM yyyy", { locale: getDateLocale(locale) });
   const start = startOfWeek(date, { weekStartsOn: 1 });
   const end = endOfWeek(date, { weekStartsOn: 1 });
   // Compact drops the year while the whole week lies in the current one

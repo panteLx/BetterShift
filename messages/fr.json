@@ -854,7 +854,11 @@
     "note": "Note",
     "event": "Événement",
     "eventCount": "{count, plural, one {# événement} other {# événements}}",
-    "statsSheetDescription": "Services, heures et jours libres pour la semaine, le mois ou l'année"
+    "statsSheetDescription": "Services, heures et jours libres pour la semaine, le mois ou l'année",
+    "viewDay": "Jour",
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "weekdaysOnly": "Semaine"
   },
   "calendarCompare": {
     "title": "Comparer",

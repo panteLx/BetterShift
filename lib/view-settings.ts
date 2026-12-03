@@ -21,6 +21,7 @@ export interface PersonalViewSettings extends CalendarViewSettings {
   onlyMyShifts: boolean;
   /** Month cells wrap a long shift title onto a second line instead of cutting it */
   wrapShiftTitles: boolean;
+  showFullNames: boolean;
 }
 
 export const SHIFTS_PER_DAY_MAX = 3;
@@ -49,6 +50,7 @@ export const DEFAULT_PERSONAL_VIEW_SETTINGS: PersonalViewSettings = {
   showStampBar: true,
   onlyMyShifts: false,
   wrapShiftTitles: false,
+  showFullNames: false,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -112,6 +114,10 @@ export function sanitizePersonalViewSettings(input: unknown): PersonalViewSettin
       src.wrapShiftTitles,
       DEFAULT_PERSONAL_VIEW_SETTINGS.wrapShiftTitles
     ),
+    showFullNames: sanitizeBoolean(
+      src.showFullNames,
+      DEFAULT_PERSONAL_VIEW_SETTINGS.showFullNames
+    ),
   };
 }
 
@@ -136,5 +142,6 @@ export function resolveViewSettings(
     showStampBar: personal.showStampBar,
     onlyMyShifts: personal.onlyMyShifts,
     wrapShiftTitles: personal.wrapShiftTitles,
+    showFullNames: personal.showFullNames,
   };
 }
