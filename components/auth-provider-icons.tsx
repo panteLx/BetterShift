@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-// Monochrome brand marks from simple-icons (CC0); lucide's brand icons are deprecated.
+// Monochrome brand marks from simple-icons (CC0); lucide ships no brand icons.
 type IconProps = SVGProps<SVGSVGElement>;
 
 function BrandIcon({ d, ...props }: IconProps & { d: string }) {

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowUpCircle, CalendarDays, Coffee, Github, Heart } from "lucide-react";
+import { ArrowUpCircle, CalendarDays, Coffee, Heart } from "lucide-react";
+import { GitHubIcon } from "@/components/auth-provider-icons";
 import { PanelBody, PanelDialog } from "@/components/panel-dialog";
 import { SegmentedControl } from "@/components/segmented-control";
 import { ChangelogPanel } from "@/components/changelog-dialog";
@@ -44,7 +45,7 @@ function InfoTabContent() {
             aria-label="GitHub"
             className="flex size-8 shrink-0 items-center justify-center rounded-lg text-fg-tertiary transition-colors hover:bg-surface-sunken hover:text-fg-secondary"
           >
-            <Github className="size-[18px]" />
+            <GitHubIcon className="size-[18px]" />
           </a>
         )}
       </div>
