@@ -44,6 +44,10 @@ updates:
       - dependency-name: "typescript"
         versions:
           - ">= 7.0.0"
+      # Types follow the runtime major, which is bumped by hand (.nvmrc + Dockerfile).
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
 
   # GitHub Actions workflows (root)
   - package-ecosystem: "github-actions"
@@ -66,3 +70,8 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # Node majors are upgraded deliberately, together with .nvmrc.
+      - dependency-name: "node"
+        update-types:
+          - "version-update:semver-major"
