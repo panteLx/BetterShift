@@ -30,7 +30,7 @@ Recommended defaults for a newly created calendar:
 | **Read** | View shifts, notes & events, and statistics; sign up for shifts with open slots |
 | **Contribute** | Everything in Read, plus: create shifts, stamp presets, create presets, edit/delete shifts, presets, and notes/events you created yourself |
 | **Manage** | Everything in Contribute, plus: edit/delete shifts, presets, and notes/events created by anyone, and sign up other people |
-| **Admin** | Everything in Manage, plus: manage external calendar sync, delete sync log entries, manage shares, manage guest access & links, manage calendar settings, and manage custom fields |
+| **Admin** | Everything in Manage, plus: manage external calendar sync, delete sync log entries, manage shares, manage guest access & links, manage calendar settings, manage custom fields, and manage announcements |
 
 These are only a starting point. Every capability can be added to or removed from any bundle, including the four starter ones — there's nothing special about them once edited, aside from the translated name.
 
@@ -69,6 +69,7 @@ The bundle editor groups capabilities by area:
 - Manage guest access — control public access and share links, and edit any bundle's contents
 - Manage calendar settings — change the calendar's name, color, and other calendar-wide settings
 - Manage custom fields — define, edit, and delete the calendar's custom fields
+- Manage announcements — create, edit, enable/disable, and delete the calendar's own announcement banners
 
 ### Editing your own vs. anyone's entries
 
@@ -78,7 +79,7 @@ One rule to keep in mind: an entry with no known creator — imported legacy dat
 
 ### Capabilities that can never reach a guest or a link
 
-Six capabilities can never be granted through guest access or a share link, no matter what an owner ticks into the bundle used there:
+Seven capabilities can never be granted through guest access or a share link, no matter what an owner ticks into the bundle used there:
 
 - Manage shares
 - Manage guest access
@@ -86,10 +87,11 @@ Six capabilities can never be granted through guest access or a share link, no m
 - Manage external sync
 - Delete sync logs
 - Manage custom fields
+- Manage announcements
 
 The bundle picker shown when assigning guest access or a link only offers bundles that don't contain any of these. If you try to add one of them to a bundle that's already assigned to guest access or a link, saving the change is rejected and you're told which assignment is blocking it. This lockout is enforced again on the server independently of what a bundle claims to contain, so it holds even for bundles edited or reassigned later — a guest or link can never end up with administrative or sync-management capabilities by any path.
 
-Manage custom fields ships only in the Admin bundle's seed for newly created calendars; it is not added to any existing calendar's bundles on upgrade, so an owner who wants contributors to manage custom fields must tick it into a bundle explicitly.
+Manage custom fields and manage announcements ship only in the Admin bundle's seed for newly created calendars; they are not added to any existing calendar's bundles on upgrade, so an owner who wants contributors to use them must tick them into a bundle explicitly.
 
 ### Read access is enforced everywhere
 

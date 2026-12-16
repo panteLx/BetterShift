@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Megaphone, OctagonAlert, TriangleAlert, X } from "lucide-react";
 import { StatusBanner } from "@/components/status-banner";
 import { useAnnouncements } from "@/hooks/useAnnouncements";
+import { useCalendarAnnouncements } from "@/hooks/useCalendarAnnouncements";
 import type { AnnouncementPlacement, AnnouncementTone } from "@/lib/announcements";
 import { cn, readStorage, writeStorage } from "@/lib/utils";
 
@@ -34,13 +35,18 @@ function readDismissed(): string[] {
 
 export function AnnouncementBanners({
   placement,
+  calendarId,
   className,
 }: {
   placement: AnnouncementPlacement;
+  /** When set, that calendar's own announcements follow the instance ones. */
+  calendarId?: string | null;
   className?: string;
 }) {
   const t = useTranslations();
-  const announcements = useAnnouncements(placement);
+  const instanceAnnouncements = useAnnouncements(placement);
+  const calendarAnnouncements = useCalendarAnnouncements(calendarId);
+  const announcements = [...instanceAnnouncements, ...calendarAnnouncements];
   const [dismissed, setDismissed] = useState<string[]>([]);
   // Storage is only read after mount: reading during render would make the
   // server and the first client render disagree.

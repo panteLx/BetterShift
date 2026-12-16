@@ -37,6 +37,7 @@ export const CAPABILITIES = [
   "manageGuestAccess",
   "manageCalendarSettings",
   "manageCustomFields",
+  "manageAnnouncements",
 ] as const;
 
 export type Capability = (typeof CAPABILITIES)[number];
@@ -78,6 +79,7 @@ export const CAPABILITY_GROUPS: ReadonlyArray<{
       "manageGuestAccess",
       "manageCalendarSettings",
       "manageCustomFields",
+      "manageAnnouncements",
     ],
   },
 ];
@@ -100,6 +102,7 @@ const GUEST_INELIGIBLE: ReadonlySet<Capability> = new Set([
   "manageExternalSync",
   "deleteSyncLogs",
   "manageCustomFields",
+  "manageAnnouncements",
 ]);
 
 export function isGuestEligible(capabilities: readonly Capability[]): boolean {
@@ -257,6 +260,7 @@ const ADMIN_BASE: Capability[] = [
   "manageGuestAccess",
   "manageCalendarSettings",
   "manageCustomFields",
+  "manageAnnouncements",
 ];
 
 /**
