@@ -1369,5 +1369,9 @@
   },
   "announcements": {
     "dismiss": "Masquer l'annonce"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Impossible d'enregistrer l'annonce",
+    "deleteFailed": "Impossible de supprimer l'annonce"
   }
 }

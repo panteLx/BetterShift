@@ -1369,5 +1369,9 @@
   },
   "announcements": {
     "dismiss": "Ankündigung ausblenden"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Ankündigung konnte nicht gespeichert werden",
+    "deleteFailed": "Ankündigung konnte nicht gelöscht werden"
   }
 }

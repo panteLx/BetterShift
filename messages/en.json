@@ -1369,5 +1369,9 @@
   },
   "announcements": {
     "dismiss": "Dismiss announcement"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Could not save the announcement",
+    "deleteFailed": "Could not delete the announcement"
   }
 }

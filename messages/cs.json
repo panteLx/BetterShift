@@ -1369,5 +1369,9 @@
   },
   "announcements": {
     "dismiss": "Skrýt oznámení"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Oznámení se nepodařilo uložit",
+    "deleteFailed": "Oznámení se nepodařilo smazat"
   }
 }
