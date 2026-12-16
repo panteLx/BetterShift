@@ -1372,6 +1372,10 @@
   },
   "calendarAnnouncements": {
     "saveFailed": "Oznámení se nepodařilo uložit",
-    "deleteFailed": "Oznámení se nepodařilo smazat"
+    "deleteFailed": "Oznámení se nepodařilo smazat",
+    "title": "Oznámení",
+    "description": "Upozornění zobrazená pouze v tomto kalendáři",
+    "empty": "Pro tento kalendář zatím nejsou žádná oznámení",
+    "addButton": "Přidat oznámení"
   }
 }

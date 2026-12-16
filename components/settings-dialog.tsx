@@ -6,6 +6,7 @@ import {
   ArrowDownUp,
   Layers,
   ListChecks,
+  Megaphone,
   Palette,
   SlidersHorizontal,
   TriangleAlert,
@@ -21,6 +22,7 @@ import { ImportExportPanel } from "@/components/import-export-panel";
 import { CalendarViewPanel, ViewSettingsState } from "@/components/view-settings-sheet";
 import { PresetsPanel } from "@/components/preset-manage-sheet";
 import { CustomFieldsPanel } from "@/components/custom-fields-panel";
+import { CalendarAnnouncementsPanel } from "@/components/calendar-announcements-panel";
 import { PermissionsPanel } from "@/components/calendar-permissions-panel";
 import { isUsableToken } from "@/components/calendar-token-list";
 import { useCalendars } from "@/hooks/useCalendars";
@@ -39,7 +41,8 @@ export type SettingsSection =
   | "permissions"
   | "importExport"
   | "view"
-  | "customFields";
+  | "customFields"
+  | "announcements";
 
 export interface SettingsItem {
   id: SettingsSection;
@@ -212,6 +215,13 @@ export function useCalendarSettings(calendarId: string | null) {
       title: t("customFields.title"),
       description: t("customFields.description"),
     });
+  if (permission.can("manageAnnouncements"))
+    items.push({
+      id: "announcements",
+      icon: Megaphone,
+      title: t("calendarAnnouncements.title"),
+      description: t("calendarAnnouncements.description"),
+    });
   // S2: the panel is worth opening with either capability — it self-gates each
   // section (manageShares for people, manageGuestAccess for guest/links).
   if (isAuthEnabled && canOpenPermissions)
@@ -312,6 +322,8 @@ export function CalendarSettingsPanel({
       );
     case "customFields":
       return <CustomFieldsPanel calendarId={calendarId} onDirtyChange={onDirtyChange} />;
+    case "announcements":
+      return <CalendarAnnouncementsPanel calendarId={calendarId} onDirtyChange={onDirtyChange} />;
   }
 }
 

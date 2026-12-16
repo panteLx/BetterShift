@@ -1372,6 +1372,10 @@
   },
   "calendarAnnouncements": {
     "saveFailed": "Impossibile salvare l'annuncio",
-    "deleteFailed": "Impossibile eliminare l'annuncio"
+    "deleteFailed": "Impossibile eliminare l'annuncio",
+    "title": "Annunci",
+    "description": "Avvisi mostrati solo in questo calendario",
+    "empty": "Ancora nessun annuncio per questo calendario",
+    "addButton": "Aggiungi annuncio"
   }
 }

@@ -1372,6 +1372,10 @@
   },
   "calendarAnnouncements": {
     "saveFailed": "Ankündigung konnte nicht gespeichert werden",
-    "deleteFailed": "Ankündigung konnte nicht gelöscht werden"
+    "deleteFailed": "Ankündigung konnte nicht gelöscht werden",
+    "title": "Ankündigungen",
+    "description": "Hinweise, die nur in diesem Kalender angezeigt werden",
+    "empty": "Noch keine Ankündigungen für diesen Kalender",
+    "addButton": "Ankündigung hinzufügen"
   }
 }

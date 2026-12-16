@@ -1372,6 +1372,10 @@
   },
   "calendarAnnouncements": {
     "saveFailed": "No se pudo guardar el anuncio",
-    "deleteFailed": "No se pudo eliminar el anuncio"
+    "deleteFailed": "No se pudo eliminar el anuncio",
+    "title": "Anuncios",
+    "description": "Avisos que solo se muestran en este calendario",
+    "empty": "Aún no hay anuncios para este calendario",
+    "addButton": "Añadir anuncio"
   }
 }

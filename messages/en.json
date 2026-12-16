@@ -1372,6 +1372,10 @@
   },
   "calendarAnnouncements": {
     "saveFailed": "Could not save the announcement",
-    "deleteFailed": "Could not delete the announcement"
+    "deleteFailed": "Could not delete the announcement",
+    "title": "Announcements",
+    "description": "Notices shown only in this calendar",
+    "empty": "No announcements for this calendar yet",
+    "addButton": "Add announcement"
   }
 }
