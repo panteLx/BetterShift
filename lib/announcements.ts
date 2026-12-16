@@ -1,6 +1,6 @@
 import { and, desc, eq, gt, isNull, lte, or } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { announcements } from "@/lib/db/schema";
+import { announcements, calendarAnnouncements } from "@/lib/db/schema";
 import {
   ANNOUNCEMENT_PLACEMENTS,
   ANNOUNCEMENT_TONES,
@@ -64,14 +64,14 @@ function parseTimestamp(value: unknown): Date | null | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-export function sanitizeAnnouncementInput(
-  raw: unknown
-): { ok: true; value: AnnouncementInput } | { ok: false; error: AnnouncementInputError } {
-  if (typeof raw !== "object" || raw === null) {
-    return { ok: false, error: "INVALID_BODY_PAYLOAD" };
-  }
-  const input = raw as Record<string, unknown>;
+export type CalendarAnnouncementInput = Omit<AnnouncementInput, "showOnAuth" | "showOnDashboard">;
 
+type CoreInput = CalendarAnnouncementInput;
+
+/** Validation shared by instance and calendar announcements; placement is the caller's concern. */
+function sanitizeCore(
+  input: Record<string, unknown>
+): { ok: true; value: CoreInput } | { ok: false; error: AnnouncementInputError } {
   const title = typeof input.title === "string" ? input.title.trim() : "";
   if (!title) return { ok: false, error: "TITLE_REQUIRED" };
   if (title.length > TITLE_MAX_LENGTH) return { ok: false, error: "TITLE_TOO_LONG" };
@@ -85,12 +85,6 @@ export function sanitizeAnnouncementInput(
   }
   const tone = input.tone as AnnouncementTone;
 
-  const showOnAuth = input.showOnAuth === true;
-  const showOnDashboard = input.showOnDashboard === true;
-  // An announcement with neither placement can never be seen; that is a mistake,
-  // not a configuration.
-  if (!showOnAuth && !showOnDashboard) return { ok: false, error: "NO_PLACEMENT" };
-
   const enabled = input.enabled !== false;
 
   const startsAt = parseTimestamp(input.startsAt);
@@ -101,10 +95,42 @@ export function sanitizeAnnouncementInput(
     return { ok: false, error: "INVALID_WINDOW" };
   }
 
-  return {
-    ok: true,
-    value: { title, body, tone, showOnAuth, showOnDashboard, enabled, startsAt, endsAt },
-  };
+  return { ok: true, value: { title, body, tone, enabled, startsAt, endsAt } };
+}
+
+export function sanitizeAnnouncementInput(
+  raw: unknown
+): { ok: true; value: AnnouncementInput } | { ok: false; error: AnnouncementInputError } {
+  if (typeof raw !== "object" || raw === null) {
+    return { ok: false, error: "INVALID_BODY_PAYLOAD" };
+  }
+  const input = raw as Record<string, unknown>;
+
+  const core = sanitizeCore(input);
+  if (!core.ok) return core;
+
+  const showOnAuth = input.showOnAuth === true;
+  const showOnDashboard = input.showOnDashboard === true;
+  // An announcement with neither placement can never be seen; that is a mistake,
+  // not a configuration.
+  if (!showOnAuth && !showOnDashboard) return { ok: false, error: "NO_PLACEMENT" };
+
+  return { ok: true, value: { ...core.value, showOnAuth, showOnDashboard } };
+}
+
+export function sanitizeCalendarAnnouncementInput(
+  raw: unknown
+):
+  | { ok: true; value: CalendarAnnouncementInput }
+  | { ok: false; error: Exclude<AnnouncementInputError, "NO_PLACEMENT"> } {
+  if (typeof raw !== "object" || raw === null) {
+    return { ok: false, error: "INVALID_BODY_PAYLOAD" };
+  }
+  const core = sanitizeCore(raw as Record<string, unknown>);
+  if (!core.ok) {
+    return { ok: false, error: core.error as Exclude<AnnouncementInputError, "NO_PLACEMENT"> };
+  }
+  return core;
 }
 
 export async function getVisibleAnnouncements(
@@ -131,4 +157,28 @@ export async function getVisibleAnnouncements(
       )
     )
     .orderBy(desc(announcements.createdAt));
+}
+
+export async function getVisibleCalendarAnnouncements(
+  calendarId: string
+): Promise<PublicAnnouncement[]> {
+  const now = new Date();
+
+  return db
+    .select({
+      id: calendarAnnouncements.id,
+      title: calendarAnnouncements.title,
+      body: calendarAnnouncements.body,
+      tone: calendarAnnouncements.tone,
+    })
+    .from(calendarAnnouncements)
+    .where(
+      and(
+        eq(calendarAnnouncements.calendarId, calendarId),
+        eq(calendarAnnouncements.enabled, true),
+        or(isNull(calendarAnnouncements.startsAt), lte(calendarAnnouncements.startsAt, now)),
+        or(isNull(calendarAnnouncements.endsAt), gt(calendarAnnouncements.endsAt, now))
+      )
+    )
+    .orderBy(desc(calendarAnnouncements.createdAt));
 }

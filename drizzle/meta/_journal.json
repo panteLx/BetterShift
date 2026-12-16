@@ -232,6 +232,13 @@
       "when": 1790165253212,
       "tag": "0032_heavy_wolfsbane",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1797428048650,
+      "tag": "0033_tidy_black_bolt",
+      "breakpoints": true
     }
   ]
 }
