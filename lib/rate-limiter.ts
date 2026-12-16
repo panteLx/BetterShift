@@ -211,6 +211,17 @@ const config = {
       parseInt(process.env.RATE_LIMIT_CUSTOM_FIELD_MUTATIONS_WINDOW || "3600", 10) *
       1000, // 1 hour
   },
+  // Calendar announcement create/update/delete, keyed per calendar like
+  // customFieldMutations -- editing notices is occasional, never bulk.
+  calendarAnnouncementMutations: {
+    requests: parseInt(
+      process.env.RATE_LIMIT_CALENDAR_ANNOUNCEMENT_MUTATIONS_REQUESTS || "30",
+      10
+    ),
+    windowMs:
+      parseInt(process.env.RATE_LIMIT_CALENDAR_ANNOUNCEMENT_MUTATIONS_WINDOW || "3600", 10) *
+      1000, // 1 hour
+  },
   // Read-only, unauthenticated: every page load on /login and the dashboard hits
   // it, so the ceiling is high -- it exists to stop scraping loops, not traffic.
   announcements: {
@@ -266,6 +277,7 @@ const limitsByType = {
   "admin-calendar-mutations": config.adminCalendarMutations,
   "bundle-mutations": config.bundleMutations,
   "custom-field-mutations": config.customFieldMutations,
+  "calendar-announcement-mutations": config.calendarAnnouncementMutations,
   announcements: config.announcements,
   "admin-announcement-mutations": config.adminAnnouncementMutations,
   "telemetry-payload": config.telemetryPayload,
@@ -476,7 +488,8 @@ export function rateLimit(
     (type === "token-creation" ||
       type === "external-sync" ||
       type === "bundle-mutations" ||
-      type === "custom-field-mutations") &&
+      type === "custom-field-mutations" ||
+      type === "calendar-announcement-mutations") &&
     resourceId
   ) {
     identifier = `calendar:${resourceId}`;
