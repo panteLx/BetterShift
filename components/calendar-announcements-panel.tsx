@@ -58,12 +58,15 @@ const STATUS_TONE: Record<AnnouncementStatus, "success" | "brand" | "neutral"> =
 function AnnouncementRow({
   announcement,
   busy,
+  toggleDisabled,
   onToggle,
   onEdit,
   onDelete,
 }: {
   announcement: CalendarAnnouncement;
   busy: boolean;
+  /** The row being edited: its form holds `enabled`, so a row toggle would be undone by the next save. */
+  toggleDisabled: boolean;
   onToggle: (announcement: CalendarAnnouncement, enabled: boolean) => void;
   onEdit: (announcement: CalendarAnnouncement) => void;
   onDelete: (announcement: CalendarAnnouncement) => void;
@@ -92,7 +95,7 @@ function AnnouncementRow({
       <Switch
         checked={announcement.enabled}
         onCheckedChange={(enabled) => onToggle(announcement, enabled)}
-        disabled={busy}
+        disabled={busy || toggleDisabled}
         aria-label={t("admin.announcements.enabled")}
       />
       <RowIconButton
@@ -184,7 +187,9 @@ export function CalendarAnnouncementsPanel({
                 <AnnouncementRow
                   key={announcement.id}
                   announcement={announcement}
-                  busy={busyId === announcement.id}
+                  // Optimistic rows have no server id yet; PATCH/DELETE on them would 404.
+                  busy={busyId === announcement.id || announcement.id.startsWith("temp-")}
+                  toggleDisabled={form.open && form.editing?.id === announcement.id}
                   onToggle={handleToggle}
                   onEdit={form.startEdit}
                   onDelete={setDeleteTarget}
