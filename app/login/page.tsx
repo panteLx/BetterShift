@@ -80,6 +80,22 @@ export default function LoginPage() {
     }
   }, [isAuthEnabled, router]);
 
+  // Better Auth sends failed OAuth/OIDC callbacks back here as `?error=<code>`
+  const callbackError = searchParams.get("error");
+  useEffect(() => {
+    if (!callbackError) return;
+    console.error("OAuth callback error:", callbackError);
+    toast.error(
+      callbackError === "account_not_linked"
+        ? t("auth.accountNotLinked")
+        : t("auth.loginError")
+    );
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("error");
+    const query = params.toString();
+    router.replace(query ? `/login?${query}` : "/login");
+  }, [callbackError, searchParams, router, t]);
+
   if (!isAuthEnabled) {
     return null;
   }
@@ -180,6 +196,7 @@ export default function LoginPage() {
       const result = await signIn.social({
         provider,
         callbackURL: returnUrl,
+        errorCallbackURL: "/login",
       });
       // The client resolves with `{ error }` instead of throwing on a 4xx/5xx
       // (e.g. a misconfigured provider); on success it redirects the browser.
@@ -203,6 +220,7 @@ export default function LoginPage() {
       const result = await signIn.oauth2({
         providerId: "custom-oidc",
         callbackURL: returnUrl,
+        errorCallbackURL: "/login",
       });
       // Same as above: a wrong issuer URL or an unreachable provider comes back
       // as `{ error }`, which would otherwise leave the button silently stuck.

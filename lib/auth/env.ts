@@ -94,6 +94,9 @@ export const CUSTOM_OIDC_CLIENT_SECRET =
 export const CUSTOM_OIDC_SCOPES =
   process.env.CUSTOM_OIDC_SCOPES || "openid profile email";
 
+// PKCE is on by default; set CUSTOM_OIDC_PKCE=false for providers that reject it.
+export const CUSTOM_OIDC_PKCE = process.env.CUSTOM_OIDC_PKCE !== "false";
+
 // =============================================================================
 // Computed Values & Helper Functions
 // =============================================================================
