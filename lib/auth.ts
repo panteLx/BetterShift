@@ -18,6 +18,8 @@ import {
   CUSTOM_OIDC_CLIENT_SECRET,
   CUSTOM_OIDC_ISSUER,
   CUSTOM_OIDC_SCOPES,
+  CUSTOM_OIDC_PKCE,
+  CUSTOM_OIDC_TRUST_EMAIL,
   SESSION_MAX_AGE,
   SESSION_UPDATE_AGE,
   BETTER_AUTH_TRUSTED_ORIGINS,
@@ -92,6 +94,7 @@ export const auth = betterAuth({
                 clientId: CUSTOM_OIDC_CLIENT_ID,
                 clientSecret: CUSTOM_OIDC_CLIENT_SECRET!,
                 discoveryUrl: CUSTOM_OIDC_ISSUER!,
+                pkce: CUSTOM_OIDC_PKCE,
                 scopes: CUSTOM_OIDC_SCOPES?.split(" ") || [
                   "openid",
                   "profile",
@@ -103,6 +106,21 @@ export const auth = betterAuth({
       ],
     }),
   ],
+
+  // Account linking: an OIDC login whose email matches an existing local
+  // account is only linked if the provider is trusted, because local emails
+  // are never verified (no mail server). Opt-in via CUSTOM_OIDC_TRUST_EMAIL.
+  ...(CUSTOM_OIDC_ENABLED && CUSTOM_OIDC_TRUST_EMAIL
+    ? {
+        account: {
+          accountLinking: {
+            enabled: true,
+            trustedProviders: ["custom-oidc"],
+            requireLocalEmailVerified: false,
+          },
+        },
+      }
+    : {}),
 
   // Session configuration
   session: {

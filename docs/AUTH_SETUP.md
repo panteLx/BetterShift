@@ -152,6 +152,12 @@ CUSTOM_OIDC_ISSUER=https://sso.example.com/.well-known/openid-configuration
 
 # Scopes to request (space-separated)
 CUSTOM_OIDC_SCOPES=openid profile email
+
+# PKCE (default: true). Set to false only if your provider rejects it.
+CUSTOM_OIDC_PKCE=true
+
+# Link OIDC logins to existing local accounts with the same email (default: false)
+CUSTOM_OIDC_TRUST_EMAIL=false
 ```
 
 ### Callback URL
@@ -282,6 +288,20 @@ See `.env.example` (section "Reverse Proxy") for the full set of options.
 **Solution**: Verify the issuer URL ends with `/.well-known/openid-configuration` and is accessible from your server.
 
 The login page shows "Anmeldung fehlgeschlagen" (or the translated equivalent) when this happens; the cause is logged on the server as `ERROR [Better Auth]` and in the browser console. A frequent mistake is entering only the issuer base URL (`https://id.example.com`) instead of the full discovery URL. If the button does nothing and the server logs stay empty, check that `BETTER_AUTH_URL` matches the exact public URL you open BetterShift with.
+
+### OIDC Login Fails With `account_not_linked`
+
+**Problem**: A local account (e.g. the first admin or one created in the admin panel) already exists with the same email, and the OIDC login is rejected with `account_not_linked`.
+
+**Cause**: BetterShift has no mail server, so local emails are never verified, and an existing account is only linked to a new login method if its email is verified.
+
+**Solution**: Set `CUSTOM_OIDC_TRUST_EMAIL=true`. The next OIDC login with a matching email is then linked to the existing account. Only enable this if your provider verifies emails, otherwise someone could register a local account with a victim's email and take over that victim's later OIDC login.
+
+### PKCE Errors With the Provider
+
+**Problem**: Provider (e.g. Pocket ID) rejects the login because PKCE is required or not allowed.
+
+**Solution**: BetterShift sends PKCE by default, so keep PKCE enabled on the provider's client. If your provider cannot handle it, set `CUSTOM_OIDC_PKCE=false`.
 
 ### Session Not Persisting
 

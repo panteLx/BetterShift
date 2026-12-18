@@ -94,6 +94,15 @@ export const CUSTOM_OIDC_CLIENT_SECRET =
 export const CUSTOM_OIDC_SCOPES =
   process.env.CUSTOM_OIDC_SCOPES || "openid profile email";
 
+// PKCE is on by default; set CUSTOM_OIDC_PKCE=false for providers that reject it.
+export const CUSTOM_OIDC_PKCE = process.env.CUSTOM_OIDC_PKCE !== "false";
+
+// Opt-in: link an OIDC login to an existing local account with the same email
+// even though that local email was never verified (BetterShift has no mail
+// server, so local emails are never verified).
+export const CUSTOM_OIDC_TRUST_EMAIL =
+  process.env.CUSTOM_OIDC_TRUST_EMAIL === "true";
+
 // =============================================================================
 // Computed Values & Helper Functions
 // =============================================================================
