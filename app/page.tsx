@@ -358,6 +358,9 @@ function HomeContent() {
   // a pick made under another context reads as empty, so nothing needs resetting in an effect
   const rangeCtx = `${selectedCalendar}|${armedPresetIds.join(",")}|${rangeMode}`;
   const rangePick = rawPick.ctx === rangeCtx ? rawPick : { ctx: rangeCtx };
+  // Also drop the stale value, or it would reappear when the same context comes back
+  // (range mode toggled off and on, calendar A to B to A, preset disarmed and re-armed)
+  if (rawPick.ctx !== rangeCtx && (rawPick.start || rawPick.end)) setRawPick({ ctx: rangeCtx });
   const setRangePick = (next: { start?: string; end?: string }) => setRawPick({ ctx: rangeCtx, ...next });
   const clearRangePick = () => setRawPick({ ctx: rangeCtx });
 

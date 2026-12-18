@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { WEEKDAY_ORDER, MAX_RANGE_DATES } from "@/lib/shift-range";
+import { isTypingTarget } from "@/hooks/useStampShortcuts";
 
 const WEEKDAY_KEYS = [
   "sunday",
@@ -53,6 +54,9 @@ export function RangeStampBar({
     if (!pick.start) return;
     const handler = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      // Like the stamp shortcuts: a typing field or an open dialog/sheet owns Escape
+      if (isTypingTarget(event.target)) return;
+      if (document.querySelector("[role='dialog'][data-state='open']")) return;
       event.stopImmediatePropagation();
       onCancel();
     };
