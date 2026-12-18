@@ -5,11 +5,13 @@ import { ShiftWithCalendar } from "@/lib/types";
 import { ShiftPreset } from "@/lib/db/schema";
 import { formatDateToLocal, toLocalDate } from "@/lib/date-utils";
 import type { TimeRange } from "@/lib/time-ranges";
+import type { BulkShiftsInput, BulkShiftsResult } from "@/hooks/useShifts";
 
 interface UseShiftActionsProps {
   shifts: ShiftWithCalendar[];
   presets: (ShiftPreset & { segments?: TimeRange[] })[];
   createShift: (data: ShiftFormData) => Promise<ShiftWithCalendar>;
+  createShiftsBulk: (input: BulkShiftsInput) => Promise<BulkShiftsResult>;
   deleteShift: (id: string) => Promise<void>;
   onStatsRefresh?: () => void;
 }
@@ -18,6 +20,7 @@ export function useShiftActions({
   shifts,
   presets,
   createShift,
+  createShiftsBulk,
   deleteShift,
 }: UseShiftActionsProps) {
   const [togglingDates, setTogglingDates] = useState<Set<string>>(new Set());
@@ -114,8 +117,24 @@ export function useShiftActions({
     [shifts, presets, createShift, deleteShift]
   );
 
+  /** Stamps the presets onto every given day in one request; true on success (the hook toasts the outcome). */
+  const handleAddRange = useCallback(
+    async (presetIds: string[], dates: string[]): Promise<boolean> => {
+      if (presetIds.length === 0 || dates.length === 0) return false;
+      try {
+        await createShiftsBulk({ presetIds, dates });
+        return true;
+      } catch {
+        // The mutation already showed an error toast
+        return false;
+      }
+    },
+    [createShiftsBulk]
+  );
+
   return {
     togglingDates,
+    handleAddRange,
     handleShiftSubmit,
     handleDeleteShift,
     handleAddShift,

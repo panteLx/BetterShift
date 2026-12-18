@@ -77,6 +77,7 @@ function HomeContent() {
     loading: shiftsLoading,
     hasLoadedOnce: shiftsLoadedOnce,
     createShift: createShiftHook,
+    createShiftsBulk: createShiftsBulkHook,
     deleteShift: deleteShiftHook,
     updateShift: updateShiftHook,
     refetchShifts,
@@ -202,6 +203,7 @@ function HomeContent() {
     shifts,
     presets,
     createShift: createShiftHook,
+    createShiftsBulk: createShiftsBulkHook,
     deleteShift: deleteShiftHook,
   });
 
