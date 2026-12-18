@@ -8,6 +8,7 @@ import { ShiftWithCalendar } from "@/lib/types";
 import { CalendarNote, ExternalSync } from "@/lib/db/schema";
 import { formatDateToLocal } from "@/lib/date-utils";
 import { DayLayoutOptions, shiftVars } from "@/lib/shift-display";
+import { isDayInRange, type RangeSelection } from "@/lib/shift-range";
 import { cn } from "@/lib/utils";
 import {
   DayContent,
@@ -162,6 +163,8 @@ interface MonthGridProps {
   wrapShiftTitles?: boolean;
   highlightedWeekdays?: number[];
   highlightColor?: string;
+  /** Pending range stamp: marks the picked start day and, once set, the whole span */
+  rangeSelection?: RangeSelection;
   onDayClick: (date: Date) => void;
   onDayContextMenu?: (date: Date) => void;
   /** "compare" is the narrow desktop column used side by side in compare mode */
@@ -186,6 +189,7 @@ export function MonthGrid({
   wrapShiftTitles = false,
   highlightedWeekdays = [],
   highlightColor,
+  rangeSelection,
   onDayClick,
   onDayContextMenu,
   variant = "desktop",
@@ -645,6 +649,8 @@ export function MonthGrid({
           const highlighted =
             !phone && !!highlightColor && highlightedWeekdays.includes(day.getDay());
           const toggling = togglingDates.has(key);
+          const inRange = isDayInRange(rangeSelection, key, day.getDay());
+          const rangeEdge = inRange && (key === rangeSelection?.start || key === rangeSelection?.end);
 
           const content = dayContents.get(key)!;
 
@@ -672,6 +678,8 @@ export function MonthGrid({
                 desktop && "gap-[3px] px-2 py-[7px]",
                 variant === "compare" && "px-[9px] py-2",
                 highlighted && "day-highlight",
+                inRange && "bg-brand-soft hover:bg-brand-soft",
+                rangeEdge && "ring-2 ring-inset ring-brand",
                 !inMonth && (phone ? "opacity-30" : desktop ? "opacity-35" : "opacity-45"),
                 toggling && "cursor-wait opacity-60",
                 "focus-visible:shadow-[inset_0_0_0_2px_var(--ring)]"

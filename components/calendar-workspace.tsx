@@ -21,6 +21,7 @@ import { ViewModeSwitcher } from "@/components/view-mode-switcher";
 import { ShiftWithCalendar } from "@/lib/types";
 import { CalendarNote, ExternalSync, ShiftPreset } from "@/lib/db/schema";
 import { DayLayoutOptions } from "@/lib/shift-display";
+import type { RangeSelection } from "@/lib/shift-range";
 import { formatDateToLocal, formatPeriodCaption } from "@/lib/date-utils";
 import { cn } from "@/lib/utils";
 import { useDayData, usePeriodSummary, StatsPeriod } from "@/hooks/useDaySummary";
@@ -75,6 +76,11 @@ interface CalendarWorkspaceProps {
   selectedPresetIds: string[];
   onSelectPreset: (id: string | undefined, multiSelect?: boolean) => void;
   onManagePresets: () => void;
+  /** Range stamping: toggle state, the pending span for the grids, and the confirm bar (null until a day is picked) */
+  rangeMode: boolean;
+  onRangeModeChange: (on: boolean) => void;
+  rangeSelection?: RangeSelection;
+  renderRangeBar: (variant: "desktop" | "phone") => React.ReactNode;
   actions: DayActions;
   sheetOpen: boolean;
   onSheetOpenChange: (open: boolean) => void;
@@ -114,6 +120,10 @@ export function CalendarWorkspace({
   selectedPresetIds,
   onSelectPreset,
   onManagePresets,
+  rangeMode,
+  onRangeModeChange,
+  rangeSelection,
+  renderRangeBar,
   actions,
   sheetOpen,
   onSheetOpenChange,
@@ -282,6 +292,7 @@ export function CalendarWorkspace({
         showShiftNotes={showShiftNotes}
         highlightedWeekdays={highlightedWeekdays}
         highlightColor={highlightColor}
+        rangeSelection={rangeSelection}
         onDayClick={onDayClick}
         onDayContextMenu={canAddNote ? onDayContextMenu : undefined}
         swipeHandlers={swipeHandlers}
@@ -301,6 +312,7 @@ export function CalendarWorkspace({
         wrapShiftTitles={wrapShiftTitles}
         highlightedWeekdays={highlightedWeekdays}
         highlightColor={highlightColor}
+        rangeSelection={rangeSelection}
         onDayClick={onDayClick}
         onDayContextMenu={canAddNote ? onDayContextMenu : undefined}
         swipeHandlers={swipeHandlers}
@@ -316,12 +328,15 @@ export function CalendarWorkspace({
             <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-[18px] pt-3.5" />
             {hasBanner && <div className="flex flex-col gap-2 px-[18px] pt-3.5">{banners}</div>}
             <div className={isOnline ? "contents" : "contents [&>div]:opacity-60"}>{surface}</div>
+            {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("desktop")}
             {stampingEnabled && (
               <StampDock
                 presets={presets}
                 selectedPresetIds={selectedPresetIds}
                 onSelectPreset={onSelectPreset}
                 onManage={onManagePresets}
+                rangeMode={rangeMode}
+                onRangeModeChange={onRangeModeChange}
               />
             )}
           </main>
@@ -368,12 +383,15 @@ export function CalendarWorkspace({
         </div>
       </main>
       <div className="shrink-0">
+        {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("phone")}
         {stampingEnabled && (
           <MobilePresetBar
             presets={presets}
             selectedPresetIds={selectedPresetIds}
             onSelectPreset={onSelectPreset}
             onManage={onManagePresets}
+            rangeMode={rangeMode}
+            onRangeModeChange={onRangeModeChange}
           />
         )}
         <MobileDayFooter

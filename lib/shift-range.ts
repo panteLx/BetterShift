@@ -25,3 +25,25 @@ export function expandRange(start: string, end: string, weekdays: readonly numbe
   }
   return days;
 }
+
+/** A pending range as the grids draw it: `end` is unset while only the first day is picked. */
+export interface RangeSelection {
+  start: string;
+  end?: string;
+  weekdays: readonly number[];
+}
+
+/**
+ * Whether the day is part of the selection. With only a start picked just that day counts;
+ * once both ends are set the weekday filter applies, so unchecked days stay unmarked.
+ */
+export function isDayInRange(
+  selection: RangeSelection | undefined,
+  key: string,
+  weekday: number
+): boolean {
+  if (!selection) return false;
+  if (!selection.end) return key === selection.start;
+  const { start, end } = normalizeRange(selection.start, selection.end);
+  return key >= start && key <= end && selection.weekdays.includes(weekday);
+}

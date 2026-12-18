@@ -2,7 +2,9 @@
 
 import { ComponentProps, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import type { LucideIcon } from "lucide-react";
 import {
+  CalendarRange,
   Check,
   ChevronDown,
   ChevronUp,
@@ -269,6 +271,9 @@ interface StampProps {
   selectedPresetIds: string[];
   onSelectPreset: (id: string | undefined, multiSelect?: boolean) => void;
   onManage: () => void;
+  /** Range mode: day taps pick a start and end day instead of stamping */
+  rangeMode: boolean;
+  onRangeModeChange: (on: boolean) => void;
 }
 
 /** Toggle button that switches primary chips from replace-on-click to add/remove-on-click. */
@@ -276,13 +281,18 @@ export function MultiSelectToggle({
   variant,
   active,
   onClick,
+  icon: Icon = ListChecks,
+  label: labelOverride,
 }: {
   variant: "dock" | "bar" | "compare";
   active: boolean;
   onClick: () => void;
+  /** Defaults to the multi-select icon; the range toggle reuses this button with its own */
+  icon?: LucideIcon;
+  label?: string;
 }) {
   const t = useTranslations();
-  const label = t("calendarView.multiSelect");
+  const label = labelOverride ?? t("calendarView.multiSelect");
   return (
     <button
       type="button"
@@ -308,7 +318,7 @@ export function MultiSelectToggle({
               : "text-fg-tertiary hover:bg-surface-sunken"
       )}
     >
-      <ListChecks
+      <Icon
         className={cn(
           variant === "bar" ? "size-[18px]" : variant === "dock" ? "size-[15px]" : "size-3.5"
         )}
@@ -317,7 +327,14 @@ export function MultiSelectToggle({
   );
 }
 
-export function StampDock({ presets, selectedPresetIds, onSelectPreset, onManage }: StampProps) {
+export function StampDock({
+  presets,
+  selectedPresetIds,
+  onSelectPreset,
+  onManage,
+  rangeMode,
+  onRangeModeChange,
+}: StampProps) {
   const t = useTranslations();
   const { primary, secondary } = splitStampPresets(presets);
   const groups = useMemo(() => groupPresetsByName(activePresets(presets)).groups, [presets]);
@@ -415,6 +432,13 @@ export function StampDock({ presets, selectedPresetIds, onSelectPreset, onManage
         multiMode={multiMode}
       />
       <MultiSelectToggle variant="dock" active={multiMode} onClick={() => setMultiMode((m) => !m)} />
+      <MultiSelectToggle
+        variant="dock"
+        icon={CalendarRange}
+        label={t("calendarView.rangeMode")}
+        active={rangeMode}
+        onClick={() => onRangeModeChange(!rangeMode)}
+      />
       <div className="mx-0.5 h-[22px] w-px shrink-0 bg-dock-line" />
       <button
         type="button"
@@ -434,6 +458,8 @@ export function MobilePresetBar({
   selectedPresetIds,
   onSelectPreset,
   onManage,
+  rangeMode,
+  onRangeModeChange,
 }: StampProps) {
   const t = useTranslations();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -552,6 +578,13 @@ export function MobilePresetBar({
           )}
         </div>
         <MultiSelectToggle variant="bar" active={multiMode} onClick={() => setMultiMode((m) => !m)} />
+        <MultiSelectToggle
+          variant="bar"
+          icon={CalendarRange}
+          label={t("calendarView.rangeMode")}
+          active={rangeMode}
+          onClick={() => onRangeModeChange(!rangeMode)}
+        />
       </div>
       {armed.length > 0 && (
         <div className="flex items-center gap-2 px-4 pb-2.5 text-[12px] leading-snug text-fg-secondary">
