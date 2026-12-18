@@ -177,10 +177,17 @@ export default function LoginPage() {
 
     try {
       const returnUrl = safeReturnUrl(searchParams.get("returnUrl"));
-      await signIn.social({
+      const result = await signIn.social({
         provider,
         callbackURL: returnUrl,
       });
+      // The client resolves with `{ error }` instead of throwing on a 4xx/5xx
+      // (e.g. a misconfigured provider); on success it redirects the browser.
+      if (result?.error) {
+        console.error(`${provider} login error:`, result.error);
+        toast.error(t("auth.loginError"));
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error(`${provider} login error:`, error);
       toast.error(t("auth.loginError"));
@@ -193,10 +200,17 @@ export default function LoginPage() {
 
     try {
       const returnUrl = safeReturnUrl(searchParams.get("returnUrl"));
-      await signIn.oauth2({
+      const result = await signIn.oauth2({
         providerId: "custom-oidc",
         callbackURL: returnUrl,
       });
+      // Same as above: a wrong issuer URL or an unreachable provider comes back
+      // as `{ error }`, which would otherwise leave the button silently stuck.
+      if (result?.error) {
+        console.error("Custom OIDC login error:", result.error);
+        toast.error(t("auth.loginError"));
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Custom OIDC login error:", error);
       toast.error(t("auth.loginError"));
