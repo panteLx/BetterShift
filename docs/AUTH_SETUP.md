@@ -281,6 +281,8 @@ See `.env.example` (section "Reverse Proxy") for the full set of options.
 
 **Solution**: Verify the issuer URL ends with `/.well-known/openid-configuration` and is accessible from your server.
 
+The login page shows "Anmeldung fehlgeschlagen" (or the translated equivalent) when this happens; the cause is logged on the server as `ERROR [Better Auth]` and in the browser console. A frequent mistake is entering only the issuer base URL (`https://id.example.com`) instead of the full discovery URL. If the button does nothing and the server logs stay empty, check that `BETTER_AUTH_URL` matches the exact public URL you open BetterShift with.
+
 ### Session Not Persisting
 
 **Problem**: Users are logged out unexpectedly

@@ -1425,7 +1425,8 @@
       "manageShares": "Gestionar comparticiones",
       "manageGuestAccess": "Gestionar acceso de invitados y enlaces",
       "manageCalendarSettings": "Gestionar ajustes del calendario",
-      "manageCustomFields": "Gestionar campos personalizados"
+      "manageCustomFields": "Gestionar campos personalizados",
+      "manageAnnouncements": "Gestionar anuncios"
     },
     "capabilityHints": {
       "viewShifts": "Ver el calendario y sus turnos",
@@ -1449,7 +1450,8 @@
       "manageShares": "Decidir quién tiene acceso al calendario",
       "manageGuestAccess": "Controlar el acceso público y los enlaces de acceso",
       "manageCalendarSettings": "Cambiar el nombre, color y otros ajustes",
-      "manageCustomFields": "Crear y modificar campos adicionales para turnos y ajustes preestablecidos"
+      "manageCustomFields": "Crear y modificar campos adicionales para turnos y ajustes preestablecidos",
+      "manageAnnouncements": "Crear, modificar y eliminar anuncios de este calendario"
     }
   },
   "customFields": {
@@ -1627,5 +1629,13 @@
     "deleteConfirmation": "Escribe «{slug}» para confirmar",
     "deleteConfirmationHint": "Distingue entre mayúsculas y minúsculas.",
     "deleteConfirm": "Eliminar definitivamente"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "No se pudo guardar el anuncio",
+    "deleteFailed": "No se pudo eliminar el anuncio",
+    "title": "Anuncios",
+    "description": "Avisos que solo se muestran en este calendario",
+    "empty": "Aún no hay anuncios para este calendario",
+    "addButton": "Añadir anuncio"
   }
 }

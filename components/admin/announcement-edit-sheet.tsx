@@ -11,21 +11,8 @@ import {
   type AnnouncementTone,
 } from "@/lib/announcement-status";
 import { useAnnouncementForm } from "@/hooks/useAnnouncementForm";
+import { fromLocalInput, toLocalInput } from "@/lib/datetime-local";
 import type { AdminAnnouncement, AnnouncementPayload } from "@/hooks/useAdminAnnouncements";
-
-/** `datetime-local` wants "YYYY-MM-DDTHH:mm" in local time, not an ISO string. */
-function toLocalInput(value: string | null): string {
-  if (!value) return "";
-  const date = new Date(value);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
-
-function fromLocalInput(value: string): string | null {
-  if (!value) return null;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
-}
 
 export function AnnouncementEditSheet({
   open,

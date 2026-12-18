@@ -1425,7 +1425,8 @@
       "manageShares": "Gérer les partages",
       "manageGuestAccess": "Gérer l'accès invité et les liens",
       "manageCalendarSettings": "Gérer les paramètres du calendrier",
-      "manageCustomFields": "Gérer les champs personnalisés"
+      "manageCustomFields": "Gérer les champs personnalisés",
+      "manageAnnouncements": "Gérer les annonces"
     },
     "capabilityHints": {
       "viewShifts": "Voir le calendrier et ses créneaux",
@@ -1449,7 +1450,8 @@
       "manageShares": "Décider qui a accès au calendrier",
       "manageGuestAccess": "Contrôler l'accès public et les liens d'accès",
       "manageCalendarSettings": "Modifier le nom, la couleur et d'autres paramètres",
-      "manageCustomFields": "Créer et modifier des champs supplémentaires pour les services et les préréglages"
+      "manageCustomFields": "Créer et modifier des champs supplémentaires pour les services et les préréglages",
+      "manageAnnouncements": "Créer, modifier et supprimer les annonces de ce calendrier"
     }
   },
   "customFields": {
@@ -1627,5 +1629,13 @@
     "deleteConfirmation": "Saisissez « {slug} » pour confirmer",
     "deleteConfirmationHint": "Sensible à la casse.",
     "deleteConfirm": "Supprimer définitivement"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Impossible d'enregistrer l'annonce",
+    "deleteFailed": "Impossible de supprimer l'annonce",
+    "title": "Annonces",
+    "description": "Avis affichés uniquement dans ce calendrier",
+    "empty": "Aucune annonce pour ce calendrier pour le moment",
+    "addButton": "Ajouter une annonce"
   }
 }

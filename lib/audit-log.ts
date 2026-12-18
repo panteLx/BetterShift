@@ -356,6 +356,34 @@ export interface WorkspaceDeletedMetadata {
   byInstanceAdmin: boolean;
 }
 
+// Title only: an announcement body can be long and an audit log is exportable.
+interface AuditedCalendarAnnouncement {
+  title: string;
+  tone: string;
+  enabled: boolean;
+  startsAt: Date | null;
+  endsAt: Date | null;
+}
+
+export interface CalendarAnnouncementCreatedMetadata {
+  calendarId: string;
+  calendarName: string;
+  announcement: AuditedCalendarAnnouncement;
+}
+
+export interface CalendarAnnouncementUpdatedMetadata {
+  calendarId: string;
+  calendarName: string;
+  before: AuditedCalendarAnnouncement;
+  after: AuditedCalendarAnnouncement;
+}
+
+export interface CalendarAnnouncementDeletedMetadata {
+  calendarId: string;
+  calendarName: string;
+  title: string;
+}
+
 // Union type for all metadata
 export type AuditLogMetadata =
   | LoginFailedMetadata
@@ -404,7 +432,10 @@ export type AuditLogMetadata =
   | WorkspaceRenamedMetadata
   | WorkspaceSlugChangedMetadata
   | WorkspaceSettingsMetadata
-  | WorkspaceDeletedMetadata;
+  | WorkspaceDeletedMetadata
+  | CalendarAnnouncementCreatedMetadata
+  | CalendarAnnouncementUpdatedMetadata
+  | CalendarAnnouncementDeletedMetadata;
 
 // =====================================================
 // Audit Log Types

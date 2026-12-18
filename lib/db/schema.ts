@@ -703,6 +703,44 @@ export const announcements = sqliteTable("announcements", {
   }),
 });
 
+// Announcements scoped to one calendar, managed with the manageAnnouncements
+// capability. Separate from `announcements` so the public instance route can
+// never leak them; no placement flags because they only render in the calendar.
+export const calendarAnnouncements = sqliteTable(
+  "calendar_announcements",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    calendarId: text("calendar_id")
+      .notNull()
+      .references(() => calendars.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    body: text("body"),
+    tone: text("tone", { enum: ["info", "warning", "danger"] })
+      .notNull()
+      .default("info"),
+    enabled: integer("enabled", { mode: "boolean" }).notNull().default(true),
+    // Both null means the enabled flag alone decides visibility.
+    startsAt: integer("starts_at", { mode: "timestamp" }),
+    endsAt: integer("ends_at", { mode: "timestamp" }),
+    // null = no known creator, see calendarNotes.createdBy above.
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP`),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP`)
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    index("calendar_announcements_calendarId_idx").on(table.calendarId),
+  ]
+);
+
 export const syncLogs = sqliteTable("sync_logs", {
   id: text("id")
     .primaryKey()

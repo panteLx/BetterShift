@@ -1425,7 +1425,8 @@
       "manageShares": "Gestire le condivisioni",
       "manageGuestAccess": "Gestire accesso ospite e link",
       "manageCalendarSettings": "Gestire le impostazioni del calendario",
-      "manageCustomFields": "Gestisci campi personalizzati"
+      "manageCustomFields": "Gestisci campi personalizzati",
+      "manageAnnouncements": "Gestisci annunci"
     },
     "capabilityHints": {
       "viewShifts": "Vedere il calendario e i suoi turni",
@@ -1449,7 +1450,8 @@
       "manageShares": "Decidere chi ha accesso al calendario",
       "manageGuestAccess": "Controllare l'accesso pubblico e i link di accesso",
       "manageCalendarSettings": "Modificare nome, colore e altre impostazioni",
-      "manageCustomFields": "Creare e modificare campi aggiuntivi per turni e preset"
+      "manageCustomFields": "Creare e modificare campi aggiuntivi per turni e preset",
+      "manageAnnouncements": "Creare, modificare ed eliminare gli annunci di questo calendario"
     }
   },
   "customFields": {
@@ -1627,5 +1629,13 @@
     "deleteConfirmation": "Digita \"{slug}\" per confermare",
     "deleteConfirmationHint": "Distingue tra maiuscole e minuscole.",
     "deleteConfirm": "Elimina definitivamente"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Impossibile salvare l'annuncio",
+    "deleteFailed": "Impossibile eliminare l'annuncio",
+    "title": "Annunci",
+    "description": "Avvisi mostrati solo in questo calendario",
+    "empty": "Ancora nessun annuncio per questo calendario",
+    "addButton": "Aggiungi annuncio"
   }
 }

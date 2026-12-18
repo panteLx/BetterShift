@@ -1425,7 +1425,8 @@
       "manageShares": "Spravovat sdílení",
       "manageGuestAccess": "Spravovat hostovský přístup a odkazy",
       "manageCalendarSettings": "Spravovat nastavení kalendáře",
-      "manageCustomFields": "Spravovat vlastní pole"
+      "manageCustomFields": "Spravovat vlastní pole",
+      "manageAnnouncements": "Spravovat oznámení"
     },
     "capabilityHints": {
       "viewShifts": "Vidět kalendář a jeho směny",
@@ -1449,7 +1450,8 @@
       "manageShares": "Rozhodovat, kdo má přístup ke kalendáři",
       "manageGuestAccess": "Řídit veřejný přístup a přístupové odkazy",
       "manageCalendarSettings": "Měnit název, barvu a další nastavení",
-      "manageCustomFields": "Vytvářet a upravovat další pole pro směny a předvolby"
+      "manageCustomFields": "Vytvářet a upravovat další pole pro směny a předvolby",
+      "manageAnnouncements": "Vytvářet, upravovat a mazat oznámení tohoto kalendáře"
     }
   },
   "customFields": {
@@ -1627,5 +1629,13 @@
     "deleteConfirmation": "Pro potvrzení napište „{slug}“",
     "deleteConfirmationHint": "Záleží na velikosti písmen.",
     "deleteConfirm": "Trvale smazat"
+  },
+  "calendarAnnouncements": {
+    "saveFailed": "Oznámení se nepodařilo uložit",
+    "deleteFailed": "Oznámení se nepodařilo smazat",
+    "title": "Oznámení",
+    "description": "Upozornění zobrazená pouze v tomto kalendáři",
+    "empty": "Pro tento kalendář zatím nejsou žádná oznámení",
+    "addButton": "Přidat oznámení"
   }
 }

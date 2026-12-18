@@ -47,6 +47,12 @@ export const queryKeys = {
     all: ["announcements"] as const,
     byPlacement: (placement: string) => ["announcements", placement] as const,
   },
+  // Calendar-scoped announcements; "visible" feeds the banners, "manage" the settings list.
+  calendarAnnouncements: {
+    all: ["calendar-announcements"] as const,
+    visible: (calendarId: string) => ["calendar-announcements", calendarId, "visible"] as const,
+    manage: (calendarId: string) => ["calendar-announcements", calendarId, "manage"] as const,
+  },
 
   // Admin Data
   admin: {
