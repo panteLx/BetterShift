@@ -143,7 +143,7 @@ The workspace dashboard shows counts (members, calendars, shifts, active invite 
 
 The owner (or a superadmin on the portal) deletes a workspace by typing its slug to confirm. Deletion removes the organization row and cascades to members, calendars (with shifts, notes, shares, tokens, syncs), invite links and settings; it cannot be undone. An instance-level audit row (`workspace.delete`, no workspace id) records the slug and who did it.
 
-Known limitation: migration 0033 added `audit_logs.workspace_id` and `announcements.workspace_id` as plain `NO ACTION` foreign keys, so the database does not cascade to them. `deleteWorkspace()` removes those rows explicitly in the same transaction.
+Known limitation: migration 0034 added `audit_logs.workspace_id` and `announcements.workspace_id` as plain `NO ACTION` foreign keys, so the database does not cascade to them. `deleteWorkspace()` removes those rows explicitly in the same transaction.
 
 ## Disabled Organization Plugin Endpoints
 
