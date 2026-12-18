@@ -155,9 +155,6 @@ CUSTOM_OIDC_SCOPES=openid profile email
 
 # PKCE (default: true). Set to false only if your provider rejects it.
 CUSTOM_OIDC_PKCE=true
-
-# Link OIDC logins to existing local accounts with the same email (default: false)
-CUSTOM_OIDC_TRUST_EMAIL=false
 ```
 
 ### Callback URL
@@ -291,11 +288,11 @@ The login page shows "Anmeldung fehlgeschlagen" (or the translated equivalent) w
 
 ### OIDC Login Fails With `account_not_linked`
 
-**Problem**: A local account (e.g. the first admin or one created in the admin panel) already exists with the same email, and the OIDC login is rejected with `account_not_linked`.
+**Problem**: A local account (e.g. the first admin or one created in the admin panel) already exists with the same email, and the OIDC login is rejected with "An account with this email already exists".
 
-**Cause**: BetterShift has no mail server, so local emails are never verified, and an existing account is only linked to a new login method if its email is verified.
+**Cause**: BetterShift has no mail server, so local emails are never verified. For security, an OIDC login is never linked automatically to an existing account, otherwise anyone could register a local account with someone else's email and take over that person's later OIDC login.
 
-**Solution**: Set `CUSTOM_OIDC_TRUST_EMAIL=true`. The next OIDC login with a matching email is then linked to the existing account. Only enable this if your provider verifies emails, otherwise someone could register a local account with a victim's email and take over that victim's later OIDC login.
+**Solution**: Sign in once with email and password, open **Profile → Sign-in methods** and connect the provider there. The provider's email must match the account's email. From then on the OIDC login works.
 
 ### PKCE Errors With the Provider
 
@@ -317,7 +314,7 @@ The login page shows "Anmeldung fehlgeschlagen" (or the translated equivalent) w
 
 **Problem**: New OIDC users cannot login when `ALLOW_USER_REGISTRATION=false`
 
-**Solution**: This is expected behavior. When registration is disabled, only existing users can login via OIDC. Create user accounts first via the admin panel, then users can link their OIDC accounts.
+**Solution**: This is expected behavior. When registration is disabled, only existing users can login via OIDC. Create user accounts first via the admin panel, then users sign in with their password once and connect OIDC under **Profile → Sign-in methods** (see `account_not_linked` above).
 
 ---
 
