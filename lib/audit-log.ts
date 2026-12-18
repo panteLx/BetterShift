@@ -62,6 +62,14 @@ export interface CalendarCreatedMetadata {
   color: string;
 }
 
+export interface ShiftsBulkCreatedMetadata {
+  calendarName: string;
+  created: number;
+  skipped: number;
+  from: string;
+  to: string;
+}
+
 export interface CalendarDeletedMetadata {
   calendarName: string;
   shiftsDeleted: number;
@@ -314,6 +322,7 @@ export type AuditLogMetadata =
   | CalendarGuestBundleChangedMetadata
   | CalendarTokenCreatedMetadata
   | CalendarFeedTokenMetadata
+  | ShiftsBulkCreatedMetadata
   | SyncCreatedMetadata
   | SyncDeletedMetadata
   | SyncExecutedMetadata
