@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -42,6 +42,9 @@ const SOCIAL_ICONS = {
   github: GitHubIcon,
   discord: DiscordIcon,
 } as const;
+
+// Time the redirect screen stays up before leaving for the OIDC provider
+const AUTO_REDIRECT_DELAY_MS = 3000;
 
 const secondaryButtonClass =
   "h-10 rounded-[9px] text-[13.5px] font-medium text-fg-body";
@@ -131,13 +134,14 @@ export default function LoginPage() {
     !isAuthenticated &&
     searchParams.get("local") !== "1" &&
     !searchParams.get("error");
-  const autoStarted = useRef(false);
   useEffect(() => {
-    if (!mounted || !isAuthEnabled || !autoRedirect || autoStarted.current) {
-      return;
-    }
-    autoStarted.current = true;
-    void handleCustomOidcLogin(true);
+    if (!mounted || !isAuthEnabled || !autoRedirect) return;
+    // Short pause so the user can still pick the password link; navigating
+    // to ?local=1 flips autoRedirect and the cleanup cancels the timer.
+    const timer = setTimeout(() => {
+      void handleCustomOidcLogin(true);
+    }, AUTO_REDIRECT_DELAY_MS);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, isAuthEnabled, autoRedirect]);
 
