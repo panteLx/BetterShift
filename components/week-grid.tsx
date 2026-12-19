@@ -7,6 +7,7 @@ import { ShiftWithCalendar } from "@/lib/types";
 import { CalendarNote, ExternalSync } from "@/lib/db/schema";
 import { formatDateToLocal } from "@/lib/date-utils";
 import { DayLayoutOptions } from "@/lib/shift-display";
+import { isDayInRange, type RangeSelection } from "@/lib/shift-range";
 import { cn } from "@/lib/utils";
 import {
   DayContent,
@@ -35,6 +36,8 @@ interface WeekGridProps {
   showShiftNotes?: boolean;
   highlightedWeekdays?: number[];
   highlightColor?: string;
+  /** Pending range stamp: marks the picked start day and, once set, the whole span */
+  rangeSelection?: RangeSelection;
   onDayClick: (date: Date) => void;
   onDayContextMenu?: (date: Date) => void;
   /** Phone only: swipe left/right across the grid to step the week */
@@ -56,6 +59,7 @@ export function WeekGrid({
   showShiftNotes = false,
   highlightedWeekdays = [],
   highlightColor,
+  rangeSelection,
   onDayClick,
   onDayContextMenu,
   swipeHandlers,
@@ -142,6 +146,8 @@ export function WeekGrid({
         const weekend = day.getDay() === 0 || day.getDay() === 6;
         const highlighted = !!highlightColor && highlightedWeekdays.includes(day.getDay());
         const toggling = togglingDates.has(key);
+        const inRange = isDayInRange(rangeSelection, key, day.getDay());
+        const rangeEdge = inRange && (key === rangeSelection?.start || key === rangeSelection?.end);
 
         const counters = content.layout.minimalGroups.map(({ sync, shifts: synced }) => (
           <MinimalSyncCounter key={sync.id} sync={sync} count={synced.length} />
@@ -175,6 +181,8 @@ export function WeekGrid({
                     selected && "bg-cell-selected"
                   ),
               highlighted && "day-highlight",
+              inRange && "bg-brand-soft hover:bg-brand-soft",
+              rangeEdge && "ring-2 ring-inset ring-brand",
               toggling && "cursor-wait opacity-60"
             )}
           >

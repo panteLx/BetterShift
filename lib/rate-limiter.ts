@@ -33,6 +33,8 @@
  * - RATE_LIMIT_TELEMETRY_PAYLOAD_WINDOW
  * - RATE_LIMIT_TELEMETRY_SEND_REQUESTS - Admin "send telemetry now" button
  * - RATE_LIMIT_TELEMETRY_SEND_WINDOW
+ * - RATE_LIMIT_SHIFT_BULK_REQUESTS - Bulk shift creation / range stamping (per user)
+ * - RATE_LIMIT_SHIFT_BULK_WINDOW
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -211,6 +213,12 @@ const config = {
       parseInt(process.env.RATE_LIMIT_CUSTOM_FIELD_MUTATIONS_WINDOW || "3600", 10) *
       1000, // 1 hour
   },
+  // Range stamping creates up to a year of shifts per request, so it gets a
+  // tighter, per-user bucket than single shift creation.
+  shiftBulk: {
+    requests: parseInt(process.env.RATE_LIMIT_SHIFT_BULK_REQUESTS || "10", 10),
+    windowMs: parseInt(process.env.RATE_LIMIT_SHIFT_BULK_WINDOW || "60", 10) * 1000,
+  },
   // Calendar announcement create/update/delete, keyed per calendar like
   // customFieldMutations -- editing notices is occasional, never bulk.
   calendarAnnouncementMutations: {
@@ -276,6 +284,7 @@ const limitsByType = {
   "admin-bulk-operations": config.adminBulkOperations,
   "admin-calendar-mutations": config.adminCalendarMutations,
   "bundle-mutations": config.bundleMutations,
+  "shift-bulk": config.shiftBulk,
   "custom-field-mutations": config.customFieldMutations,
   "calendar-announcement-mutations": config.calendarAnnouncementMutations,
   announcements: config.announcements,
