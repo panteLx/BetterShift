@@ -43,6 +43,8 @@ export interface AnnouncementInput {
   enabled: boolean;
   startsAt: Date | null;
   endsAt: Date | null;
+  /** null = shown in every workspace; omitted when the payload leaves it out, so an update keeps it. */
+  workspaceId?: string | null;
 }
 
 export type AnnouncementInputError =
@@ -54,7 +56,8 @@ export type AnnouncementInputError =
   | "NO_PLACEMENT"
   | "INVALID_STARTS_AT"
   | "INVALID_ENDS_AT"
-  | "INVALID_WINDOW";
+  | "INVALID_WINDOW"
+  | "INVALID_WORKSPACE_ID";
 
 /** undefined means "present but unparseable", which the caller rejects. */
 function parseTimestamp(value: unknown): Date | null | undefined {
@@ -64,7 +67,7 @@ function parseTimestamp(value: unknown): Date | null | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-export type CalendarAnnouncementInput = Omit<AnnouncementInput, "showOnAuth" | "showOnDashboard">;
+export type CalendarAnnouncementInput = Omit<AnnouncementInput, "showOnAuth" | "showOnDashboard" | "workspaceId">;
 
 type CoreInput = CalendarAnnouncementInput;
 
@@ -115,26 +118,40 @@ export function sanitizeAnnouncementInput(
   // not a configuration.
   if (!showOnAuth && !showOnDashboard) return { ok: false, error: "NO_PLACEMENT" };
 
-  return { ok: true, value: { ...core.value, showOnAuth, showOnDashboard } };
+  const value: AnnouncementInput = { ...core.value, showOnAuth, showOnDashboard };
+  // An unknown id is safe: the announcement just never matches a request's workspace.
+  if ("workspaceId" in input) {
+    if (input.workspaceId === null) {
+      value.workspaceId = null;
+    } else if (typeof input.workspaceId === "string" && input.workspaceId.trim() !== "") {
+      value.workspaceId = input.workspaceId.trim();
+    } else {
+      return { ok: false, error: "INVALID_WORKSPACE_ID" };
+    }
+  }
+
+  return { ok: true, value };
 }
 
 export function sanitizeCalendarAnnouncementInput(
   raw: unknown
 ):
   | { ok: true; value: CalendarAnnouncementInput }
-  | { ok: false; error: Exclude<AnnouncementInputError, "NO_PLACEMENT"> } {
+  | { ok: false; error: Exclude<AnnouncementInputError, "NO_PLACEMENT" | "INVALID_WORKSPACE_ID"> } {
   if (typeof raw !== "object" || raw === null) {
     return { ok: false, error: "INVALID_BODY_PAYLOAD" };
   }
   const core = sanitizeCore(raw as Record<string, unknown>);
   if (!core.ok) {
-    return { ok: false, error: core.error as Exclude<AnnouncementInputError, "NO_PLACEMENT"> };
+    return { ok: false, error: core.error as Exclude<AnnouncementInputError, "NO_PLACEMENT" | "INVALID_WORKSPACE_ID"> };
   }
   return core;
 }
 
+/** workspaceId null (the portal) sees only instance-wide announcements. */
 export async function getVisibleAnnouncements(
-  placement: AnnouncementPlacement
+  placement: AnnouncementPlacement,
+  workspaceId: string | null
 ): Promise<PublicAnnouncement[]> {
   const now = new Date();
   const placementColumn =
@@ -153,7 +170,10 @@ export async function getVisibleAnnouncements(
         eq(announcements.enabled, true),
         eq(placementColumn, true),
         or(isNull(announcements.startsAt), lte(announcements.startsAt, now)),
-        or(isNull(announcements.endsAt), gt(announcements.endsAt, now))
+        or(isNull(announcements.endsAt), gt(announcements.endsAt, now)),
+        workspaceId
+          ? or(isNull(announcements.workspaceId), eq(announcements.workspaceId, workspaceId))
+          : isNull(announcements.workspaceId)
       )
     )
     .orderBy(desc(announcements.createdAt));
