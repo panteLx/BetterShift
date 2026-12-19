@@ -48,10 +48,10 @@ export function RangeStampBar({
   const tooMany = dayCount > MAX_RANGE_DATES;
   const canCreate = complete && dayCount > 0 && !tooMany && !busy;
 
-  // Escape cancels a pending pick; capture phase + stopImmediatePropagation keeps it
-  // from also disarming the presets (useStampShortcuts listens on the same window).
+  // Escape works like Cancel (first press drops a pending pick, the next leaves range mode);
+  // capture phase + stopImmediatePropagation keeps it from also disarming the presets
+  // (useStampShortcuts listens on the same window).
   useEffect(() => {
-    if (!pick.start) return;
     const handler = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       // Like the stamp shortcuts: a typing field or an open dialog/sheet owns Escape
@@ -62,7 +62,7 @@ export function RangeStampBar({
     };
     window.addEventListener("keydown", handler, true);
     return () => window.removeEventListener("keydown", handler, true);
-  }, [pick.start, onCancel]);
+  }, [onCancel]);
 
   const toggle = (day: number) =>
     onWeekdaysChange(
