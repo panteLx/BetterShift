@@ -92,9 +92,55 @@ export default function LoginPage() {
     );
     const params = new URLSearchParams(searchParams.toString());
     params.delete("error");
-    const query = params.toString();
-    router.replace(query ? `/login?${query}` : "/login");
+    // Keep the auto-redirect off, otherwise a failing provider loops forever
+    params.set("local", "1");
+    router.replace(`/login?${params.toString()}`);
   }, [callbackError, searchParams, router, t]);
+
+  const handleCustomOidcLogin = async (auto = false) => {
+    setIsLoading(true);
+
+    try {
+      const returnUrl = safeReturnUrl(searchParams.get("returnUrl"));
+      const result = await signIn.oauth2({
+        providerId: "custom-oidc",
+        callbackURL: returnUrl,
+        errorCallbackURL: "/login?local=1",
+      });
+      // Same as above: a wrong issuer URL or an unreachable provider comes back
+      // as `{ error }`, which would otherwise leave the button silently stuck.
+      if (result?.error) {
+        console.error("Custom OIDC login error:", result.error);
+        toast.error(t("auth.loginError"));
+        setIsLoading(false);
+        if (auto) router.replace("/login?local=1");
+      }
+    } catch (error) {
+      console.error("Custom OIDC login error:", error);
+      toast.error(t("auth.loginError"));
+      setIsLoading(false);
+      if (auto) router.replace("/login?local=1");
+    }
+  };
+
+  // Jump straight to the provider unless the user opted out (?local=1), a
+  // callback just failed, or they are already signed in.
+  const autoRedirect =
+    oidc.enabled &&
+    oidc.autoRedirect &&
+    !isAuthenticated &&
+    searchParams.get("local") !== "1" &&
+    !searchParams.get("error");
+  useEffect(() => {
+    if (!mounted || !isAuthEnabled || !autoRedirect) return;
+    // Short pause so the user can still pick the password link; navigating
+    // to ?local=1 flips autoRedirect and the cleanup cancels the timer.
+    const timer = setTimeout(() => {
+      void handleCustomOidcLogin(true);
+    }, oidc.autoRedirectDelay * 1000);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, isAuthEnabled, autoRedirect]);
 
   if (!isAuthEnabled) {
     return null;
@@ -212,30 +258,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleCustomOidcLogin = async () => {
-    setIsLoading(true);
-
-    try {
-      const returnUrl = safeReturnUrl(searchParams.get("returnUrl"));
-      const result = await signIn.oauth2({
-        providerId: "custom-oidc",
-        callbackURL: returnUrl,
-        errorCallbackURL: "/login",
-      });
-      // Same as above: a wrong issuer URL or an unreachable provider comes back
-      // as `{ error }`, which would otherwise leave the button silently stuck.
-      if (result?.error) {
-        console.error("Custom OIDC login error:", result.error);
-        toast.error(t("auth.loginError"));
-        setIsLoading(false);
-      }
-    } catch (error) {
-      console.error("Custom OIDC login error:", error);
-      toast.error(t("auth.loginError"));
-      setIsLoading(false);
-    }
-  };
-
   const socialProviders = (["google", "github", "discord"] as const).filter(
     (provider) => providers[provider]
   );
@@ -244,6 +266,24 @@ export default function LoginPage() {
     github: t("auth.provider.github"),
     discord: t("auth.provider.discord"),
   };
+
+  if (autoRedirect) {
+    return (
+      <AuthShell
+        title={t("authPage.signInWith", {
+          provider: oidc.name || t("auth.provider.customOidc"),
+        })}
+        description={t("authPage.redirecting")}
+      >
+        <Link
+          href="/login?local=1"
+          className="text-center text-[13.5px] font-semibold text-brand-ink hover:underline"
+        >
+          {t("authPage.usePasswordInstead")}
+        </Link>
+      </AuthShell>
+    );
+  }
 
   return (
     <AuthShell title={t("auth.login")} description={t("authPage.loginSubtitle")}>
@@ -349,7 +389,7 @@ export default function LoginPage() {
                 type="button"
                 variant="outline"
                 className={secondaryButtonClass}
-                onClick={handleCustomOidcLogin}
+                onClick={() => handleCustomOidcLogin()}
                 disabled={isLoading}
               >
                 <Building2 className="size-4" />

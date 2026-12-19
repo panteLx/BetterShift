@@ -27,7 +27,8 @@ export function useSignOut() {
       }
 
       toast.success(t("auth.logoutSuccess"));
-      router.replace("/login");
+      // ?local=1 stops the OIDC auto-redirect from signing the user straight back in
+      router.replace("/login?local=1");
     } catch (error) {
       console.error("Sign out error:", error);
       toast.error(t("common.error"));
