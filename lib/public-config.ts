@@ -103,6 +103,12 @@ export async function getPublicConfig() {
       name: process.env.CUSTOM_OIDC_NAME || "Custom SSO",
 
       /**
+       * Redirect /login straight to the OIDC provider (opt out with ?local=1)
+       * @default false
+       */
+      autoRedirect: process.env.CUSTOM_OIDC_AUTO_REDIRECT === "true",
+
+      /**
        * OIDC issuer URL (well-known configuration endpoint)
        */
       issuer: process.env.CUSTOM_OIDC_ISSUER,

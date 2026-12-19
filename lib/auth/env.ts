@@ -97,6 +97,11 @@ export const CUSTOM_OIDC_SCOPES =
 // PKCE is on by default; set CUSTOM_OIDC_PKCE=false for providers that reject it.
 export const CUSTOM_OIDC_PKCE = process.env.CUSTOM_OIDC_PKCE !== "false";
 
+// Skip the login page and go straight to the OIDC provider. Users reach the
+// password form through /login?local=1 (also used after sign-out).
+export const CUSTOM_OIDC_AUTO_REDIRECT =
+  process.env.CUSTOM_OIDC_AUTO_REDIRECT === "true";
+
 // =============================================================================
 // Computed Values & Helper Functions
 // =============================================================================

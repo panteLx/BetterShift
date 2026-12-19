@@ -155,7 +155,12 @@ CUSTOM_OIDC_SCOPES=openid profile email
 
 # PKCE (default: true). Set to false only if your provider rejects it.
 CUSTOM_OIDC_PKCE=true
+
+# Skip the login page and go straight to the provider (default: false)
+CUSTOM_OIDC_AUTO_REDIRECT=false
 ```
+
+With `CUSTOM_OIDC_AUTO_REDIRECT=true`, `/login` forwards to the provider immediately. The password form stays reachable at `/login?local=1` (also linked on the redirect screen), which is also where sign-out and failed SSO attempts land, so nobody gets locked out or bounced straight back in.
 
 ### Callback URL
 

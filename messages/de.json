@@ -1024,6 +1024,8 @@
   "authPage": {
     "loginSubtitle": "Weiter zu deinen Kalendern",
     "signInWith": "Mit {provider} anmelden",
+    "redirecting": "Weiterleitung zum Anbieter …",
+    "usePasswordInstead": "Stattdessen mit Passwort anmelden",
     "registerTitle": "Konto anlegen",
     "registerSubtitle": "Danach bist du direkt angemeldet",
     "passwordHint": "Mindestens 8 Zeichen",

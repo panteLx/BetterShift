@@ -1024,6 +1024,8 @@
   "authPage": {
     "loginSubtitle": "Pokračovat ke kalendářům",
     "signInWith": "Přihlásit se přes {provider}",
+    "redirecting": "Přesměrování k poskytovateli…",
+    "usePasswordInstead": "Přihlásit se heslem",
     "registerTitle": "Vytvořit účet",
     "registerSubtitle": "Poté budete rovnou přihlášeni",
     "passwordHint": "Alespoň 8 znaků",

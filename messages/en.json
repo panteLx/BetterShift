@@ -1024,6 +1024,8 @@
   "authPage": {
     "loginSubtitle": "Continue to your calendars",
     "signInWith": "Sign in with {provider}",
+    "redirecting": "Redirecting to your provider…",
+    "usePasswordInstead": "Sign in with a password instead",
     "registerTitle": "Create account",
     "registerSubtitle": "You'll be signed in right away",
     "passwordHint": "At least 8 characters",
