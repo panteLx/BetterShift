@@ -619,7 +619,8 @@ function HomeContent() {
             count={rangeDates.length * armedPresetIds.length}
             dayCount={rangeDates.length}
             onConfirm={handleRangeConfirm}
-            onCancel={clearRangePick}
+            // First press drops a pending pick, a second one (nothing picked) leaves range mode
+            onCancel={() => (rangePick.start ? clearRangePick() : setRangeMode(false))}
             busy={rangeBusy}
           />
         )}
