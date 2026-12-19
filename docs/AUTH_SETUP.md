@@ -158,6 +158,9 @@ CUSTOM_OIDC_PKCE=true
 
 # Skip the login page and go straight to the provider (default: false)
 CUSTOM_OIDC_AUTO_REDIRECT=false
+
+# Seconds the redirect screen stays up before leaving (default: 3, 0 = immediately)
+CUSTOM_OIDC_AUTO_REDIRECT_DELAY=3
 ```
 
 With `CUSTOM_OIDC_AUTO_REDIRECT=true`, `/login` forwards to the provider immediately. The password form stays reachable at `/login?local=1` (also linked on the redirect screen), which is also where sign-out and failed SSO attempts land, so nobody gets locked out or bounced straight back in.

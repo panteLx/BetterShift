@@ -43,9 +43,6 @@ const SOCIAL_ICONS = {
   discord: DiscordIcon,
 } as const;
 
-// Time the redirect screen stays up before leaving for the OIDC provider
-const AUTO_REDIRECT_DELAY_MS = 3000;
-
 const secondaryButtonClass =
   "h-10 rounded-[9px] text-[13.5px] font-medium text-fg-body";
 
@@ -140,7 +137,7 @@ export default function LoginPage() {
     // to ?local=1 flips autoRedirect and the cleanup cancels the timer.
     const timer = setTimeout(() => {
       void handleCustomOidcLogin(true);
-    }, AUTO_REDIRECT_DELAY_MS);
+    }, oidc.autoRedirectDelay * 1000);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, isAuthEnabled, autoRedirect]);

@@ -102,6 +102,16 @@ export const CUSTOM_OIDC_PKCE = process.env.CUSTOM_OIDC_PKCE !== "false";
 export const CUSTOM_OIDC_AUTO_REDIRECT =
   process.env.CUSTOM_OIDC_AUTO_REDIRECT === "true";
 
+// Seconds the redirect screen stays up first (0 = immediately). Default: 3.
+export const CUSTOM_OIDC_AUTO_REDIRECT_DELAY = parseAutoRedirectDelay(
+  process.env.CUSTOM_OIDC_AUTO_REDIRECT_DELAY
+);
+
+export function parseAutoRedirectDelay(raw: string | undefined): number {
+  const seconds = Number(raw);
+  return raw?.trim() && Number.isFinite(seconds) && seconds >= 0 ? seconds : 3;
+}
+
 // =============================================================================
 // Computed Values & Helper Functions
 // =============================================================================

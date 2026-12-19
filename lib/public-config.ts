@@ -15,6 +15,7 @@
  */
 
 import { allowGuestAccess } from "@/lib/auth/feature-flags";
+import { parseAutoRedirectDelay } from "@/lib/auth/env";
 
 /**
  * Returns public configuration that can be safely exposed to the client.
@@ -107,6 +108,14 @@ export async function getPublicConfig() {
        * @default false
        */
       autoRedirect: process.env.CUSTOM_OIDC_AUTO_REDIRECT === "true",
+
+      /**
+       * Seconds the redirect screen stays up before leaving (0 = immediately)
+       * @default 3
+       */
+      autoRedirectDelay: parseAutoRedirectDelay(
+        process.env.CUSTOM_OIDC_AUTO_REDIRECT_DELAY
+      ),
 
       /**
        * OIDC issuer URL (well-known configuration endpoint)
