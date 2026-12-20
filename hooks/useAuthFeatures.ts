@@ -44,6 +44,8 @@ export interface AuthFeatures {
   oidc: {
     enabled: boolean;
     name: string;
+    autoRedirect: boolean;
+    autoRedirectDelay: number;
     clientId: string | undefined;
     issuer: string | undefined;
   };
@@ -68,6 +70,8 @@ export function useAuthFeatures(): AuthFeatures {
     oidc: {
       enabled: oidc.enabled,
       name: oidc.name,
+      autoRedirect: oidc.autoRedirect,
+      autoRedirectDelay: oidc.autoRedirectDelay,
       clientId: oidc.clientId,
       issuer: oidc.issuer,
     },

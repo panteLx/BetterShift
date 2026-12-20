@@ -820,6 +820,7 @@ export function buildMatrix(seeded: SeedData): MatrixRow[] {
     foreign("GET", `/api/shifts?calendarId=${betaCal.id}`),
     foreign("POST", "/api/shifts", { calendarId: betaCal.id, date: "2026-09-28", startTime: "08:00", endTime: "16:00", title: "x" }),
     foreign("GET", `/api/shifts/stats?calendarId=${betaCal.id}`),
+    foreign("POST", "/api/shifts/bulk", { calendarId: betaCal.id, presetIds: ["x"], dates: ["2026-09-28"] }),
     own(`/api/shifts/${alphaCal.shiftId}`),
     foreign("GET", `/api/shifts/${betaCal.shiftId}`),
     foreign("PUT", `/api/shifts/${betaCal.shiftId}`, { title: "pwned" }),

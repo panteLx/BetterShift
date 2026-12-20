@@ -15,7 +15,7 @@
  */
 
 import { allowGuestAccess } from "@/lib/auth/feature-flags";
-import { MULTI_TENANT, TENANT_BASE_DOMAIN } from "@/lib/auth/env";
+import { MULTI_TENANT, TENANT_BASE_DOMAIN, parseAutoRedirectDelay } from "@/lib/auth/env";
 
 /**
  * Returns public configuration that can be safely exposed to the client.
@@ -108,6 +108,20 @@ export async function getPublicConfig() {
        * @default "Custom SSO"
        */
       name: process.env.CUSTOM_OIDC_NAME || "Custom SSO",
+
+      /**
+       * Redirect /login straight to the OIDC provider (opt out with ?local=1)
+       * @default false
+       */
+      autoRedirect: process.env.CUSTOM_OIDC_AUTO_REDIRECT === "true",
+
+      /**
+       * Seconds the redirect screen stays up before leaving (0 = immediately)
+       * @default 3
+       */
+      autoRedirectDelay: parseAutoRedirectDelay(
+        process.env.CUSTOM_OIDC_AUTO_REDIRECT_DELAY
+      ),
 
       /**
        * OIDC issuer URL (well-known configuration endpoint)

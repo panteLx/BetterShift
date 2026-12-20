@@ -58,6 +58,34 @@ async function createShiftApi(
   return normalizeShift(data);
 }
 
+export interface BulkShiftsInput {
+  presetIds: string[];
+  dates: string[];
+}
+
+export interface BulkShiftsResult {
+  created: number;
+  skipped: number;
+}
+
+async function createShiftsBulkApi(
+  calendarId: string,
+  input: BulkShiftsInput
+): Promise<BulkShiftsResult> {
+  const response = await fetch("/api/shifts/bulk", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...input, calendarId }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || "Failed to create shifts");
+  }
+
+  return response.json();
+}
+
 async function deleteShiftApi(id: string): Promise<void> {
   const response = await fetch(`/api/shifts/${id}`, {
     method: "DELETE",
@@ -184,6 +212,32 @@ export function useShifts(calendarId: string | undefined) {
     },
     onSettled: () => {
       // Refetch to get real data from server
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.shifts.byCalendar(calendarId!),
+      });
+    },
+  });
+
+  // Range stamping: invalidate-only (no optimistic patch), a span can be a whole year
+  const bulkMutation = useMutation<BulkShiftsResult, Error, BulkShiftsInput>({
+    mutationFn: (input) => createShiftsBulkApi(calendarId!, input),
+    onMutate: async () => {
+      await queryClient.cancelQueries({
+        queryKey: queryKeys.shifts.byCalendar(calendarId!),
+      });
+    },
+    onError: (err) => {
+      console.error("Failed to create shifts:", err);
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : t("common.createError", { item: t("shift.shift_one") })
+      );
+    },
+    onSuccess: ({ created, skipped }) => {
+      toast.success(t("calendarView.rangeResult", { created, skipped }));
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.shifts.byCalendar(calendarId!),
       });
@@ -323,6 +377,12 @@ export function useShifts(calendarId: string | undefined) {
         throw new Error("Calendar ID is required to create a shift");
       }
       return createMutation.mutateAsync(shift);
+    },
+    createShiftsBulk: async (input: BulkShiftsInput) => {
+      if (!calendarId) {
+        throw new Error("Calendar ID is required to create shifts");
+      }
+      return bulkMutation.mutateAsync(input);
     },
     deleteShift: async (shiftId: string) => {
       if (!calendarId) {

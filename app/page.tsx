@@ -32,6 +32,8 @@ import { FullscreenLoader } from "@/components/fullscreen-loader";
 import { CalendarCompareSheet } from "@/components/calendar-compare-sheet";
 import { CompareWorkspace } from "@/components/compare-workspace";
 import { CalendarWorkspace } from "@/components/calendar-workspace";
+import { RangeStampBar } from "@/components/range-stamp-bar";
+import { WEEKDAY_ORDER, expandRange } from "@/lib/shift-range";
 import { AppHeader } from "@/components/app-header";
 import { DialogManager } from "@/components/dialog-manager";
 import { ShiftFormData } from "@/components/shift-sheet";
@@ -82,6 +84,7 @@ function HomeContent() {
     loading: shiftsLoading,
     hasLoadedOnce: shiftsLoadedOnce,
     createShift: createShiftHook,
+    createShiftsBulk: createShiftsBulkHook,
     deleteShift: deleteShiftHook,
     updateShift: updateShiftHook,
     refetchShifts,
@@ -207,6 +210,7 @@ function HomeContent() {
     shifts,
     presets,
     createShift: createShiftHook,
+    createShiftsBulk: createShiftsBulkHook,
     deleteShift: deleteShiftHook,
   });
 
@@ -349,10 +353,44 @@ function HomeContent() {
       ? selectedPresetIds.filter((id) => presetIdSet.has(id))
       : [];
 
+  // Range stamping: two taps pick the span, the bar below confirms it
+  const [rangeMode, setRangeMode] = useState(false);
+  const [rawPick, setRawPick] = useState<{ ctx: string; start?: string; end?: string }>({ ctx: "" });
+  const [rangeWeekdays, setRangeWeekdays] = useState<number[]>([...WEEKDAY_ORDER]);
+  const [rangeBusy, setRangeBusy] = useState(false);
+  const rangeActive = rangeMode && armedPresetIds.length > 0;
+  // A half-picked span belongs to the calendar and armed presets it was made with:
+  // a pick made under another context reads as empty, so nothing needs resetting in an effect
+  const rangeCtx = `${selectedCalendar}|${armedPresetIds.join(",")}|${rangeMode}`;
+  const rangePick = rawPick.ctx === rangeCtx ? rawPick : { ctx: rangeCtx };
+  // Also drop the stale value, or it would reappear when the same context comes back
+  // (range mode toggled off and on, calendar A to B to A, preset disarmed and re-armed)
+  if (rawPick.ctx !== rangeCtx && (rawPick.start || rawPick.end)) setRawPick({ ctx: rangeCtx });
+  const setRangePick = (next: { start?: string; end?: string }) => setRawPick({ ctx: rangeCtx, ...next });
+  const clearRangePick = () => setRawPick({ ctx: rangeCtx });
+
+  const rangeDates =
+    rangeActive && rangePick.start && rangePick.end
+      ? expandRange(rangePick.start, rangePick.end, rangeWeekdays)
+      : [];
+  const handleRangeConfirm = async () => {
+    if (rangeDates.length === 0 || rangeBusy) return;
+    setRangeBusy(true);
+    try {
+      if (await shiftActions.handleAddRange(armedPresetIds, rangeDates)) clearRangePick();
+    } finally {
+      setRangeBusy(false);
+    }
+  };
+
   const handleDayClick = (day: Date) => {
     selectDay(day);
     if (!isSameMonth(day, currentDate)) setCurrentDate(day);
-    if (armedPresetIds.length > 0) {
+    if (rangeActive) {
+      const key = formatDateToLocal(day);
+      // First tap (or a tap after a finished pick) starts a span, the next one ends it
+      setRangePick(rangePick.start && !rangePick.end ? { start: rangePick.start, end: key } : { start: key });
+    } else if (armedPresetIds.length > 0) {
       shiftActions.handleAddShift(day, armedPresetIds);
     } else if (!desktop) {
       setDaySheetOpen(true);
@@ -573,6 +611,27 @@ function HomeContent() {
         selectedPresetIds={armedPresetIds}
         onSelectPreset={handlePresetSelection}
         onManagePresets={() => dialogStates.setShowPresetManageDialog(true)}
+        rangeMode={rangeMode}
+        onRangeModeChange={setRangeMode}
+        rangeSelection={
+          rangeActive && rangePick.start
+            ? { start: rangePick.start, end: rangePick.end, weekdays: rangeWeekdays }
+            : undefined
+        }
+        renderRangeBar={(variant) => (
+          <RangeStampBar
+            variant={variant}
+            pick={rangePick}
+            weekdays={rangeWeekdays}
+            onWeekdaysChange={setRangeWeekdays}
+            count={rangeDates.length * armedPresetIds.length}
+            dayCount={rangeDates.length}
+            onConfirm={handleRangeConfirm}
+            // First press drops a pending pick, a second one (nothing picked) leaves range mode
+            onCancel={() => (rangePick.start ? clearRangePick() : setRangeMode(false))}
+            busy={rangeBusy}
+          />
+        )}
         sheetOpen={daySheetOpen}
         onSheetOpenChange={setDaySheetOpen}
         actions={{
