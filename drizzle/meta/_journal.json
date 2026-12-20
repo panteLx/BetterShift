@@ -239,6 +239,34 @@
       "when": 1797428048650,
       "tag": "0033_tidy_black_bolt",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1797428108650,
+      "tag": "0034_bent_invaders",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "6",
+      "when": 1797428168650,
+      "tag": "0035_backfill_workspaces",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "6",
+      "when": 1797428228650,
+      "tag": "0036_numerous_calypso",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "6",
+      "when": 1797428288650,
+      "tag": "0037_famous_peter_parker",
+      "breakpoints": true
     }
   ]
 }

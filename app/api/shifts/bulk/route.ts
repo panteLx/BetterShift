@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { calendars, shifts, shiftPresets } from "@/lib/db/schema";
+import { shifts, shiftPresets } from "@/lib/db/schema";
 import { and, eq, gte, inArray, lte } from "drizzle-orm";
 import { getSessionUser } from "@/lib/auth/sessions";
-import { getCalendarAccess } from "@/lib/auth/permissions";
+import { getCalendarAccess, findCalendarInWorkspace } from "@/lib/auth/permissions";
 import { rateLimit } from "@/lib/rate-limiter";
 import { formatDateToLocal, parseLocalDate } from "@/lib/date-utils";
 import { MAX_RANGE_DATES } from "@/lib/shift-range";
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
 
     const user = await getSessionUser(request.headers);
 
-    const [calendar] = await db.select().from(calendars).where(eq(calendars.id, calendarId));
+    const calendar = await findCalendarInWorkspace(calendarId);
     if (!calendar) {
       return NextResponse.json({ error: "Calendar not found" }, { status: 404 });
     }
