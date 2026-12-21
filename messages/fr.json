@@ -262,6 +262,8 @@
     "calendarOwn": "Affichage propre à ce calendrier",
     "calendarOwnHint": "S’applique à toutes les personnes ayant accès à ce calendrier.",
     "calendarOffNote": "Chacun voit ici son affichage personnel. Le vôtre se règle dans « Mon affichage ».",
+    "defaultViewMode": "Affichage par défaut",
+    "defaultViewModeHint": "Affichage de départ pour ceux qui n’en ont pas encore choisi sur leur appareil",
     "calendarLocked": "Défini pour ce calendrier. Seules les personnes qui gèrent le calendrier peuvent le modifier.",
     "limitAuto": "Auto"
   },

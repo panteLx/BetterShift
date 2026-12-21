@@ -262,6 +262,8 @@
     "calendarOwn": "Eigene Ansicht für diesen Kalender",
     "calendarOwnHint": "Gilt für alle mit Zugriff auf diesen Kalender.",
     "calendarOffNote": "Alle sehen hier ihre persönliche Ansicht. Deine stellst du unter „Meine Ansicht“ ein.",
+    "defaultViewMode": "Standardansicht",
+    "defaultViewModeHint": "Startansicht für alle, die auf ihrem Gerät noch keine gewählt haben",
     "calendarLocked": "Für diesen Kalender festgelegt. Ändern können das nur Personen, die den Kalender verwalten.",
     "limitAuto": "Auto"
   },

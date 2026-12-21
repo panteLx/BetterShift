@@ -262,6 +262,8 @@
     "calendarOwn": "Vlastní zobrazení pro tento kalendář",
     "calendarOwnHint": "Platí pro všechny, kdo mají k tomuto kalendáři přístup.",
     "calendarOffNote": "Každý tu vidí své osobní zobrazení. To vaše nastavíte v „Moje zobrazení“.",
+    "defaultViewMode": "Výchozí zobrazení",
+    "defaultViewModeHint": "Úvodní zobrazení pro všechny, kdo si na svém zařízení ještě žádné nevybrali",
     "calendarLocked": "Nastaveno pro tento kalendář. Změnit ho mohou jen ti, kdo kalendář spravují.",
     "limitAuto": "Auto"
   },

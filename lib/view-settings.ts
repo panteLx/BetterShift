@@ -1,8 +1,15 @@
 import { PRESET_COLORS } from "@/lib/constants";
 import type { ShiftSortOrder, ShiftSortType } from "@/lib/shift-display";
 
+export type CalendarViewMode = "month" | "week" | "list";
+
+/** Modes that have a surface; the switcher offers exactly these. */
+export const AVAILABLE_VIEW_MODES: readonly CalendarViewMode[] = ["month", "week", "list"];
+
 /** Display options a calendar can pin for everyone with access to it. */
 export interface CalendarViewSettings {
+  /** Starting view for anyone who has not picked one on their device yet */
+  defaultViewMode: CalendarViewMode;
   /** null shows as many as fit into the cell */
   shiftsPerDay: number | null;
   externalShiftsPerDay: number | null;
@@ -34,6 +41,7 @@ export const DEFAULT_HIGHLIGHT_COLOR =
   PRESET_COLORS.find((c) => c.name === "Amber")?.value ?? "#d97706";
 
 export const DEFAULT_CALENDAR_VIEW_SETTINGS: CalendarViewSettings = {
+  defaultViewMode: "month",
   shiftsPerDay: 3,
   externalShiftsPerDay: 3,
   showShiftNotes: false,
@@ -91,6 +99,7 @@ export function sanitizeCalendarViewSettings(input: unknown): CalendarViewSettin
   const src = isRecord(input) ? input : {};
   const d = DEFAULT_CALENDAR_VIEW_SETTINGS;
   return {
+    defaultViewMode: sanitizeEnum(src.defaultViewMode, AVAILABLE_VIEW_MODES, d.defaultViewMode),
     shiftsPerDay: sanitizeLimit(src.shiftsPerDay, d.shiftsPerDay),
     externalShiftsPerDay: sanitizeLimit(src.externalShiftsPerDay, d.externalShiftsPerDay),
     showShiftNotes: sanitizeBoolean(src.showShiftNotes, d.showShiftNotes),

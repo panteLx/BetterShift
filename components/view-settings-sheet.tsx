@@ -93,6 +93,7 @@ function ViewFields({
   value,
   onChange,
   disabled = false,
+  showDefaultView = false,
   stampBar,
   onlyMyShifts,
   wrapTitles,
@@ -100,6 +101,8 @@ function ViewFields({
   value: CalendarViewSettings;
   onChange: (patch: Partial<CalendarViewSettings>) => void;
   disabled?: boolean;
+  /** Only a calendar's own view carries a default view mode */
+  showDefaultView?: boolean;
   /** Only the personal view carries the stamp-bar toggle */
   stampBar?: { checked: boolean; onChange: (checked: boolean) => void };
   /** Only the personal view carries this, and only for signed-in accounts */
@@ -169,10 +172,26 @@ function ViewFields({
       )}
 
       <div className={cn("flex flex-col gap-6", disabled && LOCKED_FIELDS)}>
+        {showDefaultView && (
+          <section className="flex flex-col gap-3">
+            <Field label={t("view.defaultViewMode")} hint={t("view.defaultViewModeHint")}>
+              <ChoiceChips
+                value={value.defaultViewMode}
+                onChange={(defaultViewMode) => onChange({ defaultViewMode })}
+                disabled={disabled}
+                options={[
+                  { value: "month", label: t("calendarView.viewMonth") },
+                  { value: "week", label: t("calendarView.viewWeek") },
+                  { value: "list", label: t("calendarView.viewList") },
+                ]}
+              />
+            </Field>
+          </section>
+        )}
         <section
           className={cn(
             "flex flex-col gap-3",
-            hasPersonalSection && "border-t border-line pt-5"
+            (hasPersonalSection || showDefaultView) && "border-t border-line pt-5"
           )}
         >
           <SectionLabel className="mb-0">{t("view.density")}</SectionLabel>
@@ -417,6 +436,7 @@ function CalendarViewPanelBody({
               value={shown}
               onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
               disabled={!editable}
+              showDefaultView
             />
           </div>
         </div>
