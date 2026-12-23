@@ -13,6 +13,7 @@ import {
   processTodoToShift,
 } from "@/lib/external-calendar-utils";
 import { rateLimit } from "@/lib/rate-limiter";
+import { fetchPublicText } from "@/lib/safe-fetch";
 import {
   logUserAction,
   logSystemEvent,
@@ -56,20 +57,15 @@ export async function syncExternalCalendar(
     // Fetch the calendar from the specified URL with timeout protection
     let icsData: string;
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
-
       try {
-        const response = await fetch(fetchUrl, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch calendar: ${response.statusText}`);
-        }
-        icsData = await response.text();
+        // File imports are stored inline as base64 data: URLs; nothing to fetch
+        icsData = fetchUrl.startsWith("data:")
+          ? Buffer.from(
+              fetchUrl.slice(fetchUrl.indexOf(",") + 1),
+              "base64"
+            ).toString("utf8")
+          : await fetchPublicText(fetchUrl, AbortSignal.timeout(10000));
       } catch (fetchError) {
-        clearTimeout(timeoutId);
-
         // Check if this was a timeout/abort error
         if (fetchError instanceof Error && fetchError.name === "AbortError") {
           throw new Error(

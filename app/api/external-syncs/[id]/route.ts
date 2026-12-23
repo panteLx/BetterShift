@@ -58,7 +58,16 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(externalSync);
+    // The URL is a secret (private iCal address), so only managers get it
+    const canManage = await hasCapability(
+      user?.id,
+      externalSync.calendarId,
+      "manageExternalSync"
+    );
+
+    return NextResponse.json(
+      canManage ? externalSync : { ...externalSync, calendarUrl: "" }
+    );
   } catch (error) {
     console.error("Failed to fetch external sync:", error);
     return NextResponse.json(

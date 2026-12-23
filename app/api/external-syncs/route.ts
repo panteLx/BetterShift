@@ -54,7 +54,16 @@ export async function GET(request: NextRequest) {
       .where(eq(externalSyncs.calendarId, calendarId))
       .orderBy(desc(externalSyncs.createdAt));
 
-    return NextResponse.json(syncs);
+    // The URL is a secret (private iCal address), so only managers get it
+    const canManage = await hasCapability(
+      user?.id,
+      calendarId,
+      "manageExternalSync"
+    );
+
+    return NextResponse.json(
+      canManage ? syncs : syncs.map((sync) => ({ ...sync, calendarUrl: "" }))
+    );
   } catch (error) {
     console.error("Failed to fetch external syncs:", error);
     return NextResponse.json(
