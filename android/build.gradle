@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bettershift.offline'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.bettershift.offline'
+        minSdk 26
+        targetSdk 35
+        versionCode = Integer.parseInt(System.getenv('ANDROID_VERSION_CODE') ?: '7')
+        versionName = System.getenv('ANDROID_VERSION_NAME') ?: '0.6.2'
+    }
+
+    signingConfigs {
+        release {
+            // Never commit the keystore. CI supplies a temporary file from GitHub Actions secrets.
+            def keyPath = System.getenv('ANDROID_KEYSTORE_PATH')
+            if (keyPath) {
+                storeFile file(keyPath)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            def keyPath = System.getenv('ANDROID_KEYSTORE_PATH')
+            if (keyPath) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+}
+
+// Use the original BetterShift launcher artwork, not a recreated vector.
+def officialIconDir = layout.buildDirectory.dir("generated/bettershift-icon")
+tasks.register("copyBetterShiftIcon", Copy) {
+    from(rootProject.file("public/android/android-launchericon-192-192.png"))
+    into(officialIconDir.map { it.dir("drawable-nodpi") })
+    rename { "bettershift_official.png" }
+}
+android.sourceSets.main.res.srcDir(officialIconDir)
+tasks.named("preBuild").configure { dependsOn("copyBetterShiftIcon") }

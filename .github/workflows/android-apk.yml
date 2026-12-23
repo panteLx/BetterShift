@@ -1,0 +1,183 @@
+name: Android offline APK
+
+on:
+  push:
+    branches: [main, feat/android-offline-ocr]
+    paths:
+      - 'android/**'
+      - 'scripts/android-roster-ui.tsx'
+      - 'scripts/android-roster-parser.mjs'
+      - 'scripts/android-server-ui.tsx'
+      - 'scripts/build-android-roster.mjs'
+      - 'components/ui/**'
+      - 'app/globals.css'
+      - 'package-lock.json'
+      - 'settings.gradle'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - 'public/android/android-launchericon-192-192.png'
+      - '.github/workflows/android-apk.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'scripts/android-roster-ui.tsx'
+      - 'scripts/android-roster-parser.mjs'
+      - 'scripts/android-server-ui.tsx'
+      - 'scripts/build-android-roster.mjs'
+      - 'components/ui/**'
+      - 'app/globals.css'
+      - 'package-lock.json'
+      - 'settings.gradle'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - 'public/android/android-launchericon-192-192.png'
+      - '.github/workflows/android-apk.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android-apk:
+    # A new Android release triggers 'published'; do not recursively rebuild it.
+    if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'android-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'release' && 'main' || github.ref }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Install Android SDK platform
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -n 1)"
+          test -n "$SDKMANAGER"
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Bundle original BetterShift scanner components
+        run: |
+          npm ci --ignore-scripts
+          node scripts/build-android-roster.mjs
+      - name: Test offline WebView transport
+        run: |
+          node --check android/src/main/assets/bettershift-offline.js
+          node --check android/src/main/assets/roster-import.js
+          node --check android/src/main/assets/server-connection.js
+          node --test android/tests/offline-webview.test.mjs android/tests/roster.test.mjs
+      - name: Build and validate debug APK
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: ${{ github.event.release.tag_name || '0.6.2' }}
+        run: gradle --no-daemon :android:assembleDebug
+      - name: Upload debug build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterShift-Android-v0.6.2-debug
+          path: android/build/outputs/apk/debug/android-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Smoke-test release signing with a disposable CI key
+        if: github.event_name == 'pull_request'
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: '0.6.2-ci'
+        run: |
+          # This key is generated only for a disposable build verification.
+          # It is NEVER uploaded, published, or used for installable releases.
+          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/ci-smoke.p12" \
+            -storetype PKCS12 -storepass ci-smoke-only -keypass ci-smoke-only \
+            -alias ci-smoke -dname "CN=Android CI Smoke Test" \
+            -keyalg RSA -keysize 2048 -validity 1
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/ci-smoke.p12"
+          export ANDROID_KEYSTORE_PASSWORD="ci-smoke-only"
+          export ANDROID_KEY_ALIAS="ci-smoke"
+          export ANDROID_KEY_PASSWORD="ci-smoke-only"
+          gradle --no-daemon :android:assembleRelease
+          "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/35.0.0/apksigner" verify --verbose \
+            android/build/outputs/apk/release/android-release.apk
+          rm -f "$RUNNER_TEMP/ci-smoke.p12"
+
+      - name: Check whether stable signing is configured
+        if: github.event_name != 'pull_request'
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Stable signing not configured; upload the four ANDROID_* secrets to publish installable release upgrades."
+          fi
+      - name: Decode signing key into temporary runner storage
+        if: steps.signing.outputs.enabled == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/bettershift-release.jks"
+          test -s "$RUNNER_TEMP/bettershift-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/bettershift-release.jks" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        if: steps.signing.outputs.enabled == 'true'
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: ${{ github.event.release.tag_name || '0.6.2' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon :android:assembleRelease
+          APK="android/build/outputs/apk/release/android-release.apk"
+          test -s "$APK"
+          "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          cp "$APK" BetterShift-Android-signed.apk
+          printf '%s\n' "$GITHUB_RUN_NUMBER" > BetterShift-Android-version.txt
+          sha256sum BetterShift-Android-signed.apk > BetterShift-Android-sha256.txt
+      - name: Upload signed build artifact
+        if: steps.signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterShift-Android-signed
+          path: |
+            BetterShift-Android-signed.apk
+            BetterShift-Android-version.txt
+            BetterShift-Android-sha256.txt
+          retention-days: 90
+          if-no-files-found: error
+      - name: Publish signed APK on GitHub release
+        if: steps.signing.outputs.enabled == 'true' && (github.ref == 'refs/heads/main' || github.event_name == 'release')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || '' }}
+        run: |
+          if [ -n "$RELEASE_TAG" ]; then
+            gh release upload "$RELEASE_TAG" \
+              BetterShift-Android-signed.apk BetterShift-Android-version.txt BetterShift-Android-sha256.txt --clobber
+          else
+            TAG="android-v0.6.2-$GITHUB_RUN_NUMBER"
+            gh release create "$TAG" \
+              BetterShift-Android-signed.apk BetterShift-Android-version.txt BetterShift-Android-sha256.txt \
+              --target "$GITHUB_SHA" \
+              --title "BetterShift Android 0.6.2 (build $GITHUB_RUN_NUMBER)" \
+              --notes "Stable-key signed APK. Original BetterShift WebView online and offline, with account-bound scheduler outbox. See android/README.md." \
+              --prerelease
+          fi
+      - name: Delete temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/bettershift-release.jks"
