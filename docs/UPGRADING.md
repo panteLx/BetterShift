@@ -25,16 +25,16 @@ Breaking changes between BetterShift releases and the steps to get through them.
 
 ## Versions
 
-- [3.4.2](#342-from-341) — from `3.4.1`
+- [3.5.0](#350-from-341) — from `3.4.1`
 - [3.3.0](#330-from-320) — from `3.2.0`
 - [3.1.0](#310-from-300) — from `3.0.0`
 - [3.0.0](#300-from-22x) — from `2.2.x`
 
 ---
 
-## 3.4.2 (from 3.4.1)
+## 3.5.0 (from 3.4.1)
 
-Security release, please upgrade promptly.
+This release contains security fixes, please upgrade promptly.
 
 External calendar sync now only connects to public addresses. If you sync from a calendar server on your own network (including a public-looking name that resolves to a LAN address), add its hostname to `EXTERNAL_SYNC_ALLOWED_HOSTS` (comma-separated) and restart.
 
