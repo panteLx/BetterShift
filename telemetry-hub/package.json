@@ -15,7 +15,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260919.1",
     "typescript": "^6.0.3",
-    "wrangler": "^4.135.0"
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "esbuild": true,

@@ -49,6 +49,22 @@ updates:
         update-types:
           - "version-update:semver-major"
 
+  # Telemetry Cloudflare Worker, deployed separately from the app
+  - package-ecosystem: "npm"
+    directory: "/telemetry-hub"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Same reason as at the root: stay on 6.x.
+      - dependency-name: "typescript"
+        versions:
+          - ">= 7.0.0"
+
   # GitHub Actions workflows (root)
   - package-ecosystem: "github-actions"
     directory: "/"
