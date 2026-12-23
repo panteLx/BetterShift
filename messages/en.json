@@ -262,6 +262,8 @@
     "calendarOwn": "Own view for this calendar",
     "calendarOwnHint": "Applies to everyone with access to this calendar.",
     "calendarOffNote": "Everyone sees their personal view here. You set yours under “My view”.",
+    "defaultViewMode": "Default view",
+    "defaultViewModeHint": "Starting view for everyone who has not picked one on their device yet",
     "calendarLocked": "Set for this calendar. Only people who manage the calendar can change it.",
     "limitAuto": "Auto"
   },

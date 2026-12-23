@@ -262,6 +262,8 @@
     "calendarOwn": "Vista propria per questo calendario",
     "calendarOwnHint": "Vale per tutte le persone con accesso a questo calendario.",
     "calendarOffNote": "Qui ognuno vede la propria vista personale. La tua si imposta in «La mia vista».",
+    "defaultViewMode": "Vista predefinita",
+    "defaultViewModeHint": "Vista iniziale per chi non ne ha ancora scelta una sul proprio dispositivo",
     "calendarLocked": "Impostata per questo calendario. Solo chi gestisce il calendario può modificarla.",
     "limitAuto": "Auto"
   },

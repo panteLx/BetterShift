@@ -166,7 +166,10 @@ function HomeContent() {
     selectedPresetIds,
   });
 
-  const [storedViewMode, setViewMode] = useCalendarViewMode();
+  // A calendar's default view only matters while this device has not picked one itself
+  const calendarDefaultViewMode = calendars.find((c) => c.id === selectedCalendar)?.viewSettings
+    ?.defaultViewMode;
+  const [storedViewMode, setViewMode] = useCalendarViewMode(calendarDefaultViewMode);
   // Compare mode shares one month grid, whatever this device last used
   const viewMode: CalendarViewMode = isCompareMode ? "month" : storedViewMode;
 
