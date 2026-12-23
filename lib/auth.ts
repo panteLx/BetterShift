@@ -154,9 +154,8 @@ export const auth = betterAuth({
       enabled: true,
       updateEmailWithoutVerification: true,
     },
-    deleteUser: {
-      enabled: true,
-    },
+    // No deleteUser here: better-auth's own endpoint skips the password check for
+    // fresh sessions. Accounts are deleted through /api/auth/delete-account.
     additionalFields: {
       // Set on admin-created accounts (see POST /api/admin/users); input: false
       // blocks self-signup from setting it, but not the admin plugin's `data`
