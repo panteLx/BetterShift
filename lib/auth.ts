@@ -113,6 +113,9 @@ export const auth = betterAuth({
                 providerId: "custom-oidc",
                 clientId: CUSTOM_OIDC_CLIENT_ID,
                 clientSecret: CUSTOM_OIDC_CLIENT_SECRET!,
+                // Keeps the URL self-hosters registered with their provider
+                // before better-auth 1.7; the route there forwards it.
+                redirectURI: `${BETTER_AUTH_URL.replace(/\/+$/, "")}/api/auth/oauth2/callback/custom-oidc`,
                 discoveryUrl: CUSTOM_OIDC_ISSUER!,
                 pkce: CUSTOM_OIDC_PKCE,
                 scopes: CUSTOM_OIDC_SCOPES?.split(" ") || [

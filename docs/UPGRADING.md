@@ -25,12 +25,19 @@ Breaking changes between BetterShift releases and the steps to get through them.
 
 ## Versions
 
+- [3.6.0](#360-from-350) — from `3.5.0`
 - [3.5.0](#350-from-341) — from `3.4.1`
 - [3.3.0](#330-from-320) — from `3.2.0`
 - [3.1.0](#310-from-300) — from `3.0.0`
 - [3.0.0](#300-from-22x) — from `2.2.x`
 
 ---
+
+## 3.6.0 (from 3.5.0)
+
+better-auth was updated (1.6 → 1.7). No configuration change is needed: the custom OIDC callback URL stays `{BETTER_AUTH_URL}/api/auth/oauth2/callback/custom-oidc`, and there is no database migration.
+
+The ID token of your OIDC provider is now verified against its published keys, issuer, audience and nonce. A provider that returns a token failing these checks can no longer be used to sign in. Test the OIDC login after upgrading.
 
 ## 3.5.0 (from 3.4.1)
 

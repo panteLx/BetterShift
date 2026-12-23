@@ -11,14 +11,6 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      # 1.7 removes genericOAuthClient and changes the OIDC callback URL from
-      # /api/auth/oauth2/callback/:id to /api/auth/callback/:id, which would
-      # silently break every self-hoster's identity-provider configuration.
-      # That upgrade needs a deliberate migration with release notes, not an
-      # automatic PR.
-      - dependency-name: "better-auth"
-        versions:
-          - ">= 1.7.0"
       # 13.0 rewrote the driver onto N-API and dropped the prebuild-install
       # release assets. The npm package now ships prebuilds/, but it also ships
       # binding.gyp without an install script, so npm falls back to
