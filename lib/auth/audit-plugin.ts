@@ -50,8 +50,8 @@ export const auditLogPlugin = () => {
 
               // Log OIDC/OAuth callback events
               if (ctx.path.startsWith("/callback/") && newSession?.user) {
-                // Extract provider from path (e.g., /callback/google -> "google")
-                const provider = ctx.path.replace("/callback/", "");
+                // ctx.path is the route pattern ("/callback/:id")
+                const provider = String(ctx.params?.id);
 
                 // Determine if this is a registration or login
                 // Better Auth creates the user just before calling this hook
