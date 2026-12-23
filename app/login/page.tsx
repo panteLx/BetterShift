@@ -102,8 +102,8 @@ export default function LoginPage() {
 
     try {
       const returnUrl = safeReturnUrl(searchParams.get("returnUrl"));
-      const result = await signIn.oauth2({
-        providerId: "custom-oidc",
+      const result = await signIn.social({
+        provider: "custom-oidc",
         callbackURL: returnUrl,
         errorCallbackURL: "/login?local=1",
       });

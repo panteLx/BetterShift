@@ -1,7 +1,7 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
-import { genericOAuthClient, adminClient } from "better-auth/client/plugins";
+import { adminClient } from "better-auth/client/plugins";
 import { ac, roles } from "@/lib/auth/access-control";
 
 /**
@@ -21,7 +21,6 @@ export const authClient = createAuthClient({
       ? window.__PUBLIC_CONFIG__.auth.url
       : "",
   plugins: [
-    genericOAuthClient(),
     adminClient({
       ac,
       roles,

@@ -135,14 +135,11 @@ function ConnectProviders({ accounts }: { accounts: ConnectedAccount[] }) {
     const callbackURL = "/profile?section=accounts";
     const errorCallbackURL = "/profile?section=accounts";
     try {
-      const result =
-        provider === "custom-oidc"
-          ? await authClient.oauth2.link({
-              providerId: provider,
-              callbackURL,
-              errorCallbackURL,
-            })
-          : await authClient.linkSocial({ provider, callbackURL, errorCallbackURL });
+      const result = await authClient.linkSocial({
+        provider,
+        callbackURL,
+        errorCallbackURL,
+      });
       // On success the browser is redirected to the provider
       if (result?.error) {
         console.error(`Connect ${provider} error:`, result.error);
