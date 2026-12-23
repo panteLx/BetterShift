@@ -83,7 +83,7 @@ Calendar announcements are a separate feature with the same look: the `calendarA
 
 ### External calendar sync
 
-`syncExternalCalendar()` in `app/api/external-syncs/[id]/sync/route.ts` is the single implementation, exported so the auto-sync service reuses it; the route handler is just the manual entry point. It normalises `webcal://`, fetches with a 10s abort, parses with `ical.js`, expands recurrences, splits multi-day events, and diffs against existing shifts using a fingerprint (`createEventFingerprint` / `needsUpdate` in `lib/external-calendar-utils.ts`) so unchanged events are not rewritten. Every run appends a `syncLogs` row with created/updated/deleted counts, which is what drives the sync notification dialog.
+`syncExternalCalendar()` in `app/api/external-syncs/[id]/sync/route.ts` is the single implementation, exported so the auto-sync service reuses it; the route handler is just the manual entry point. It normalises `webcal://`, fetches with a 10s abort through `fetchPublicText()` in `lib/safe-fetch.ts` (public https addresses only, unless the host is in `EXTERNAL_SYNC_ALLOWED_HOSTS`; use it for any user-supplied URL), parses with `ical.js`, expands recurrences, splits multi-day events, and diffs against existing shifts using a fingerprint (`createEventFingerprint` / `needsUpdate` in `lib/external-calendar-utils.ts`) so unchanged events are not rewritten. Every run appends a `syncLogs` row with created/updated/deleted counts, which is what drives the sync notification dialog.
 
 Shifts produced this way carry `syncedFromExternal` and an `externalSyncId` and are read-only — check that flag before permitting an edit or delete.
 

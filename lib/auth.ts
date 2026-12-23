@@ -27,6 +27,27 @@ import {
 } from "@/lib/auth/env";
 
 export const auth = betterAuth({
+  // The admin plugin's HTTP endpoints only check "is an admin" and would bypass
+  // the rules in lib/auth/admin.ts. The app calls them server-side (auth.api)
+  // from app/api/admin/**, which this list does not affect.
+  disabledPaths: [
+    "/admin/ban-user",
+    "/admin/create-user",
+    "/admin/get-user",
+    "/admin/has-permission",
+    "/admin/impersonate-user",
+    "/admin/list-user-sessions",
+    "/admin/list-users",
+    "/admin/remove-user",
+    "/admin/revoke-user-session",
+    "/admin/revoke-user-sessions",
+    "/admin/set-role",
+    "/admin/set-user-password",
+    "/admin/stop-impersonating",
+    "/admin/unban-user",
+    "/admin/update-user",
+  ],
+
   // Base URL configuration (critical for reverse proxy setups)
   baseURL: BETTER_AUTH_URL,
   basePath: "/api/auth",
