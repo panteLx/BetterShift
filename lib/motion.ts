@@ -6,16 +6,14 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * Leaves a fading copy of `element` on top of itself, so whatever replaces its
- * content dissolves in. Call it right before the state change. A copy rather
- * than a view transition, because browsers ignore clicks on the elements a
- * view transition captures.
+ * A detached, inert picture of what `element` shows right now, for animating the
+ * old content away. Pinned to the visible part, so it neither jumps when the
+ * scroller resets nor covers the footer.
  */
-export function dissolve(element: HTMLElement | null): void {
-  const parent = element?.parentElement;
-  if (!element || !parent || prefersReducedMotion()) return;
+export function takeGhost(element: HTMLElement): HTMLElement | null {
+  const parent = element.parentElement;
+  if (!parent) return null;
 
-  // Pinned to the visible part, so it neither jumps when the scroller resets nor covers the footer
   const box = element.getBoundingClientRect();
   const frame = parent.getBoundingClientRect();
   const top = Math.max(box.top, frame.top);
@@ -29,7 +27,6 @@ export function dissolve(element: HTMLElement | null): void {
     width: `${box.width}px`,
     height: `${Math.max(0, Math.min(box.bottom, frame.bottom) - top)}px`,
     overflow: "hidden",
-    background: "var(--background)",
     pointerEvents: "none",
   });
 
@@ -42,14 +39,35 @@ export function dissolve(element: HTMLElement | null): void {
     width: `${box.width}px`,
     height: `${box.height}px`,
   });
+  // A copied entrance would play a second time
+  copy.querySelectorAll<HTMLElement>("[data-motion]").forEach((node) => delete node.dataset.motion);
   ghost.append(copy);
+  return ghost;
+}
 
-  parent.querySelector('[data-slot="calendar-ghost"]')?.remove();
-  parent.append(ghost);
+/** Puts a ghost on top of `element`, replacing one that is still on its way out */
+export function showGhost(element: HTMLElement, ghost: HTMLElement): void {
+  const parent = element.parentElement;
+  parent?.querySelector('[data-slot="calendar-ghost"]')?.remove();
+  parent?.append(ghost);
+}
+
+/**
+ * Leaves a fading copy of `element` on top of itself, so whatever replaces its
+ * content dissolves in. Call it right before the state change. A copy rather
+ * than a view transition, because browsers ignore clicks on the elements a
+ * view transition captures.
+ */
+export function dissolve(element: HTMLElement | null): void {
+  const ghost = element && !prefersReducedMotion() ? takeGhost(element) : null;
+  if (!element || !ghost) return;
+
+  ghost.style.background = "var(--background)";
+  showGhost(element, ghost);
 
   // Clones start scrolled to the top
   const originals = element.querySelectorAll("*");
-  copy.querySelectorAll("*").forEach((node, index) => {
+  ghost.firstElementChild?.querySelectorAll("*").forEach((node, index) => {
     const { scrollTop } = originals[index];
     if (scrollTop > 0) node.scrollTop = scrollTop;
   });

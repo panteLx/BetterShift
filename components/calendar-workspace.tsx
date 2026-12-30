@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { startOfMonth, startOfWeek } from "date-fns";
 import { RefreshCw, WifiOff } from "lucide-react";
@@ -29,7 +29,7 @@ import { useStampShortcuts } from "@/hooks/useStampShortcuts";
 import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { useConnectionStatus } from "@/hooks/useConnectionStatus";
 import { useShiftPresence } from "@/hooks/useShiftPresence";
-import { usePeriodMotion } from "@/hooks/usePeriodMotion";
+import { PeriodStage } from "@/components/period-stage";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useAuth } from "@/hooks/useAuth";
 import { CalendarViewMode } from "@/hooks/useCalendarViewMode";
@@ -211,14 +211,13 @@ export function CalendarWorkspace({
 
   const stampingEnabled = canStampPreset && isOnline && showStampBar;
   const step = viewMode === "week" ? "week" : "month";
-  const surfaceRef = useRef<HTMLDivElement>(null);
-  usePeriodMotion(surfaceRef, {
+  const stage = {
     unit: step,
     start: (step === "week"
       ? startOfWeek(currentDate, { weekStartsOn: 1 })
       : startOfMonth(currentDate)
     ).getTime(),
-  });
+  } as const;
   // Month and week grids only: the list already scrolls horizontally for its preset filter chips
   const swipe = useSwipeNavigation(
     () => onDateChange(stepDate(currentDate, step, 1)),
@@ -347,16 +346,15 @@ export function CalendarWorkspace({
           <main className="relative flex min-w-0 flex-1 flex-col overflow-x-clip pb-[18px]">
             <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-[18px] pt-3.5" />
             {hasBanner && <div className="flex flex-col gap-2 px-[18px] pt-3.5">{banners}</div>}
-            <div
-              ref={surfaceRef}
-              data-slot="calendar-surface"
+            <PeriodStage
+              {...stage}
               className={cn(
-                "flex min-h-0 flex-1 flex-col",
+                "min-h-0 flex-1",
                 !isOnline && "opacity-60"
               )}
             >
               {surface}
-            </div>
+            </PeriodStage>
             {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("desktop")}
             {stampingEnabled && (
               <StampDock
@@ -406,17 +404,16 @@ export function CalendarWorkspace({
             </Button>
           )}
         </div>
-        <div
-          ref={surfaceRef}
-          data-slot="calendar-surface"
+        <PeriodStage
+          {...stage}
           className={cn(
-            "flex flex-1 flex-col pb-1",
+            "flex-1 pb-1",
             viewMode === "list" && "min-h-0",
             !isOnline && "opacity-60"
           )}
         >
           {surface}
-        </div>
+        </PeriodStage>
       </main>
       <div className="shrink-0">
         {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("phone")}
