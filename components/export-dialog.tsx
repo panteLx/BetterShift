@@ -368,9 +368,14 @@ export function ExportPanel({
           {selectedFormat === "feed" ? t("common.close") : t("common.cancel")}
         </Button>
         {selectedFormat !== "feed" && (
-          <Button className="h-10 flex-1 gap-2 font-semibold" onClick={handleExport} disabled={loading}>
+          <Button
+            aria-busy={loading}
+            className="h-10 flex-1 gap-2 font-semibold"
+            onClick={handleExport}
+            disabled={loading}
+          >
             <Download className="size-4" />
-            {loading ? t("common.loading") : t("export.download")}
+            {t("export.download")}
           </Button>
         )}
       </PanelFooter>

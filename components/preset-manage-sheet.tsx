@@ -314,12 +314,13 @@ export function PresetsPanel({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isSaving}
             type="submit"
             form={formId}
             className="h-10 flex-1 font-semibold"
             disabled={!canSave}
           >
-            {isSaving ? t("common.saving") : t("presetSheet.save")}
+            {t("presetSheet.save")}
           </Button>
         </PanelFooter>
       )}

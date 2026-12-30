@@ -433,12 +433,13 @@ export function CustomFieldsPanel({ calendarId, onDirtyChange }: CustomFieldsPan
                 {t("common.cancel")}
               </Button>
               <Button
+                aria-busy={isSaving}
                 type="button"
                 className="h-10 flex-1 font-semibold"
                 onClick={handleSave}
                 disabled={!canSave}
               >
-                {isSaving ? t("common.saving") : t("common.save")}
+                {t("common.save")}
               </Button>
             </>
           ) : (

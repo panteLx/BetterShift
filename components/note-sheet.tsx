@@ -214,14 +214,13 @@ export function NoteSheet({
       </Button>
       {!isReadOnly && (
         <Button
+          aria-busy={isSaving}
           type="button"
           onClick={handleSave}
           disabled={isSaving || !form.text.trim() || (!!note && !hasChanges())}
           className="h-10 flex-1 font-semibold"
         >
-          {isSaving
-            ? t("common.saving")
-            : note
+          {note
               ? t("common.save")
               : t("noteSheet.createAction")}
         </Button>

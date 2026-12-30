@@ -70,12 +70,13 @@ export function UserBanDialog({ open, onOpenChange, user, onConfirm }: UserBanDi
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isSubmitting}
             variant="destructive"
             onClick={handleConfirm}
             disabled={!reason.trim() || isSubmitting}
             className="h-10 flex-1 font-semibold"
           >
-            {isSubmitting ? t("common.saving") : t("admin.confirmBan")}
+            {t("admin.confirmBan")}
           </Button>
         </>
       }

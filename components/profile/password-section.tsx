@@ -76,11 +76,12 @@ export function PasswordSection({ onChanged }: { onChanged?: () => void }) {
             {t("profile.discard")}
           </Button>
           <Button
+            aria-busy={form.isChanging}
             type="submit"
             className="h-10 flex-1 font-semibold lg:flex-none lg:px-4"
             disabled={form.isChanging}
           >
-            {form.isChanging ? t("common.saving") : t("auth.changePassword")}
+            {t("auth.changePassword")}
           </Button>
         </div>
       </PanelFooter>

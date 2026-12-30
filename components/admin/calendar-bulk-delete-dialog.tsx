@@ -68,12 +68,13 @@ export function CalendarBulkDeleteDialog({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isSubmitting}
             variant="destructive"
             onClick={handleConfirm}
             disabled={!understood || isSubmitting}
             className="h-10 flex-1 font-semibold"
           >
-            {isSubmitting ? t("common.saving") : t("admin.calendars.confirmDelete")}
+            {t("admin.calendars.confirmDelete")}
           </Button>
         </>
       }

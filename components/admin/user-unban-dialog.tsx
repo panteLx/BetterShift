@@ -49,8 +49,13 @@ export function UserUnbanDialog({ open, onOpenChange, user, onConfirm }: UserUnb
           >
             {t("common.cancel")}
           </Button>
-          <Button onClick={handleConfirm} disabled={isSubmitting} className="h-10 flex-1 font-semibold">
-            {isSubmitting ? t("common.saving") : t("admin.confirmUnban")}
+          <Button
+            aria-busy={isSubmitting}
+            onClick={handleConfirm}
+            disabled={isSubmitting}
+            className="h-10 flex-1 font-semibold"
+          >
+            {t("admin.confirmUnban")}
           </Button>
         </>
       }

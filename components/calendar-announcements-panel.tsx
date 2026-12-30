@@ -291,12 +291,13 @@ export function CalendarAnnouncementsPanel({
               {t("common.cancel")}
             </Button>
             <Button
+              aria-busy={isSaving}
               type="button"
               className="h-10 flex-1 font-semibold"
               onClick={handleSave}
               disabled={isSaving || !form.form.title.trim() || (!!form.editing && !form.isDirty)}
             >
-              {isSaving ? t("common.saving") : t("common.save")}
+              {t("common.save")}
             </Button>
           </>
         ) : (

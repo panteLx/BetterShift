@@ -2,7 +2,6 @@
 
 import { useState, useEffect, Suspense, useCallback, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
 import { addDays, isSameMonth, isSameWeek, startOfWeek } from "date-fns";
 import { ShiftWithCalendar } from "@/lib/types";
 import { CalendarNote } from "@/lib/db/schema";
@@ -26,7 +25,7 @@ import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { CalendarViewMode, useCalendarViewMode } from "@/hooks/useCalendarViewMode";
 import { EmptyCalendarState } from "@/components/empty-calendar-state";
 import { GuestEmptyState } from "@/components/guest-empty-state";
-import { FullscreenLoader } from "@/components/fullscreen-loader";
+import { CalendarSkeleton } from "@/components/calendar-skeleton";
 import { CalendarCompareSheet } from "@/components/calendar-compare-sheet";
 import { CompareWorkspace } from "@/components/compare-workspace";
 import { CalendarWorkspace } from "@/components/calendar-workspace";
@@ -55,7 +54,6 @@ function toDayLayout(view: CalendarViewSettings): DayLayoutOptions {
 function HomeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const t = useTranslations();
   const desktop = useMediaQuery(DESKTOP_QUERY, true);
 
   const { isGuest } = useAuth();
@@ -478,12 +476,12 @@ function HomeContent() {
     (!presetsLoadedOnce && presetsLoading) ||
     viewSettings.loading
   ) {
-    return <FullscreenLoader message={t("common.loading")} />;
+    return <CalendarSkeleton />;
   }
 
   if (isCompareMode) {
     if (compareData.isLoading) {
-      return <FullscreenLoader message={t("common.loading")} />;
+      return <CalendarSkeleton />;
     }
 
     const togglingDatesMap = new Map<string, Set<string>>();
@@ -658,7 +656,7 @@ function HomeContent() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<FullscreenLoader message="" />}>
+    <Suspense fallback={<CalendarSkeleton />}>
       <HomeContent />
     </Suspense>
   );

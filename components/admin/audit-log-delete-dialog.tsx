@@ -107,12 +107,13 @@ export function AuditLogDeleteDialog({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isLoading}
             variant="destructive"
             onClick={handleDelete}
             disabled={isLoading || (!deleteByIds && !beforeDate) || !confirmed}
             className="h-10 flex-1 font-semibold"
           >
-            {isLoading ? t("common.loading") : title}
+            {title}
           </Button>
         </>
       }

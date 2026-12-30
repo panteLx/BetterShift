@@ -151,11 +151,12 @@ function GeneralPanel({
           {t("common.cancel")}
         </Button>
         <Button
+          aria-busy={saving}
           className="h-10 flex-1 font-semibold lg:flex-none lg:px-4"
           disabled={!dirty || !name.trim() || saving}
           onClick={save}
         >
-          {saving ? t("common.saving") : t("common.save")}
+          {t("common.save")}
         </Button>
       </PanelFooter>
       <ConfirmationDialog

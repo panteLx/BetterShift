@@ -123,11 +123,12 @@ function BundleEditor({
           {t("common.cancel")}
         </Button>
         <Button
+          aria-busy={saving}
           className="h-10 flex-1 font-semibold"
           onClick={save}
           disabled={!form.dirty || !form.name.trim() || saving}
         >
-          {saving ? t("common.saving") : t("common.save")}
+          {t("common.save")}
         </Button>
       </div>
     </div>

@@ -204,11 +204,12 @@ export function PermissionAssignments({
               <>
                 <AccessLinkCreateForm form={linkForm} />
                 <Button
+                  aria-busy={linkForm.creating}
                   onClick={linkForm.create}
                   disabled={linkForm.creating || !linkForm.bundleId}
                   className="h-10 self-start font-semibold"
                 >
-                  {linkForm.creating ? t("sharingSheet.creating") : t("sharingSheet.createLink")}
+                  {t("sharingSheet.createLink")}
                 </Button>
               </>
             )}

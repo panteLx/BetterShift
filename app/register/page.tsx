@@ -217,11 +217,12 @@ export default function RegisterPage() {
         </Field>
 
         <Button
+          aria-busy={isLoading}
           type="submit"
           className="h-11 w-full rounded-[9px] text-[15px] font-semibold"
           disabled={isLoading}
         >
-          {isLoading ? t("common.loading") : t("authPage.registerTitle")}
+          {t("authPage.registerTitle")}
         </Button>
       </form>
 
