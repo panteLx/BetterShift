@@ -325,10 +325,10 @@ function HomeContent() {
   };
 
   const handleViewModeChange = (mode: CalendarViewMode) => {
-    // Week anchors on the focused day; leaving week re-anchors on it when the two drifted apart
     if (mode !== viewMode) {
       dissolve(document.querySelector<HTMLElement>('[data-slot="calendar-surface"]'));
     }
+    // Week anchors on the focused day; leaving week re-anchors on it when the two drifted apart
     if (!isSameMonth(selectedDay, currentDate) || mode === "week") setCurrentDate(selectedDay);
     setViewMode(mode);
   };

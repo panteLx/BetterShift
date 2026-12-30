@@ -118,15 +118,15 @@ async function updateShiftApi(
 
 // Context type for optimistic updates
 interface CreateShiftContext {
-  previous: ShiftWithCalendar[] | undefined;
+  optimisticId: string;
 }
 
 interface DeleteShiftContext {
-  previous: ShiftWithCalendar[] | undefined;
+  previous: ShiftWithCalendar | undefined;
 }
 
 interface UpdateShiftContext {
-  previous: ShiftWithCalendar[] | undefined;
+  previous: ShiftWithCalendar | undefined;
 }
 
 export function useShifts(calendarId: string | undefined) {
@@ -145,8 +145,22 @@ export function useShifts(calendarId: string | undefined) {
     queryFn: () => fetchShiftsApi(calendarId!),
     enabled: accessible,
     // A poll landing in a running save would drop the optimistic shift and bring it back
-    refetchInterval: () => (queryClient.isMutating() > 0 ? false : LIVE_REFETCH_INTERVAL),
+    refetchInterval: () => (queryClient.isMutating({ mutationKey: queryKeys.shifts.all }) > 0 ? false : LIVE_REFETCH_INTERVAL),
   });
+
+  // Saves can overlap (several presets, several days). Each one rolls back only its own shift,
+  // and only the last one refetches, because the server does not know the others yet.
+  const patchShifts = (patch: (shifts: ShiftWithCalendar[]) => ShiftWithCalendar[]) =>
+    queryClient.setQueryData<ShiftWithCalendar[]>(
+      queryKeys.shifts.byCalendar(calendarId!),
+      (old) => old && patch(old)
+    );
+
+  const refetchAfterLastSave = () => {
+    if (queryClient.isMutating({ mutationKey: queryKeys.shifts.all }) === 1) {
+      queryClient.invalidateQueries({ queryKey: queryKeys.shifts.all });
+    }
+  };
 
   // Create mutation with optimistic update
   const createMutation = useMutation<
@@ -155,17 +169,13 @@ export function useShifts(calendarId: string | undefined) {
     ShiftFormData,
     CreateShiftContext
   >({
+    mutationKey: queryKeys.shifts.all,
     mutationFn: (formData) => createShiftApi(calendarId!, formData),
     onMutate: async (formData) => {
       // Cancel outgoing refetches
       await queryClient.cancelQueries({
         queryKey: queryKeys.shifts.byCalendar(calendarId!),
       });
-
-      // Snapshot previous value
-      const previous = queryClient.getQueryData<ShiftWithCalendar[]>(
-        queryKeys.shifts.byCalendar(calendarId!)
-      );
 
       // Create optimistic shift
       const optimisticShift: ShiftWithCalendar = {
@@ -191,16 +201,10 @@ export function useShifts(calendarId: string | undefined) {
         (old = []) => [...old, optimisticShift]
       );
 
-      return { previous };
+      return { optimisticId: optimisticShift.id };
     },
     onError: (err, formData, context) => {
-      // Rollback on error
-      if (context?.previous) {
-        queryClient.setQueryData(
-          queryKeys.shifts.byCalendar(calendarId!),
-          context.previous
-        );
-      }
+      patchShifts((shifts) => shifts.filter((s) => s.id !== context?.optimisticId));
       console.error("Failed to create shift:", err);
       toast.error(
         err instanceof Error
@@ -208,19 +212,20 @@ export function useShifts(calendarId: string | undefined) {
           : t("common.createError", { item: t("shift.shift_one") })
       );
     },
-    onSuccess: () => {
+    onSuccess: (saved, _formData, context) => {
+      patchShifts((shifts) =>
+        shifts
+          .filter((s) => s.id !== saved.id)
+          .map((s) => (s.id === context.optimisticId ? saved : s))
+      );
       toast.success(t("common.created", { item: t("shift.shift_one") }));
     },
-    onSettled: () => {
-      // Refetch to get real data from server
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.shifts.byCalendar(calendarId!),
-      });
-    },
+    onSettled: refetchAfterLastSave,
   });
 
   // Range stamping: invalidate-only (no optimistic patch), a span can be a whole year
   const bulkMutation = useMutation<BulkShiftsResult, Error, BulkShiftsInput>({
+    mutationKey: queryKeys.shifts.all,
     mutationFn: (input) => createShiftsBulkApi(calendarId!, input),
     onMutate: async () => {
       await queryClient.cancelQueries({
@@ -238,24 +243,21 @@ export function useShifts(calendarId: string | undefined) {
     onSuccess: ({ created, skipped }) => {
       toast.success(t("calendarView.rangeResult", { created, skipped }));
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.shifts.byCalendar(calendarId!),
-      });
-    },
+    onSettled: refetchAfterLastSave,
   });
 
   // Delete mutation with optimistic update
   const deleteMutation = useMutation<void, Error, string, DeleteShiftContext>({
+    mutationKey: queryKeys.shifts.all,
     mutationFn: (id) => deleteShiftApi(id),
     onMutate: async (id) => {
       await queryClient.cancelQueries({
         queryKey: queryKeys.shifts.byCalendar(calendarId!),
       });
 
-      const previous = queryClient.getQueryData<ShiftWithCalendar[]>(
-        queryKeys.shifts.byCalendar(calendarId!)
-      );
+      const previous = queryClient
+        .getQueryData<ShiftWithCalendar[]>(queryKeys.shifts.byCalendar(calendarId!))
+        ?.find((s) => s.id === id);
 
       // Optimistically remove
       queryClient.setQueryData<ShiftWithCalendar[]>(
@@ -266,11 +268,9 @@ export function useShifts(calendarId: string | undefined) {
       return { previous };
     },
     onError: (err, id, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(
-          queryKeys.shifts.byCalendar(calendarId!),
-          context.previous
-        );
+      const { previous } = context ?? {};
+      if (previous) {
+        patchShifts((shifts) => [...shifts.filter((s) => s.id !== id), previous]);
       }
       console.error("Failed to delete shift:", err);
       toast.error(
@@ -282,11 +282,7 @@ export function useShifts(calendarId: string | undefined) {
     onSuccess: () => {
       toast.success(t("common.deleted", { item: t("shift.shift_one") }));
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.shifts.byCalendar(calendarId!),
-      });
-    },
+    onSettled: refetchAfterLastSave,
   });
 
   // Update mutation with optimistic update
@@ -296,15 +292,16 @@ export function useShifts(calendarId: string | undefined) {
     { id: string; formData: ShiftFormData },
     UpdateShiftContext
   >({
+    mutationKey: queryKeys.shifts.all,
     mutationFn: ({ id, formData }) => updateShiftApi(id, formData),
     onMutate: async ({ id, formData }) => {
       await queryClient.cancelQueries({
         queryKey: queryKeys.shifts.byCalendar(calendarId!),
       });
 
-      const previous = queryClient.getQueryData<ShiftWithCalendar[]>(
-        queryKeys.shifts.byCalendar(calendarId!)
-      );
+      const previous = queryClient
+        .getQueryData<ShiftWithCalendar[]>(queryKeys.shifts.byCalendar(calendarId!))
+        ?.find((s) => s.id === id);
 
       // Optimistically update the shift
       queryClient.setQueryData<ShiftWithCalendar[]>(
@@ -334,11 +331,9 @@ export function useShifts(calendarId: string | undefined) {
       return { previous };
     },
     onError: (err, variables, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(
-          queryKeys.shifts.byCalendar(calendarId!),
-          context.previous
-        );
+      const { previous } = context ?? {};
+      if (previous) {
+        patchShifts((shifts) => shifts.map((s) => (s.id === previous.id ? previous : s)));
       }
       console.error("Failed to update shift:", err);
       toast.error(
@@ -350,11 +345,7 @@ export function useShifts(calendarId: string | undefined) {
     onSuccess: () => {
       toast.success(t("common.updated", { item: t("shift.shift_one") }));
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.shifts.byCalendar(calendarId!),
-      });
-    },
+    onSettled: refetchAfterLastSave,
   });
 
   // Return API-compatible interface

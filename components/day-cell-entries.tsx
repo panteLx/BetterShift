@@ -283,10 +283,10 @@ export function ShiftChip({
   if (wrap) {
     return (
       <span
-        data-motion={motion}
-        className={cn(CHIP, "pl-[5px]")}
-        style={shiftVars(shift.color)}
-        title={title}
+      data-motion={motion}
+      className={cn(CHIP, "pl-[5px]")}
+      style={shiftVars(shift.color)}
+      title={title}
       >
         <span className="shift-rail w-[3px] shrink-0 self-stretch rounded-full" />
         <span className="min-w-0 flex-1">
@@ -315,10 +315,10 @@ export function ShiftChip({
 
   return (
     <span
-        data-motion={motion}
-        className={cn(CHIP, "pl-[5px]")}
-        style={shiftVars(shift.color)}
-        title={title}
+      data-motion={motion}
+      className={cn(CHIP, "pl-[5px]")}
+      style={shiftVars(shift.color)}
+      title={title}
       >
       <span className="shift-rail w-[3px] shrink-0 self-stretch rounded-full" />
       <span className="min-w-0 flex-1">

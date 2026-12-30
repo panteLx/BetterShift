@@ -15,26 +15,41 @@ export function dissolve(element: HTMLElement | null): void {
   const parent = element?.parentElement;
   if (!element || !parent || prefersReducedMotion()) return;
 
-  const ghost = element.cloneNode(true) as HTMLElement;
+  // Pinned to the visible part, so it neither jumps when the scroller resets nor covers the footer
+  const box = element.getBoundingClientRect();
+  const frame = parent.getBoundingClientRect();
+  const top = Math.max(box.top, frame.top);
+  const ghost = document.createElement("div");
   ghost.dataset.slot = "calendar-ghost";
   ghost.inert = true;
   Object.assign(ghost.style, {
-    position: "absolute",
-    left: `${element.offsetLeft}px`,
-    top: `${element.offsetTop}px`,
-    width: `${element.offsetWidth}px`,
-    height: `${element.offsetHeight}px`,
+    position: "fixed",
+    left: `${box.left}px`,
+    top: `${top}px`,
+    width: `${box.width}px`,
+    height: `${Math.max(0, Math.min(box.bottom, frame.bottom) - top)}px`,
     overflow: "hidden",
     background: "var(--background)",
     pointerEvents: "none",
   });
+
+  const copy = element.cloneNode(true) as HTMLElement;
+  delete copy.dataset.slot;
+  Object.assign(copy.style, {
+    position: "absolute",
+    left: "0",
+    top: `${box.top - top}px`,
+    width: `${box.width}px`,
+    height: `${box.height}px`,
+  });
+  ghost.append(copy);
 
   parent.querySelector('[data-slot="calendar-ghost"]')?.remove();
   parent.append(ghost);
 
   // Clones start scrolled to the top
   const originals = element.querySelectorAll("*");
-  ghost.querySelectorAll("*").forEach((node, index) => {
+  copy.querySelectorAll("*").forEach((node, index) => {
     const { scrollTop } = originals[index];
     if (scrollTop > 0) node.scrollTop = scrollTop;
   });
