@@ -100,7 +100,7 @@ export function PresetFormCard({
         e.preventDefault();
         onSubmit();
       }}
-      className="flex scroll-mt-4 flex-col gap-3 rounded-[11px] border border-line bg-surface-panel p-4"
+      className="flex scroll-mt-4 flex-col gap-3 rounded-lg border border-line bg-surface-panel p-4"
     >
       <div className="text-[14px] font-semibold text-fg-strong">
         {editing ? t("preset.edit") : t("presetSheet.newPreset")}

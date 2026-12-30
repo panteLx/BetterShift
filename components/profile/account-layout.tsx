@@ -37,7 +37,7 @@ export function AccountPageHeader({
   return (
     <header
       className={cn(
-        "flex shrink-0 items-center gap-3 border-b border-line bg-background px-4 py-3.5 lg:px-[22px] lg:py-4",
+        "flex shrink-0 items-center gap-3 border-b border-line bg-background px-4 py-3.5 lg:px-6 lg:py-4",
         className
       )}
     >

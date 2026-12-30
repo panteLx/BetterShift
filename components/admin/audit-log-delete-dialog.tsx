@@ -119,7 +119,7 @@ export function AuditLogDeleteDialog({
       }
     >
       {deleteByIds ? (
-        <div className="rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
+        <div className="rounded-md border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
           {t("admin.willDeleteSelectedLogs", { count: selectedLogIds.length })}
         </div>
       ) : (
@@ -136,7 +136,7 @@ export function AuditLogDeleteDialog({
             />
           </Field>
           {beforeDate && (
-            <div className="rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
+            <div className="rounded-md border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
               {t("admin.willDeleteLogsOlderThan", {
                 date: format(parseLocalDate(beforeDate), "PP", { locale: dateLocale }),
               })}

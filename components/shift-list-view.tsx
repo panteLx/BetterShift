@@ -384,7 +384,7 @@ export function ShiftListView({
                     onTouchMove={press.onTouchMove}
                     style={highlighted ? ({ "--highlight": highlightColor } as React.CSSProperties) : undefined}
                     className={cn(
-                      "flex cursor-pointer items-stretch gap-3 rounded-[10px] border-b border-line px-1.5 transition-[color,background-color,opacity] [-webkit-touch-callout:none]",
+                      "flex cursor-pointer items-stretch gap-3 rounded-md border-b border-line px-1.5 transition-[color,background-color,opacity] [-webkit-touch-callout:none]",
                       empty ? "py-1.5" : "py-2.5",
                       selected ? "bg-cell-selected" : "hover:bg-surface-panel",
                       highlighted && "day-highlight",

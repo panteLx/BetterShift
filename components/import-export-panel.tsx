@@ -40,7 +40,7 @@ export function ImportExportPanel({
 
   return (
     <>
-      <div className="shrink-0 px-[22px] pt-[18px]">
+      <div className="shrink-0 px-6 pt-[18px]">
         <SegmentedControl<Tab>
           value={tab}
           onChange={(next) => guarded(() => setTab(next))}

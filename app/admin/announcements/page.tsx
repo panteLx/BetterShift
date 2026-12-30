@@ -55,7 +55,7 @@ export default function AdminAnnouncementsPage() {
           <Button
             variant="outline"
             onClick={openCreate}
-            className="h-[38px] gap-2 rounded-[9px] font-semibold"
+            className="h-[38px] gap-2 rounded-md font-semibold"
           >
             <Plus className="size-4" />
             {t("admin.announcements.create")}
@@ -66,7 +66,7 @@ export default function AdminAnnouncementsPage() {
             type="button"
             onClick={openCreate}
             aria-label={t("admin.announcements.create")}
-            className="flex size-[34px] items-center justify-center rounded-[9px] border border-line text-fg-secondary"
+            className="flex size-[34px] items-center justify-center rounded-md border border-line text-fg-secondary"
           >
             <Plus className="size-[17px]" />
           </button>
@@ -74,7 +74,7 @@ export default function AdminAnnouncementsPage() {
       />
 
       {announcements.length === 0 ? (
-        <div className="rounded-[11px] border border-line bg-surface-card px-4 py-8 text-center">
+        <div className="rounded-lg border border-line bg-surface-card px-4 py-8 text-center">
           <p className="text-[14px] font-semibold text-fg-strong">
             {t("admin.announcements.empty")}
           </p>

@@ -52,7 +52,7 @@ export function ExternalSyncPanel({
       <PanelBody>
         <div className="flex flex-col gap-3.5">
           {syncs.length === 0 && !formOpen && (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-8 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-8 text-center text-[13px] text-fg-tertiary">
               {t("externalSync.noSyncs")}
             </p>
           )}

@@ -278,7 +278,7 @@ export function ExportPanel({
               />
               {range === "month" && (
                 <Select value={month} onValueChange={setMonth}>
-                  <SelectTrigger className="h-10 w-full rounded-[9px]" aria-label={t("export.monthLabel")}>
+                  <SelectTrigger className="h-10 w-full rounded-md" aria-label={t("export.monthLabel")}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -292,7 +292,7 @@ export function ExportPanel({
               )}
               {range === "year" && (
                 <Select value={year} onValueChange={setYear}>
-                  <SelectTrigger className="h-10 w-full rounded-[9px]" aria-label={t("export.yearLabel")}>
+                  <SelectTrigger className="h-10 w-full rounded-md" aria-label={t("export.yearLabel")}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -335,7 +335,7 @@ export function ExportPanel({
                           )
                         }
                         className={cn(
-                          "flex items-center gap-3 rounded-[10px] border px-3 py-2.5 text-left",
+                          "flex items-center gap-3 rounded-md border px-3 py-2.5 text-left",
                           selected ? "border-brand bg-surface-today" : "border-line bg-surface-card"
                         )}
                       >

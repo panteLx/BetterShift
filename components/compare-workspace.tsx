@@ -259,7 +259,7 @@ function CompareDesktop({
               type="button"
               disabled={dayShifts.length === 0}
               onClick={() => onOpenDayShifts(selectedDay, dayShifts)}
-              className="flex min-w-0 flex-1 items-center gap-3 rounded-[11px] border border-line bg-surface-card px-3 py-3 text-left transition-colors enabled:hover:bg-surface-panel"
+              className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-surface-card px-3 py-3 text-left transition-colors enabled:hover:bg-surface-panel"
             >
               <span className="h-6 w-1 shrink-0 rounded-full" style={{ backgroundColor: calendar.color }} />
               <span className="shrink-0 text-[13.5px] font-semibold text-fg-strong">{calendar.name}</span>
@@ -522,7 +522,7 @@ function CompareMobile({
             {calendars.map((calendar) => (
               <span
                 key={calendar.id}
-                className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[10px] border-[1.5px] px-3 text-[13.5px] font-semibold"
+                className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-md border-[1.5px] px-3 text-[13.5px] font-semibold"
                 style={{
                   borderColor: calendar.color,
                   color: calendar.color,
@@ -538,7 +538,7 @@ function CompareMobile({
                 type="button"
                 onClick={onAddCalendar}
                 aria-label={t("calendarCompare.addCalendar")}
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-dashed border-control text-fg-secondary"
+                className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dashed border-control text-fg-secondary"
               >
                 <Plus className="size-4" />
               </button>
@@ -661,7 +661,7 @@ function CompareMobile({
                 type="button"
                 disabled={dayShifts.length === 0}
                 onClick={() => onOpenDayShifts(selectedDay, dayShifts)}
-                className="flex items-center gap-2.5 rounded-[10px] border border-line bg-surface-card px-3 py-2.5 text-left"
+                className="flex items-center gap-2.5 rounded-md border border-line bg-surface-card px-3 py-2.5 text-left"
               >
                 <span className="h-5 w-1 shrink-0 rounded-full" style={{ backgroundColor: calendar.color }} />
                 <span className="min-w-0 flex-1 truncate text-[13.5px] text-fg-strong">

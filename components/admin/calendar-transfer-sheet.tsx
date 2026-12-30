@@ -207,7 +207,7 @@ export function CalendarTransferSheet({
         </div>
 
         {showResults && (
-          <div className="flex max-h-64 flex-col overflow-y-auto rounded-[11px] border border-line bg-surface-card">
+          <div className="flex max-h-64 flex-col overflow-y-auto rounded-lg border border-line bg-surface-card">
             {searchResults.map((user) => (
               <button
                 key={user.id}

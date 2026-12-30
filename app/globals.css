@@ -94,11 +94,11 @@
   --color-dock-line: var(--dock-line);
   --color-dock-ink: var(--dock-ink);
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 14px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
 
   --shadow-window: var(--elevation-window);
   --shadow-sheet: var(--elevation-sheet);
@@ -166,10 +166,11 @@
   --dock-line: rgb(255 255 255 / 0.14);
   --dock-ink: #e4e7ec;
 
-  --elevation-window: 0 12px 32px -12px rgb(16 24 40 / 0.18);
-  --elevation-sheet: 0 -14px 34px -14px rgb(16 24 40 / 0.34);
+  --elevation-window: 0 2px 4px rgb(16 24 40 / 0.04), 0 20px 48px -12px rgb(16 24 40 / 0.2);
+  --elevation-sheet: 0 -1px 3px rgb(16 24 40 / 0.05), 0 -16px 44px -12px rgb(16 24 40 / 0.22);
   --elevation-segment: 0 1px 2px rgb(16 24 40 / 0.08);
-  --elevation-dock: 0 16px 32px -10px rgb(16 24 40 / 0.45);
+  --elevation-dock: 0 2px 4px rgb(16 24 40 / 0.12), 0 14px 36px -10px rgb(16 24 40 / 0.36);
+  --elevation-menu: 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 28px -8px rgb(16 24 40 / 0.16);
 
   /* shadcn semantic mapping */
   --background: #ffffff;
@@ -262,10 +263,11 @@
   --dock-line: #29334a;
   --dock-ink: #e4e7ec;
 
-  --elevation-window: 0 12px 32px -12px rgb(0 0 0 / 0.5);
-  --elevation-sheet: 0 -14px 34px -14px rgb(0 0 0 / 0.6);
+  --elevation-window: 0 2px 4px rgb(0 0 0 / 0.3), 0 20px 48px -12px rgb(0 0 0 / 0.6);
+  --elevation-sheet: 0 -1px 3px rgb(0 0 0 / 0.3), 0 -16px 44px -12px rgb(0 0 0 / 0.6);
   --elevation-segment: 0 1px 2px rgb(0 0 0 / 0.3);
-  --elevation-dock: 0 16px 32px -10px rgb(0 0 0 / 0.6);
+  --elevation-dock: 0 2px 4px rgb(0 0 0 / 0.3), 0 14px 36px -10px rgb(0 0 0 / 0.6);
+  --elevation-menu: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -8px rgb(0 0 0 / 0.6);
 
   --background: #0c111b;
   --foreground: var(--fg-strong);
@@ -484,11 +486,63 @@ button[aria-busy="true"]::after {
     --pop-scale: 1;
   }
   /* Safety net for motion that does not read the tokens; busy indicators keep moving */
-  *:not(.animate-spin, [aria-busy="true"]),
+  *:not(.animate-spin, [aria-busy="true"], [data-panel-scroll]),
   *::before,
   *:not([aria-busy="true"])::after {
     animation-duration: 0s !important;
     transition-duration: 0s !important;
+  }
+}
+
+/* Menus and popovers share one soft shadow and corner */
+[data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]) {
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-menu);
+}
+[data-radix-popper-content-wrapper] :is([role^="menuitem"], [role="option"]) {
+  border-radius: var(--radius-sm);
+}
+
+/* Panels have no lines above and below their body; the content fades where more is hidden */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  [data-panel-scroll] {
+    mask-image: linear-gradient(
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+    animation:
+      panel-fade-top linear both,
+      panel-fade-bottom linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 20px,
+      calc(100% - 20px) 100%;
+  }
+}
+@keyframes panel-fade-top {
+  to {
+    --fade-top: 20px;
+  }
+}
+@keyframes panel-fade-bottom {
+  from {
+    --fade-bottom: 20px;
+  }
+  to {
+    --fade-bottom: 0px;
   }
 }
 

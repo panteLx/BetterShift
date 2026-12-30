@@ -85,7 +85,7 @@ export function CalendarBulkDeleteDialog({
 
       <section>
         <SectionLabel>{t("admin.calendars.calendarsToDelete")}</SectionLabel>
-        <ul className="flex flex-col divide-y divide-line-subtle rounded-[11px] border border-line bg-surface-card">
+        <ul className="flex flex-col divide-y divide-line-subtle rounded-lg border border-line bg-surface-card">
           {calendars.slice(0, PREVIEW_LIMIT).map((calendar) => (
             <li key={calendar.id} className="flex items-center gap-2.5 px-3.5 py-2.5">
               <span

@@ -176,7 +176,7 @@ export function CalendarAnnouncementsPanel({
       <PanelBody>
         <div className="flex flex-col gap-4">
           {announcements.length === 0 && !isLoading && (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
               {t("calendarAnnouncements.empty")}
             </p>
           )}

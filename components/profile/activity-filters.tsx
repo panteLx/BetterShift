@@ -175,7 +175,7 @@ export function ActivityToolbar({
       type="button"
       onClick={desktop ? undefined : () => setSheetOpen(true)}
       className={cn(
-        "flex h-11 shrink-0 items-center gap-2 rounded-[9px] border px-3.5 text-[13.5px] font-medium transition-colors hover:bg-surface-panel lg:h-[38px]",
+        "flex h-11 shrink-0 items-center gap-2 rounded-md border px-3.5 text-[13.5px] font-medium transition-colors hover:bg-surface-panel lg:h-[38px]",
         count > 0 ? "border-brand bg-brand-soft text-brand-ink" : "border-line bg-surface-card text-fg-body"
       )}
     >
@@ -199,13 +199,13 @@ export function ActivityToolbar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t("activityLog.searchPlaceholder")}
             aria-label={t("activityLog.searchPlaceholder")}
-            className="h-11 rounded-[9px] pl-9 text-[14px] lg:h-[38px] lg:text-[13.5px]"
+            className="h-11 rounded-md pl-9 text-[14px] lg:h-[38px] lg:text-[13.5px]"
           />
         </div>
         {desktop ? (
           <Popover>
             <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-            <PopoverContent align="end" className="w-[400px] rounded-[12px] border-line bg-background p-4">
+            <PopoverContent align="end" className="w-[400px] rounded-lg border-line bg-background p-4">
               <FilterFields filters={filters} onChange={onChange} />
               {anyActive && (
                 <Button variant="ghost" size="sm" onClick={onClear} className="mt-3 h-8 px-2 text-fg-secondary">

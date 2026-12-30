@@ -281,7 +281,7 @@ export function UserTable({
 
       <div className="flex flex-col gap-[9px] lg:hidden">
         {users.length === 0 ? (
-          <div className="rounded-[11px] border border-line">{empty}</div>
+          <div className="rounded-lg border border-line">{empty}</div>
         ) : (
           users.map((user) => (
             <UserCard key={user.id} user={user} onClick={() => handlers.onUserClick(user)} />

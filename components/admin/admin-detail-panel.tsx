@@ -38,7 +38,7 @@ export function AdminDetailPanel({ open, onOpenChange, title, subtitle, children
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/20 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <DialogPrimitive.Content className="fixed bottom-3 right-3 top-3 z-50 flex w-[440px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[14px] border border-control bg-background shadow-window outline-none duration-200 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right-8 data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:slide-in-from-right-8 data-[state=open]:fade-in-0 dark:bg-surface-panel">
+        <DialogPrimitive.Content className="fixed bottom-3 right-3 top-3 z-50 flex w-[440px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-control bg-background shadow-window outline-none duration-200 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right-8 data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:slide-in-from-right-8 data-[state=open]:fade-in-0 dark:bg-surface-panel">
           <div className="flex shrink-0 items-start gap-3 border-b border-line px-[18px] py-4">
             <div className="min-w-0 flex-1">
               <DialogPrimitive.Title className="truncate text-[17px] font-semibold leading-tight tracking-[-0.01em] text-fg-strong">

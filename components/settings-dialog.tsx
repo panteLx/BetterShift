@@ -404,7 +404,7 @@ export function SettingsDialog({
         description={t("settings.description")}
       >
         <div className="flex min-h-0 flex-1">
-          <SectionNav active={active} className="flex w-[278px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-line bg-surface-panel p-2.5">
+          <SectionNav active={active} className="flex w-[278px] shrink-0 flex-col gap-1 overflow-y-auto bg-surface-panel p-2.5">
             {items.map((item) => {
               const selected = item.id === active;
               return (

@@ -156,7 +156,7 @@ function BundleRow({
     bundle.usage.shareCount + bundle.usage.tokenCount + (bundle.usage.isGuestBundle ? 1 : 0);
 
   return (
-    <div className="rounded-[11px] border border-line">
+    <div className="rounded-lg border border-line">
       <div className="flex items-center gap-1 px-2 py-1.5">
         <div
           role="button"

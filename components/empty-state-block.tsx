@@ -26,7 +26,7 @@ export function EmptyStateBlock({
     <div className="flex w-full max-w-[520px] flex-col items-center gap-4 text-center">
       <div
         className={cn(
-          "flex size-[52px] items-center justify-center rounded-[14px]",
+          "flex size-[52px] items-center justify-center rounded-xl",
           TONES[tone]
         )}
       >
@@ -51,4 +51,4 @@ export function EmptyStateBlock({
 
 /** Button sizing for the actions of an EmptyStateBlock; give icons `size-[17px]`. */
 export const stateActionClass =
-  "h-[42px] gap-2 rounded-[9px] px-[18px] text-[14px] font-semibold has-[>svg]:px-[18px]";
+  "h-11 gap-2 rounded-md px-[18px] text-[14px] font-semibold has-[>svg]:px-[18px]";

@@ -29,7 +29,7 @@ const SAMPLE_VACATION = "#047857";
 
 // 16px on phones keeps iOS from zooming into the field on focus.
 export const authInputClass =
-  "h-[42px] rounded-[9px] px-[13px] text-base sm:text-[14px]";
+  "h-11 rounded-md px-[13px] text-base sm:text-[14px]";
 
 export function AuthShell({
   title,
@@ -53,7 +53,7 @@ export function AuthShell({
 
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh w-[420px] shrink-0 flex-col overflow-y-auto px-[34px] py-9 lg:flex dark:border-r",
+          "sticky top-3 my-3 ml-3 hidden h-[calc(100dvh-24px)] w-[420px] shrink-0 flex-col overflow-y-auto rounded-2xl px-[34px] py-9 lg:flex dark:border",
           BRAND_SURFACE,
         )}
       >
@@ -66,7 +66,7 @@ export function AuthShell({
         <div className="flex w-full max-w-[380px] flex-col gap-[18px]">
           <AnnouncementBanners placement="auth" />
           <div>
-            <h1 className="text-[21px] font-semibold tracking-[-0.02em] text-fg-strong">
+            <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-fg-strong">
               {title}
             </h1>
             {description && (
@@ -223,7 +223,7 @@ export function PasswordInput({
         aria-label={label}
         aria-pressed={visible}
         title={label}
-        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[9px] text-fg-tertiary outline-none transition-colors hover:text-fg-body focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-fg-tertiary outline-none transition-colors hover:text-fg-body focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
       >
         <Icon className="size-[17px]" />
       </button>

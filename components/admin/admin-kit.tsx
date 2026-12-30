@@ -39,7 +39,7 @@ export function AdminPageHeader({
       <Link
         href="/"
         aria-label={t("admin.backToApp")}
-        className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] border border-line text-fg-secondary lg:hidden"
+        className="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-line text-fg-secondary lg:hidden"
       >
         <ArrowLeft className="size-[17px]" />
       </Link>
@@ -80,7 +80,7 @@ export function AdminSearch({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-[38px] rounded-[9px] pl-9 text-[13.5px]"
+        className="h-[38px] rounded-md pl-9 text-[13.5px]"
       />
     </div>
   );
@@ -97,7 +97,7 @@ export function AdminTableCard({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden rounded-[12px] border border-line bg-surface-card", className)}>
+    <div className={cn("overflow-hidden rounded-lg border border-line bg-surface-card", className)}>
       {children}
       {footer && (
         <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-panel px-4 py-3 text-[12.5px] text-fg-secondary">
@@ -169,7 +169,7 @@ export function AdminMobileCard({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-[11px] border border-line px-3.5 py-3 text-left lg:hidden",
+        "flex w-full flex-col gap-2 rounded-lg border border-line px-3.5 py-3 text-left lg:hidden",
         muted ? "bg-surface-panel" : "bg-surface-card"
       )}
     >
@@ -256,7 +256,7 @@ export function DetailSection({ label, children }: { label: ReactNode; children:
 
 export function StatTile({ label, value }: { label: ReactNode; value: number }) {
   return (
-    <div className="rounded-[10px] border border-line bg-surface-card px-3 py-2.5">
+    <div className="rounded-md border border-line bg-surface-card px-3 py-2.5">
       <div className={cn("font-mono text-[19px] font-medium", value === 0 ? "text-fg-faint" : "text-fg-strong")}>
         {value}
       </div>

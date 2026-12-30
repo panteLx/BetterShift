@@ -106,7 +106,7 @@ export function CalendarDetailsSheet({
       ) : (
         <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="min-w-0 rounded-[11px] border border-line bg-surface-card px-3.5 py-[13px]">
+            <div className="min-w-0 rounded-lg border border-line bg-surface-card px-3.5 py-[13px]">
               <div className="flex min-w-0 items-center gap-[9px]">
                 <span
                   className="shift-rail size-2.5 shrink-0 rounded-full"
@@ -124,7 +124,7 @@ export function CalendarDetailsSheet({
               </div>
             </div>
 
-            <div className="min-w-0 rounded-[11px] border border-line bg-surface-card px-3.5 py-[13px]">
+            <div className="min-w-0 rounded-lg border border-line bg-surface-card px-3.5 py-[13px]">
               <div className="eyebrow">{t("admin.calendars.owner")}</div>
               {orphaned ? (
                 <div className="mt-[9px] flex flex-col items-start gap-1.5">

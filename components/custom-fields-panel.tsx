@@ -271,7 +271,7 @@ export function CustomFieldsPanel({ calendarId, onDirtyChange }: CustomFieldsPan
       <PanelBody>
         <div className="flex flex-col gap-4">
           {customFields.length === 0 && !isLoading && (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
               {t("customFields.empty")}
             </p>
           )}
@@ -345,7 +345,7 @@ export function CustomFieldsPanel({ calendarId, onDirtyChange }: CustomFieldsPan
                 >
                   <SelectTrigger
                     id="custom-field-type"
-                    className="h-10 w-full rounded-[9px] px-3 text-[14px] data-[size=default]:h-10"
+                    className="h-10 w-full rounded-md px-3 text-[14px] data-[size=default]:h-10"
                   >
                     <SelectValue />
                   </SelectTrigger>

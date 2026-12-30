@@ -82,7 +82,7 @@ function MoreChip({ variant, count, active, open, className, ...props }: MoreChi
         aria-expanded={open}
         {...props}
         className={cn(
-          "flex h-12 shrink-0 items-center gap-2.5 rounded-[10px] border py-1.5 pl-2 pr-2.5 text-left transition-colors",
+          "flex h-12 shrink-0 items-center gap-2.5 rounded-md border py-1.5 pl-2 pr-2.5 text-left transition-colors",
           active.length > 0
             ? "border-brand bg-brand-soft"
             : open
@@ -149,7 +149,7 @@ function MoreChip({ variant, count, active, open, className, ...props }: MoreChi
       {...props}
       className={cn(
         "flex shrink-0 items-center gap-[7px] px-2.5 text-[12.5px] font-medium transition-colors",
-        dock ? "h-[30px] rounded-lg" : "h-7 rounded-[7px] border",
+        dock ? "h-[30px] rounded-md" : "h-7 rounded-[7px] border",
         tone,
         className
       )}
@@ -250,7 +250,7 @@ export function MorePresets({
         align={variant === "dock" ? "end" : "start"}
         sideOffset={8}
         collisionPadding={12}
-        className="w-[260px] rounded-[12px] border-line bg-surface-card p-1"
+        className="w-[260px] rounded-lg border-line bg-surface-card p-1"
       >
         <SecondaryPresetList
           presets={presets}
@@ -303,7 +303,7 @@ export function MultiSelectToggle({
       className={cn(
         "flex shrink-0 items-center justify-center transition-colors",
         variant === "dock"
-          ? "size-[30px] rounded-lg"
+          ? "size-[30px] rounded-md"
           : variant === "bar"
             ? "size-9 rounded-lg"
             : "size-7 rounded-[7px]",
@@ -355,7 +355,7 @@ export function StampDock({
           <button
             type="button"
             onClick={onManage}
-            className="flex h-[30px] shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-dock-ink hover:bg-white/10"
+            className="flex h-[30px] shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-medium text-dock-ink hover:bg-white/10"
           >
             <Plus className="size-3.5" />
             {t("calendarView.createPreset")}
@@ -378,7 +378,7 @@ export function StampDock({
                   : `${preset.title} · ${preset.startTime}–${preset.endTime}`
               }
               className={cn(
-                "flex h-[30px] shrink-0 items-center gap-[7px] rounded-lg px-2.5 text-[12.5px] font-medium transition-colors",
+                "flex h-[30px] shrink-0 items-center gap-[7px] rounded-md px-2.5 text-[12.5px] font-medium transition-colors",
                 active ? "bg-brand text-white" : "text-dock-ink hover:bg-white/10"
               )}
             >
@@ -445,7 +445,7 @@ export function StampDock({
         onClick={onManage}
         title={t("calendarView.managePresets")}
         aria-label={t("calendarView.managePresets")}
-        className="flex size-[30px] shrink-0 items-center justify-center rounded-lg text-fg-faint transition-colors hover:bg-white/10 hover:text-white"
+        className="flex size-[30px] shrink-0 items-center justify-center rounded-md text-fg-faint transition-colors hover:bg-white/10 hover:text-white"
       >
         <SlidersHorizontal className="size-[15px]" />
       </button>
@@ -476,7 +476,7 @@ export function MobilePresetBar({
     <div className="border-t border-line bg-surface-panel">
       {moreOpen && (
         <div className="px-3 pt-2.5">
-          <div className="rounded-[10px] border border-line bg-surface-card p-1">
+          <div className="rounded-md border border-line bg-surface-card p-1">
             <SecondaryPresetList
               touch
               presets={secondary}
@@ -496,7 +496,7 @@ export function MobilePresetBar({
             <button
               type="button"
               onClick={onManage}
-              className="flex h-12 shrink-0 items-center gap-2 rounded-[10px] border border-dashed border-control px-3 text-[13px] font-medium text-fg-secondary"
+              className="flex h-12 shrink-0 items-center gap-2 rounded-md border border-dashed border-control px-3 text-[13px] font-medium text-fg-secondary"
             >
               <Plus className="size-4" />
               {t("calendarView.createPreset")}
@@ -511,7 +511,7 @@ export function MobilePresetBar({
                 aria-pressed={on}
                 onClick={() => onSelectPreset(preset.id, multiMode)}
                 className={cn(
-                  "flex h-12 shrink-0 items-center gap-2.5 rounded-[10px] border py-1.5 pl-2 pr-3 text-left transition-colors",
+                  "flex h-12 shrink-0 items-center gap-2.5 rounded-md border py-1.5 pl-2 pr-3 text-left transition-colors",
                   on
                     ? "border-brand bg-brand-soft"
                     : "border-line bg-surface-card"
@@ -554,7 +554,7 @@ export function MobilePresetBar({
                 aria-pressed={allSelected}
                 onClick={() => toggleGroupSelection(ids, activeIds, onSelectPreset)}
                 className={cn(
-                  "flex h-12 shrink-0 items-center gap-2 rounded-[10px] border border-dashed px-3 text-left transition-colors",
+                  "flex h-12 shrink-0 items-center gap-2 rounded-md border border-dashed px-3 text-left transition-colors",
                   allSelected
                     ? "border-brand bg-brand-soft text-brand-ink"
                     : "border-control text-fg-secondary"

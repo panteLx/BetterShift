@@ -235,7 +235,7 @@ export function PresetsPanel({
               <Loader2 className="size-5 animate-spin" />
             </div>
           ) : (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
               {t("preset.noPresets")}
             </p>
           ))}
@@ -263,7 +263,7 @@ export function PresetsPanel({
               type="button"
               onClick={() => setArchiveOpen((current) => !current)}
               aria-expanded={archiveOpen}
-              className="flex w-full items-center gap-1.5 rounded-[9px] px-1 py-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-fg-tertiary transition-colors hover:text-fg-secondary"
+              className="flex w-full items-center gap-1.5 rounded-md px-1 py-1.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-fg-tertiary transition-colors hover:text-fg-secondary"
             >
               {t("presetSheet.archivedSection")}
               <span className="font-mono normal-case tracking-normal opacity-70">

@@ -58,7 +58,7 @@ function LogDetails({ log, surface }: { log: UnifiedActivityLog; surface: string
       {log.metadata ? (
         <pre
           className={cn(
-            "max-h-72 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-[9px] border border-line p-3 font-mono text-[12px] leading-relaxed text-fg-body",
+            "max-h-72 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-md border border-line p-3 font-mono text-[12px] leading-relaxed text-fg-body",
             surface
           )}
         >
@@ -229,7 +229,7 @@ export function ActivitySection() {
   );
 
   const renderTable = () => (
-    <div className="overflow-hidden rounded-[12px] border border-line bg-surface-card">
+    <div className="overflow-hidden rounded-lg border border-line bg-surface-card">
       <div className="overflow-x-auto">
         <table className="w-full text-left">
           <thead className="bg-surface-panel">
@@ -318,7 +318,7 @@ export function ActivitySection() {
       {sortedLogs.map((log) => {
         const expanded = expandedRows.has(log.id);
         return (
-          <div key={log.id} className="overflow-hidden rounded-[12px] border border-line bg-surface-card">
+          <div key={log.id} className="overflow-hidden rounded-lg border border-line bg-surface-card">
             <button
               type="button"
               aria-expanded={expanded}
@@ -353,7 +353,7 @@ export function ActivitySection() {
   );
 
   const placeholderClass =
-    "rounded-[12px] border border-dashed border-control px-4 py-12 text-center text-[13.5px] text-fg-tertiary";
+    "rounded-lg border border-dashed border-control px-4 py-12 text-center text-[13.5px] text-fg-tertiary";
 
   return (
     <PanelBody>

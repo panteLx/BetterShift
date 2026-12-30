@@ -334,7 +334,7 @@ function ProfileContent() {
       {label && <div className="eyebrow mb-2 px-1">{label}</div>}
       <div
         className={cn(
-          "divide-y overflow-hidden rounded-[12px] border",
+          "divide-y overflow-hidden rounded-lg border",
           danger
             ? "divide-danger-line border-danger-line bg-danger-surface"
             : "divide-line-subtle border-line bg-surface-card"

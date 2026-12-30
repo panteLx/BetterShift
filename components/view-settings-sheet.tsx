@@ -57,7 +57,7 @@ function LimitControl({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "flex rounded-[9px] p-[3px]",
+        "flex rounded-md p-[3px]",
         disabled ? "ring-1 ring-inset ring-line" : "bg-surface-sunken"
       )}
     >

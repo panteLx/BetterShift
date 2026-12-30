@@ -44,7 +44,7 @@ export function ConfirmationDialog({
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="gap-0 overflow-hidden rounded-2xl border-control p-0 shadow-window sm:max-w-[420px]">
-        <div className="px-[22px] pb-4 pt-5">
+        <div className="px-6 pb-4 pt-6">
           <AlertDialogTitle className="text-[19px] font-semibold leading-tight tracking-[-0.01em] text-fg-strong">
             {title || t("common.unsavedChanges")}
           </AlertDialogTitle>
@@ -52,8 +52,8 @@ export function ConfirmationDialog({
             {description || t("common.unsavedChangesDescription")}
           </AlertDialogDescription>
         </div>
-        {children && <div className="px-[22px] pb-4">{children}</div>}
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-line px-[22px] py-4">
+        {children && <div className="px-6 pb-4">{children}</div>}
+        <div className="flex flex-wrap items-center gap-2.5 px-6 pb-5 pt-2">
           <AlertDialogCancel className={footerButton}>
             {cancelText || t("common.cancel")}
           </AlertDialogCancel>

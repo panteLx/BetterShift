@@ -45,7 +45,7 @@ export function StatusBanner({
     <div
       role={tone === "info" ? "note" : "status"}
       className={cn(
-        "flex items-start gap-2.5 rounded-[11px] border px-[13px] py-[11px]",
+        "flex items-start gap-2.5 rounded-lg border px-[13px] py-[11px]",
         styles.box,
         className
       )}

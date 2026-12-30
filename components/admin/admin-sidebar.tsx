@@ -182,7 +182,7 @@ export function AdminMobileNav() {
             href={section.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex h-12 flex-col items-center justify-center gap-[3px] rounded-[10px]",
+              "flex h-12 flex-col items-center justify-center gap-[3px] rounded-md",
               active ? "bg-brand-soft text-brand-ink" : "text-fg-tertiary"
             )}
           >

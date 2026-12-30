@@ -90,7 +90,7 @@ export function MonthArrows({
     "flex size-9 items-center justify-center text-fg-secondary transition-colors hover:bg-surface-panel";
 
   return (
-    <div className="flex overflow-hidden rounded-[9px] border border-line">
+    <div className="flex overflow-hidden rounded-md border border-line">
       <button
         type="button"
         className={stepClass}

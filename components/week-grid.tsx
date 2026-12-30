@@ -182,7 +182,7 @@ export function WeekGrid({
                     selected && "shadow-[inset_0_0_0_1.5px_var(--brand-dot)]"
                   )
                 : cn(
-                    "flex items-start gap-3 rounded-[10px] px-1.5 py-2.5",
+                    "flex items-start gap-3 rounded-md px-1.5 py-2.5",
                     selected && "bg-cell-selected"
                   ),
               highlighted && "day-highlight",

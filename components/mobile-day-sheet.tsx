@@ -115,7 +115,7 @@ export function MobileDayFooter({
               type="button"
               onClick={onOpenStats}
               aria-label={t("calendarView.openStats")}
-              className="flex size-10 shrink-0 items-center justify-center rounded-[11px] border border-line text-fg-secondary"
+              className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line text-fg-secondary"
             >
               <ChartColumn className="size-[18px]" />
             </button>
@@ -163,7 +163,7 @@ export function MobileDayFooter({
           type="button"
           onClick={onAddShift}
           aria-label={t("calendarView.addShiftManually")}
-          className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-brand text-white"
+          className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white"
         >
           <Plus className="size-[19px]" />
         </button>
@@ -255,7 +255,7 @@ export function MobileDaySheet({
     >
       <DrawerContent
         style={{ height: tall }}
-        className="rounded-t-[18px] border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-none data-[vaul-drawer-direction=bottom]:rounded-t-[18px]"
+        className="rounded-t-2xl border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-none data-[vaul-drawer-direction=bottom]:rounded-t-2xl"
       >
         <div
           style={{ height: expanded ? tall : low }}
@@ -294,7 +294,7 @@ export function MobileDaySheet({
                 type="button"
                 onClick={close}
                 aria-label={t("common.close")}
-                className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-line text-fg-secondary"
+                className="flex size-9 shrink-0 items-center justify-center rounded-md border border-line text-fg-secondary"
               >
                 <ChevronDown className="size-[18px]" />
               </button>
@@ -340,7 +340,7 @@ export function MobileDaySheet({
               {canAddShift && (
                 <Button
                   onClick={run(actions.onAddShift)}
-                  className="h-11 flex-1 gap-2 rounded-[10px] text-[14px] font-semibold"
+                  className="h-11 flex-1 gap-2 rounded-md text-[14px] font-semibold"
                 >
                   <Plus className="size-[18px]" />
                   {t("calendarView.shift")}
@@ -350,7 +350,7 @@ export function MobileDaySheet({
                 <Button
                   variant="outline"
                   onClick={run(actions.onAddNote)}
-                  className="h-11 flex-1 gap-2 rounded-[10px] text-[14px] font-semibold"
+                  className="h-11 flex-1 gap-2 rounded-md text-[14px] font-semibold"
                 >
                   <StickyNote className="size-[18px]" />
                   {t("calendarView.note")}
@@ -409,7 +409,7 @@ export function MobileStatsSheet({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="rounded-t-[18px] border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-[92dvh] data-[vaul-drawer-direction=bottom]:rounded-t-[18px]">
+      <DrawerContent className="rounded-t-2xl border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-[92dvh] data-[vaul-drawer-direction=bottom]:rounded-t-2xl">
         <div className="flex justify-center pb-1 pt-2">
           <span className="h-1 w-[34px] rounded-full bg-control" />
         </div>
@@ -428,7 +428,7 @@ export function MobileStatsSheet({
             type="button"
             onClick={close}
             aria-label={t("common.close")}
-            className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-line text-fg-secondary"
+            className="flex size-9 shrink-0 items-center justify-center rounded-md border border-line text-fg-secondary"
           >
             <ChevronDown className="size-[18px]" />
           </button>

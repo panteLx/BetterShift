@@ -219,7 +219,7 @@ export default function RegisterPage() {
         <Button
           aria-busy={isLoading}
           type="submit"
-          className="h-11 w-full rounded-[9px] text-[15px] font-semibold"
+          className="h-11 w-full rounded-md text-[15px] font-semibold"
           disabled={isLoading}
         >
           {t("authPage.registerTitle")}

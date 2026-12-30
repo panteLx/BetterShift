@@ -75,7 +75,7 @@ export function CalendarShareUserSearch({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex h-10 items-center gap-2 rounded-[9px] border border-control bg-surface-card pl-3 pr-1.5 transition-[box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">
+      <div className="flex h-10 items-center gap-2 rounded-md border border-control bg-surface-card pl-3 pr-1.5 transition-[box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">
         <UserPlus className="size-4 shrink-0 text-fg-tertiary" />
         <input
           type="text"
@@ -114,7 +114,7 @@ export function CalendarShareUserSearch({
       </div>
 
       {showResults && (
-        <div className="max-h-[220px] overflow-y-auto rounded-[10px] border border-line bg-surface-card p-1">
+        <div className="max-h-[220px] overflow-y-auto rounded-md border border-line bg-surface-card p-1">
           {searchResults.map((user) => (
             <button
               key={user.id}

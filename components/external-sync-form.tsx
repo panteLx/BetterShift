@@ -56,7 +56,7 @@ export function ExternalSyncForm({
         <Field label={t("externalSync.fileLabel")} hint={t("externalSync.importMethodFileHint")}>
           <label
             className={cn(
-              "flex h-10 cursor-pointer items-center gap-2.5 rounded-[9px] border border-dashed px-3 text-[13px] transition-colors focus-within:ring-[3px] focus-within:ring-ring/50 hover:bg-surface-panel",
+              "flex h-10 cursor-pointer items-center gap-2.5 rounded-md border border-dashed px-3 text-[13px] transition-colors focus-within:ring-[3px] focus-within:ring-ring/50 hover:bg-surface-panel",
               values.file ? "border-brand text-fg-strong" : "border-control text-fg-secondary"
             )}
           >
@@ -214,7 +214,7 @@ function UrlHints() {
     <div className="pt-1">
       <SectionLabel>{t("externalSync.hintsTitle")}</SectionLabel>
       <p className="mb-2 text-[12px] text-fg-tertiary">{t("externalSync.hintsDescription")}</p>
-      <div className="overflow-hidden rounded-[11px] border border-line bg-surface-card">
+      <div className="overflow-hidden rounded-lg border border-line bg-surface-card">
         {hints.map((hint) => (
           <details key={hint.title} className="group border-b border-line-subtle last:border-b-0">
             <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-[13.5px] font-medium text-fg-strong transition-colors hover:bg-surface-panel [&::-webkit-details-marker]:hidden">

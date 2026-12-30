@@ -23,8 +23,8 @@ function InfoTabContent() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-3 rounded-[11px] border border-line bg-surface-panel px-4 py-3.5">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-brand">
+      <div className="flex items-center gap-3 rounded-lg border border-line bg-surface-panel px-4 py-3.5">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand">
           <CalendarDays className="size-[18px] text-white" />
         </div>
         <div className="min-w-0 flex-1">
@@ -51,8 +51,8 @@ function InfoTabContent() {
       </div>
 
       {isDismissed && versionInfo?.latestVersion && (
-        <div className="flex items-center gap-3 rounded-[11px] border border-line bg-surface-panel px-4 py-3.5">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-brand-soft">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface-panel px-4 py-3.5">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand-soft">
             <ArrowUpCircle className="size-[18px] text-brand-ink" />
           </div>
           <div className="min-w-0 flex-1">
@@ -79,7 +79,7 @@ function InfoTabContent() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 rounded-[10px] border border-line px-3.5 py-2.5 text-[13.5px] font-semibold text-fg-strong transition-colors hover:bg-surface-panel"
+              className="flex items-center gap-2.5 rounded-md border border-line px-3.5 py-2.5 text-[13.5px] font-semibold text-fg-strong transition-colors hover:bg-surface-panel"
             >
               <Icon className={`size-4 shrink-0 ${tone}`} />
               {t(`info.${key}`)}
@@ -121,7 +121,7 @@ export function InfoDialog({ open, onOpenChange, locale, defaultTab = "info" }: 
       description={t("info.description")}
       width="lg"
     >
-      <div className="border-b border-line px-[22px] pb-3 pt-3">
+      <div className="border-b border-line px-6 pb-3 pt-3">
         <SegmentedControl<InfoTab>
           label={t("info.title")}
           value={tab}

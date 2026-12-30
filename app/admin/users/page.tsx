@@ -170,7 +170,7 @@ export default function AdminUsersPage() {
               <Button
                 variant="outline"
                 onClick={() => setShowCreateSheet(true)}
-                className="h-[38px] gap-2 rounded-[9px] font-semibold"
+                className="h-[38px] gap-2 rounded-md font-semibold"
               >
                 <UserPlus className="size-4" />
                 {t("admin.createUser")}
@@ -183,7 +183,7 @@ export default function AdminUsersPage() {
                 type="button"
                 onClick={() => setShowCreateSheet(true)}
                 aria-label={t("admin.createUser")}
-                className="flex size-[34px] items-center justify-center rounded-[9px] border border-line text-fg-secondary"
+                className="flex size-[34px] items-center justify-center rounded-md border border-line text-fg-secondary"
               >
                 <UserPlus className="size-[17px]" />
               </button>
