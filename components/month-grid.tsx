@@ -658,6 +658,7 @@ export function MonthGrid({
             <button
               key={key}
               type="button"
+              data-press="off"
               disabled={toggling}
               aria-pressed={selected}
               aria-label={day.toLocaleDateString()}

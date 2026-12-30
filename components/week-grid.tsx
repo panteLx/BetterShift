@@ -192,6 +192,7 @@ export function WeekGrid({
                 <span className="-mx-2 flex shrink-0 items-center gap-1.5 px-2 pb-1.5 pt-2">
                   <button
                     type="button"
+                    data-press="off"
                     disabled={toggling}
                     aria-pressed={selected}
                     aria-label={day.toLocaleDateString()}
@@ -216,6 +217,7 @@ export function WeekGrid({
               <>
                 <button
                   type="button"
+                  data-press="off"
                   disabled={toggling}
                   aria-pressed={selected}
                   aria-label={day.toLocaleDateString()}

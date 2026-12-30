@@ -109,6 +109,15 @@
 :root {
   --radius: 0.625rem;
 
+  /* Motion: one tempo for the whole app */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 280ms;
+  --ease-smooth: cubic-bezier(0.2, 0, 0, 1);
+  --press-scale: 0.98;
+  --pop-scale: 0.96;
+  --slide: 24px;
+
   --fg-strong: #101828;
   --fg-body: #344054;
   --fg-secondary: #475467;
@@ -345,6 +354,80 @@
     [data-slot="alert-dialog-overlay"]
   ) {
   background-color: rgb(0 0 0 / 0.55);
+}
+
+/*
+ * Motion. Unlayered on purpose: these rules retime the generated primitives in
+ * components/ui and have to beat their utility classes.
+ */
+button,
+[data-slot="button"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale, translate;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-smooth);
+}
+/* Tabs, switches and the like carry a role and have their own feedback; data-press="off" opts out */
+button:not([role], [data-press="off"]):enabled:active,
+a[data-slot="button"]:active {
+  scale: var(--press-scale);
+}
+
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  --tw-enter-scale: var(--pop-scale);
+  --tw-exit-scale: var(--pop-scale);
+}
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"] {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-smooth);
+}
+:is(
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="dialog-overlay"],
+    [data-slot="alert-dialog-overlay"]
+  )[data-state="closed"] {
+  animation-duration: var(--dur-base);
+}
+
+/* Menus, popovers and tooltips have no data-slot; Radix' popper wrapper covers them all */
+[data-radix-popper-content-wrapper] > [data-state],
+[data-slot="select-content"] {
+  --tw-enter-scale: var(--pop-scale);
+  --tw-exit-scale: var(--pop-scale);
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-smooth);
+}
+:is([data-radix-popper-content-wrapper] > [data-state], [data-slot="select-content"])[data-state="closed"] {
+  animation-duration: var(--dur-fast);
+}
+
+/* The doubled attribute outranks the 0.5s that vaul injects */
+[data-slot="drawer-content"][data-vaul-drawer][data-state],
+[data-slot="drawer-overlay"][data-vaul-overlay][data-state] {
+  animation-duration: var(--dur-slow);
+  transition-duration: var(--dur-slow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --press-scale: 1;
+    --pop-scale: 1;
+    --slide: 0px;
+  }
+  /* Safety net for motion that does not read the tokens; busy indicators keep moving */
+  *:not(.animate-spin, [aria-busy="true"]),
+  *::before,
+  *:not([aria-busy="true"])::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
 }
 
 /* Uppercase section label from the design system */
