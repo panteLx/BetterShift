@@ -101,7 +101,7 @@ export function CalendarEditSheet({ open, onOpenChange, calendar, onSuccess }: C
       </Field>
 
       <Field label={t("admin.calendars.currentOwner")}>
-        <div className="rounded-[9px] border border-line bg-surface-panel px-[13px] py-[11px]">
+        <div className="rounded-md border border-line bg-surface-panel px-[13px] py-[11px]">
           {calendar.ownerId && calendar.owner ? (
             <>
               <div className="truncate text-[13.5px] font-semibold text-fg-strong">

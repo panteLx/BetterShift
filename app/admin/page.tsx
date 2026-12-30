@@ -253,7 +253,7 @@ export default function AdminDashboardPage() {
 
       <div className="grid gap-[14px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-[18px]">
         {/* Recent activity */}
-        <section className="flex min-w-0 flex-col gap-2 lg:gap-0 lg:overflow-hidden lg:rounded-[12px] lg:border lg:border-line lg:bg-surface-card">
+        <section className="flex min-w-0 flex-col gap-2 lg:gap-0 rise lg:panel-card lg:overflow-hidden">
           <div className="flex items-center justify-between gap-3 lg:border-b lg:border-line lg:px-4 lg:py-[13px]">
             <div className="min-w-0">
               <h2>
@@ -272,7 +272,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {activity.length === 0 ? (
-            <div className="rounded-[11px] border border-line px-4 py-8 text-center text-[13px] text-fg-tertiary lg:rounded-none lg:border-0">
+            <div className="panel-card px-4 py-8 text-center text-[13px] text-fg-tertiary lg:rounded-none lg:bg-transparent lg:shadow-none">
               {statsLoading ? t("common.loading") : t("admin.noLogsFound")}
             </div>
           ) : (
@@ -280,7 +280,7 @@ export default function AdminDashboardPage() {
               {activity.map((log) => (
                 <li
                   key={log.id}
-                  className="flex flex-col gap-[7px] rounded-[11px] border border-line bg-surface-card px-3 py-[11px] lg:flex-row lg:items-center lg:gap-3 lg:rounded-none lg:border-0 lg:border-b lg:border-line-subtle lg:bg-transparent lg:px-0 lg:py-3"
+                  className="flex flex-col gap-[7px] panel-card px-4 py-3 lg:flex-row lg:items-center lg:gap-3 lg:rounded-none lg:border-b lg:border-line-subtle lg:bg-transparent lg:px-0 lg:shadow-none"
                 >
                   <div className="flex items-center gap-[9px] lg:contents">
                     <SeverityPill severity={log.severity} />
@@ -308,7 +308,7 @@ export default function AdminDashboardPage() {
           {/* Scale */}
           <section className="flex flex-col gap-2 lg:gap-0">
             <h2 className="eyebrow lg:hidden">{t("adminDashboard.scope")}</h2>
-            <div className="overflow-hidden rounded-[11px] border border-line bg-surface-card lg:rounded-[12px]">
+            <div className="panel-card rise overflow-hidden [--rise:1]">
               <div className="eyebrow hidden border-b border-line px-[15px] py-[11px] lg:block">
                 {t("adminDashboard.scope")}
               </div>
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
           </section>
 
           {/* Jump links; phones reach the areas through the tab bar */}
-          <nav className="hidden overflow-hidden rounded-[12px] border border-line bg-surface-card lg:block">
+          <nav className="panel-card rise hidden overflow-hidden [--rise:2] lg:block">
             {areaRows.map((area) => (
               <Link
                 key={area.href}
@@ -348,7 +348,7 @@ export default function AdminDashboardPage() {
           {/* Phones: system details that the desktop header shows inline */}
           <section className="flex flex-col gap-2 lg:hidden">
             <h2 className="eyebrow">{t("admin.systemInfo.title")}</h2>
-            <div className="flex flex-col gap-2.5 rounded-[11px] border border-line bg-surface-card px-3 py-3">
+            <div className="flex flex-col gap-2.5 panel-card px-4 py-3.5">
               <SystemItem label={t("admin.systemInfo.version")}>
                 <span className="font-mono text-[13px] font-semibold text-fg-strong">
                   {versionInfo?.version ?? "–"}
@@ -369,7 +369,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <section className="flex flex-col gap-2 lg:gap-0 lg:overflow-hidden lg:rounded-[12px] lg:border lg:border-line lg:bg-surface-card">
+      <section className="flex flex-col gap-2 lg:gap-0 rise lg:panel-card lg:overflow-hidden">
         <div className="lg:border-b lg:border-line lg:px-4 lg:py-[13px]">
           <h2 className="eyebrow lg:hidden">{t("admin.guestAccess.title")}</h2>
           <span className="hidden text-[14px] font-semibold text-fg-strong lg:inline">
@@ -377,7 +377,7 @@ export default function AdminDashboardPage() {
           </span>
           <p className="mt-0.5 text-[12.5px] text-fg-tertiary">{t("admin.guestAccess.description")}</p>
         </div>
-        <div className="flex flex-col gap-4 rounded-[11px] border border-line bg-surface-card p-3 lg:rounded-none lg:border-0 lg:p-4">
+        <div className="flex flex-col gap-4 panel-card p-4 lg:rounded-none lg:bg-transparent lg:shadow-none">
           <ToggleRow
             id="allow-guest-access"
             title={t("admin.guestAccess.toggleLabel")}
@@ -389,7 +389,7 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-2 lg:gap-0 lg:overflow-hidden lg:rounded-[12px] lg:border lg:border-line lg:bg-surface-card">
+      <section className="flex flex-col gap-2 lg:gap-0 rise lg:panel-card lg:overflow-hidden">
         <div className="lg:border-b lg:border-line lg:px-4 lg:py-[13px]">
           <h2 className="eyebrow lg:hidden">{t("admin.systemSettings.title")}</h2>
           <span className="hidden text-[14px] font-semibold text-fg-strong lg:inline">
@@ -397,7 +397,7 @@ export default function AdminDashboardPage() {
           </span>
           <p className="mt-0.5 text-[12.5px] text-fg-tertiary">{t("admin.systemSettings.description")}</p>
         </div>
-        <div className="flex flex-col gap-4 rounded-[11px] border border-line bg-surface-card p-3 lg:rounded-none lg:border-0 lg:p-4">
+        <div className="flex flex-col gap-4 panel-card p-4 lg:rounded-none lg:bg-transparent lg:shadow-none">
           <ToggleRow
             id="update-check-enabled"
             title={t("admin.systemSettings.checkEnabled")}
@@ -420,7 +420,7 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-2 lg:gap-0 lg:overflow-hidden lg:rounded-[12px] lg:border lg:border-line lg:bg-surface-card">
+      <section className="flex flex-col gap-2 lg:gap-0 rise lg:panel-card lg:overflow-hidden">
         <div className="lg:border-b lg:border-line lg:px-4 lg:py-[13px]">
           <h2 className="eyebrow lg:hidden">{t("admin.telemetry.title")}</h2>
           <span className="hidden text-[14px] font-semibold text-fg-strong lg:inline">
@@ -428,7 +428,7 @@ export default function AdminDashboardPage() {
           </span>
           <p className="mt-0.5 text-[12.5px] text-fg-tertiary">{t("admin.telemetry.description")}</p>
         </div>
-        <div className="flex flex-col gap-4 rounded-[11px] border border-line bg-surface-card p-3 lg:rounded-none lg:border-0 lg:p-4">
+        <div className="flex flex-col gap-4 panel-card p-4 lg:rounded-none lg:bg-transparent lg:shadow-none">
           <ToggleRow
             id="telemetry-enabled"
             title={t("admin.telemetry.toggleLabel")}

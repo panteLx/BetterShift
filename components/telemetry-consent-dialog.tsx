@@ -47,7 +47,7 @@ export function TelemetryConsentDialog({ open, onDecide }: TelemetryConsentDialo
         onPointerDownOutside={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
       >
-        <DialogHeader className="gap-1.5 border-b border-line px-[22px] pb-4 pt-5 text-left">
+        <DialogHeader className="gap-1.5 border-b border-line px-6 pb-4 pt-5 text-left">
           <DialogTitle className="text-[19px] font-semibold leading-tight tracking-[-0.01em] text-fg-strong">
             {t("telemetry.consent.title")}
           </DialogTitle>
@@ -56,7 +56,7 @@ export function TelemetryConsentDialog({ open, onDecide }: TelemetryConsentDialo
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex max-h-[min(60vh,480px)] flex-col gap-3.5 overflow-y-auto px-[22px] py-[18px]">
+        <div className="flex max-h-[min(60vh,480px)] flex-col gap-3.5 overflow-y-auto px-6 py-[18px]">
           <ul className="flex flex-col gap-1.5 text-[13px] text-fg-secondary">
             <li className="flex gap-2">
               <span aria-hidden>•</span>
@@ -95,7 +95,7 @@ export function TelemetryConsentDialog({ open, onDecide }: TelemetryConsentDialo
           </a>
         </div>
 
-        <DialogFooter className="flex-row gap-2.5 border-t border-line px-[22px] pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
+        <DialogFooter className="flex-row gap-2.5 border-t border-line px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
           {/* Equal variant on both sides on purpose — a highlighted accept would be a dark pattern. */}
           <Button
             type="button"

@@ -75,13 +75,13 @@ export function AdminSidebar() {
   return (
     <aside
       className={cn(
-        "hidden shrink-0 flex-col border-r border-line bg-surface-panel lg:flex",
+        "panel-card m-4 mr-2 mt-1 hidden shrink-0 flex-col overflow-hidden lg:flex",
         collapsed ? "w-16" : "w-[248px]"
       )}
     >
       <div
         className={cn(
-          "flex items-center gap-2.5 border-b border-line py-[13px]",
+          "flex items-center gap-2.5 border-b border-line-subtle py-[15px]",
           collapsed ? "flex-col px-2" : "px-3.5"
         )}
       >
@@ -150,7 +150,7 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      <div className="border-t border-line p-3">
+      <div className="border-t border-line-subtle p-3">
         <Link
           href="/"
           title={collapsed ? t("admin.backToApp") : undefined}
@@ -173,7 +173,7 @@ export function AdminMobileNav() {
   const sections = useAdminSections();
 
   return (
-    <nav className="grid shrink-0 grid-cols-5 gap-1 border-t border-line bg-background px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 lg:hidden">
+    <nav className="panel-card phone-dock grid grid-cols-5 gap-1 p-2 lg:hidden">
       {sections.map((section) => {
         const active = isActiveSection(pathname, section.href);
         return (
@@ -182,7 +182,7 @@ export function AdminMobileNav() {
             href={section.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex h-12 flex-col items-center justify-center gap-[3px] rounded-[10px]",
+              "flex h-12 flex-col items-center justify-center gap-[3px] rounded-md",
               active ? "bg-brand-soft text-brand-ink" : "text-fg-tertiary"
             )}
           >

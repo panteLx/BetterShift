@@ -102,7 +102,7 @@ function LanguagePanel() {
             type="button"
             onClick={() => locale !== current && setLocaleCookie(locale)}
             className={cn(
-              "flex items-center justify-between rounded-[10px] border-[1.5px] px-3 py-3 text-left text-[14px] font-semibold",
+              "flex items-center justify-between rounded-md border-[1.5px] px-3 py-3 text-left text-[14px] font-semibold",
               locale === current
                 ? "border-brand bg-surface-today text-brand-ink"
                 : "border-line bg-surface-card text-fg-strong"
@@ -147,7 +147,7 @@ function MenuGroup({
         <div className="eyebrow flex min-w-0 items-center gap-2">{label}</div>
         {caption && <p className="mt-0.5 text-[12px] text-fg-tertiary">{caption}</p>}
       </div>
-      <div className="divide-y divide-line-subtle overflow-hidden rounded-[12px] border border-line bg-surface-card">
+      <div className="divide-y divide-line-subtle overflow-hidden rounded-lg border border-line bg-surface-card">
         {children}
       </div>
     </section>

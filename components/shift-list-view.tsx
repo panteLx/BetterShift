@@ -247,7 +247,7 @@ export function ShiftListView({
     <div className="flex min-h-0 flex-1 flex-col">
       <div
         className={cn(
-          "flex shrink-0 flex-col gap-2 border-b border-line",
+          "flex shrink-0 flex-col gap-2",
           desktop ? "px-[18px] pb-2.5 pt-3.5" : "px-3.5 pb-2.5"
         )}
       >
@@ -342,6 +342,7 @@ export function ShiftListView({
       {/* pb-16: the floating StampDock overlays the bottom of the scroller */}
       <div
         ref={scroller}
+        data-panel-scroll="bottom"
         className={cn("relative min-h-0 flex-1 overflow-y-auto", desktop ? "px-[18px] pb-16" : "px-2")}
       >
         {weeks.length === 0 ? (
@@ -351,7 +352,7 @@ export function ShiftListView({
         ) : (
           weeks.map((week) => (
             <section key={week.key}>
-              <h2 className="sticky top-0 z-10 flex items-baseline gap-2 bg-background py-1.5 pl-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-fg-tertiary">
+              <h2 className="sticky top-0 z-10 flex items-baseline gap-2 bg-surface-card py-1.5 pl-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-fg-tertiary">
                 {isSameWeek(week.start, new Date(), WEEK) ? (
                   <span className="text-brand-ink">{t("calendarView.thisWeek")}</span>
                 ) : (
@@ -384,15 +385,18 @@ export function ShiftListView({
                     onTouchMove={press.onTouchMove}
                     style={highlighted ? ({ "--highlight": highlightColor } as React.CSSProperties) : undefined}
                     className={cn(
-                      "flex cursor-pointer items-stretch gap-3 rounded-[10px] border-b border-line px-1.5 transition-colors [-webkit-touch-callout:none]",
+                      "flex cursor-pointer items-stretch gap-3 border-b border-line-subtle px-1.5 transition-[color,background-color,opacity] [-webkit-touch-callout:none]",
                       empty ? "py-1.5" : "py-2.5",
-                      selected ? "bg-cell-selected" : "hover:bg-surface-panel",
+                      selected
+                        ? "rounded-md border-transparent bg-brand-soft"
+                        : "hover:bg-surface-panel",
                       highlighted && "day-highlight",
-                      toggling && "cursor-wait opacity-60"
+                      toggling && "cursor-wait opacity-60 [transition-delay:200ms]"
                     )}
                   >
                     <button
                       type="button"
+                      data-press="off"
                       disabled={toggling}
                       aria-pressed={selected}
                       aria-label={day.toLocaleDateString()}

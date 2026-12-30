@@ -176,7 +176,7 @@ export function CalendarAnnouncementsPanel({
       <PanelBody>
         <div className="flex flex-col gap-4">
           {announcements.length === 0 && !isLoading && (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-5 text-center text-[13px] text-fg-tertiary">
               {t("calendarAnnouncements.empty")}
             </p>
           )}
@@ -291,12 +291,13 @@ export function CalendarAnnouncementsPanel({
               {t("common.cancel")}
             </Button>
             <Button
+              aria-busy={isSaving}
               type="button"
               className="h-10 flex-1 font-semibold"
               onClick={handleSave}
               disabled={isSaving || !form.form.title.trim() || (!!form.editing && !form.isDirty)}
             >
-              {isSaving ? t("common.saving") : t("common.save")}
+              {t("common.save")}
             </Button>
           </>
         ) : (

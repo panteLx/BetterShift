@@ -60,7 +60,7 @@ export function CalendarCompareSheet({
               disabled={disabled}
               onClick={() => onToggleCalendar(calendar.id)}
               className={cn(
-                "flex items-center gap-3 rounded-[10px] border-[1.5px] px-3 py-[11px] text-left transition-colors disabled:opacity-50",
+                "flex items-center gap-3 rounded-md border-[1.5px] px-3 py-[11px] text-left transition-colors disabled:opacity-50",
                 selected
                   ? "border-brand bg-surface-today"
                   : "border-line bg-surface-card hover:bg-surface-panel"

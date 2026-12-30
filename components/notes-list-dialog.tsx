@@ -164,7 +164,7 @@ export function NotesListDialog({
         <button
           type="button"
           onClick={handleAdd}
-          className="flex items-center justify-center gap-2 rounded-[10px] border border-dashed border-control p-[11px] text-[13.5px] font-medium text-fg-secondary transition-colors hover:bg-surface-panel"
+          className="flex items-center justify-center gap-2 rounded-md border border-dashed border-control p-[11px] text-[13.5px] font-medium text-fg-secondary transition-colors hover:bg-surface-panel"
         >
           <Plus className="size-4" />
           {entries.length > 0 ? t("noteSheet.addAnother") : t("noteSheet.createAction")}

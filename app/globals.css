@@ -47,6 +47,7 @@
   --color-fg-faint: var(--fg-faint);
 
   /* Surfaces and lines */
+  --color-canvas: var(--canvas);
   --color-surface-panel: var(--surface-panel);
   --color-surface-card: var(--surface-card);
   --color-surface-sunken: var(--surface-sunken);
@@ -94,12 +95,14 @@
   --color-dock-line: var(--dock-line);
   --color-dock-ink: var(--dock-ink);
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 14px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
 
+  --shadow-panel: var(--elevation-panel);
   --shadow-window: var(--elevation-window);
   --shadow-sheet: var(--elevation-sheet);
   --shadow-segment: var(--elevation-segment);
@@ -109,17 +112,26 @@
 :root {
   --radius: 0.625rem;
 
+  /* Motion: one tempo for the whole app */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 280ms;
+  --ease-smooth: cubic-bezier(0.2, 0, 0, 1);
+  --press-scale: 0.98;
+  --pop-scale: 0.94;
+
   --fg-strong: #101828;
   --fg-body: #344054;
   --fg-secondary: #475467;
   --fg-tertiary: #667085;
   --fg-faint: #98a2b3;
 
-  --surface-panel: #fafbfc;
+  --canvas: #eef1f7;
+  --surface-panel: #f7f8fb;
   --surface-card: #ffffff;
   --surface-sunken: #f2f4f7;
   --surface-cell: #ffffff;
-  --surface-weekend: #fbfbfc;
+  --surface-weekend: #f9fafc;
   --surface-today: #f7faff;
   --line: #e4e7ec;
   --line-subtle: #f2f4f7;
@@ -158,10 +170,12 @@
   --dock-line: rgb(255 255 255 / 0.14);
   --dock-ink: #e4e7ec;
 
-  --elevation-window: 0 12px 32px -12px rgb(16 24 40 / 0.18);
-  --elevation-sheet: 0 -14px 34px -14px rgb(16 24 40 / 0.34);
+  --elevation-panel: 0 1px 2px rgb(16 24 40 / 0.05), 0 8px 28px -10px rgb(16 24 40 / 0.14);
+  --elevation-window: 0 2px 4px rgb(16 24 40 / 0.04), 0 20px 48px -12px rgb(16 24 40 / 0.2);
+  --elevation-sheet: 0 -1px 3px rgb(16 24 40 / 0.05), 0 -16px 44px -12px rgb(16 24 40 / 0.22);
   --elevation-segment: 0 1px 2px rgb(16 24 40 / 0.08);
-  --elevation-dock: 0 16px 32px -10px rgb(16 24 40 / 0.45);
+  --elevation-dock: 0 2px 4px rgb(16 24 40 / 0.12), 0 14px 36px -10px rgb(16 24 40 / 0.36);
+  --elevation-menu: 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 28px -8px rgb(16 24 40 / 0.16);
 
   /* shadcn semantic mapping */
   --background: #ffffff;
@@ -211,11 +225,12 @@
   --fg-tertiary: #98a2b3;
   --fg-faint: #667085;
 
+  --canvas: #070b14;
   --surface-panel: #0e141f;
   --surface-card: #141b28;
   --surface-sunken: #1b2333;
-  --surface-cell: #121926;
-  --surface-weekend: #0e141f;
+  --surface-cell: #141b28;
+  --surface-weekend: #111723;
   --surface-today: #13203a;
   --line: #1e2637;
   --line-subtle: #1a2130;
@@ -254,10 +269,12 @@
   --dock-line: #29334a;
   --dock-ink: #e4e7ec;
 
-  --elevation-window: 0 12px 32px -12px rgb(0 0 0 / 0.5);
-  --elevation-sheet: 0 -14px 34px -14px rgb(0 0 0 / 0.6);
+  --elevation-panel: inset 0 0 0 1px rgb(255 255 255 / 0.05), 0 12px 30px -12px rgb(0 0 0 / 0.8);
+  --elevation-window: 0 2px 4px rgb(0 0 0 / 0.3), 0 20px 48px -12px rgb(0 0 0 / 0.6);
+  --elevation-sheet: 0 -1px 3px rgb(0 0 0 / 0.3), 0 -16px 44px -12px rgb(0 0 0 / 0.6);
   --elevation-segment: 0 1px 2px rgb(0 0 0 / 0.3);
-  --elevation-dock: 0 16px 32px -10px rgb(0 0 0 / 0.6);
+  --elevation-dock: 0 2px 4px rgb(0 0 0 / 0.3), 0 14px 36px -10px rgb(0 0 0 / 0.6);
+  --elevation-menu: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -8px rgb(0 0 0 / 0.6);
 
   --background: #0c111b;
   --foreground: var(--fg-strong);
@@ -306,7 +323,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-canvas text-foreground font-sans antialiased;
     font-feature-settings: "tnum" 1;
   }
   :focus-visible {
@@ -347,7 +364,270 @@
   background-color: rgb(0 0 0 / 0.55);
 }
 
+/*
+ * Motion. Unlayered on purpose: these rules retime the generated primitives in
+ * components/ui and have to beat their utility classes.
+ */
+button,
+[data-slot="button"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale, translate;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-smooth);
+}
+/* Tabs, switches and the like carry a role and have their own feedback; data-press="off" opts out */
+button:not([role], [data-press="off"]):enabled:active,
+a[data-slot="button"]:active {
+  scale: var(--press-scale);
+}
+
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  --tw-enter-scale: var(--pop-scale);
+  --tw-exit-scale: var(--pop-scale);
+}
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"] {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-smooth);
+}
+:is(
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="dialog-overlay"],
+    [data-slot="alert-dialog-overlay"]
+  )[data-state="closed"] {
+  animation-duration: var(--dur-base);
+}
+
+/* Menus, popovers and tooltips have no data-slot; Radix' popper wrapper covers them all */
+[data-radix-popper-content-wrapper] > [data-state],
+[data-slot="select-content"] {
+  --tw-enter-scale: var(--pop-scale);
+  --tw-exit-scale: var(--pop-scale);
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-smooth);
+}
+:is([data-radix-popper-content-wrapper] > [data-state], [data-slot="select-content"])[data-state="closed"] {
+  animation-duration: var(--dur-fast);
+}
+
+/* The doubled attribute outranks the 0.5s that vaul injects */
+[data-slot="drawer-content"][data-vaul-drawer][data-state],
+[data-slot="drawer-overlay"][data-vaul-overlay][data-state] {
+  animation-duration: var(--dur-slow);
+  transition-duration: var(--dur-slow);
+}
+
+/* A stamped shift pops in, a removed one fades out; see hooks/useShiftPresence.ts */
+[data-motion="enter"] {
+  animation: shift-enter var(--dur-base) var(--ease-smooth);
+}
+[data-motion="leave"] {
+  animation: shift-leave var(--dur-fast) ease-out forwards;
+  pointer-events: none;
+}
+@keyframes shift-enter {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes shift-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Placeholder blocks wait a moment, so a fast load shows no flash of grey */
+.skeleton-bone {
+  animation:
+    skeleton-appear var(--dur-base) 150ms backwards,
+    skeleton-pulse 1600ms 350ms ease-in-out infinite;
+}
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* A busy button keeps its label and width; a band of light says it is working */
+button[aria-busy="true"] {
+  position: relative;
+  overflow: hidden;
+  opacity: 0.85;
+}
+button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, currentColor 35%, transparent) 50%,
+    transparent 70%
+  );
+  animation: busy-shimmer 1.4s linear infinite;
+}
+@keyframes busy-shimmer {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --press-scale: 1;
+    --pop-scale: 1;
+  }
+  /* Safety net for motion that does not read the tokens; busy indicators keep moving */
+  *:not(.animate-spin, [aria-busy="true"], [data-panel-scroll]),
+  *::before,
+  *:not([aria-busy="true"])::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .rise,
+  .stagger > * {
+    animation: none;
+  }
+}
+
+/* Menus and popovers share one soft shadow and corner */
+[data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]) {
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-menu);
+}
+[data-radix-popper-content-wrapper] :is([role^="menuitem"], [role="option"]) {
+  border-radius: var(--radius-sm);
+}
+
+/* Panels have no lines above and below their body; the content fades where more is hidden */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  [data-panel-scroll] {
+    mask-image: linear-gradient(
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+    animation:
+      panel-fade-top linear both,
+      panel-fade-bottom linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 20px,
+      calc(100% - 20px) 100%;
+  }
+  [data-panel-scroll="x"] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+    animation-timeline: scroll(self inline), scroll(self inline);
+  }
+}
+/* Below a sticky heading or a canvas edge only the bottom may fade */
+[data-panel-scroll="bottom"] {
+  animation-name: none, panel-fade-bottom;
+}
+@keyframes panel-fade-top {
+  to {
+    --fade-top: 20px;
+  }
+}
+@keyframes panel-fade-bottom {
+  from {
+    --fade-bottom: 20px;
+  }
+  to {
+    --fade-bottom: 0px;
+  }
+}
+
 /* Uppercase section label from the design system */
+/* The floating card every screen is built from; it sits on bg-canvas */
+@utility panel-card {
+  background-color: var(--surface-card);
+  border-radius: 22px;
+  box-shadow: var(--elevation-panel);
+}
+
+/* Bar at the bottom of a phone screen: a card of its own, so nothing ends in a
+   straight edge above the browser bar or the home indicator */
+@utility phone-dock {
+  flex-shrink: 0;
+  margin-inline: 8px;
+  margin-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+/* Controls that sit on the canvas instead of on a card need stronger tones */
+@utility on-canvas {
+  --surface-sunken: #e1e6f0;
+  --surface-panel: #ffffff;
+  --line: #dde3ed;
+  &:is(.dark *) {
+    --surface-sunken: #141b28;
+    --surface-panel: #1b2333;
+    --line: #1e2637;
+  }
+}
+
+/* Cards and rows come in one after another; --rise is the position in line */
+@utility rise {
+  animation: rise 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--rise, 0) * 55ms) backwards;
+}
+/* Direct children rise in turn, the tail together */
+@utility stagger {
+  & > * {
+    animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  & > :nth-child(2) {
+    animation-delay: 45ms;
+  }
+  & > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+  & > :nth-child(4) {
+    animation-delay: 135ms;
+  }
+  & > :nth-child(n + 5) {
+    animation-delay: 180ms;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
 @utility eyebrow {
   font-size: 11.5px;
   font-weight: 600;

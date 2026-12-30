@@ -137,7 +137,7 @@ export function RoutineBundleMobileCard({ bundle, expanded, entries, onToggle, o
         <div className="text-[12px] text-fg-tertiary">{dateRange}</div>
       </AdminMobileCard>
       {expanded && (
-        <div className="flex flex-col gap-2 rounded-[11px] border border-line-subtle bg-surface-panel px-3.5 py-3">
+        <div className="flex flex-col gap-2 rounded-lg border border-line-subtle bg-surface-panel px-3.5 py-3">
           <RoutineEntriesList bundle={bundle} entries={entries} onOpenDetails={onOpenDetails} />
         </div>
       )}

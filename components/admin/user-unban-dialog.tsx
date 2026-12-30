@@ -49,8 +49,13 @@ export function UserUnbanDialog({ open, onOpenChange, user, onConfirm }: UserUnb
           >
             {t("common.cancel")}
           </Button>
-          <Button onClick={handleConfirm} disabled={isSubmitting} className="h-10 flex-1 font-semibold">
-            {isSubmitting ? t("common.saving") : t("admin.confirmUnban")}
+          <Button
+            aria-busy={isSubmitting}
+            onClick={handleConfirm}
+            disabled={isSubmitting}
+            className="h-10 flex-1 font-semibold"
+          >
+            {t("admin.confirmUnban")}
           </Button>
         </>
       }
@@ -58,7 +63,7 @@ export function UserUnbanDialog({ open, onOpenChange, user, onConfirm }: UserUnb
       {user.banReason && (
         <div>
           <SectionLabel>{t("admin.originalBanReason")}</SectionLabel>
-          <div className="rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-[13.5px] text-fg-body">
+          <div className="rounded-md border border-line bg-surface-panel px-3 py-2.5 text-[13.5px] text-fg-body">
             {user.banReason}
           </div>
         </div>

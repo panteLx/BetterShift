@@ -73,7 +73,7 @@ export function CustomFieldInputs({
                 >
                   <SelectTrigger
                     id={inputId}
-                    className="h-10 w-full rounded-[9px] px-3 text-[14px] data-[size=default]:h-10"
+                    className="h-10 w-full rounded-md px-3 text-[14px] data-[size=default]:h-10"
                   >
                     <SelectValue />
                   </SelectTrigger>

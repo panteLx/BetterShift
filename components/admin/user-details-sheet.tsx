@@ -48,7 +48,7 @@ function ActionButton({
       variant="outline"
       onClick={onClick}
       className={cn(
-        "h-[38px] gap-2 rounded-[9px] px-2 text-[13.5px] font-semibold text-fg-body",
+        "h-[38px] gap-2 rounded-md px-2 text-[13.5px] font-semibold text-fg-body",
         danger && "border-danger-line text-danger hover:bg-danger-surface hover:text-danger",
         className
       )}
@@ -65,7 +65,7 @@ function ActionRow({ icon: Icon, label, onClick }: { icon: LucideIcon; label: st
     <button
       type="button"
       onClick={onClick}
-      className="flex h-[46px] w-full items-center gap-2.5 rounded-[10px] border border-line bg-surface-card px-[13px] text-left transition-colors hover:bg-surface-panel"
+      className="flex h-[46px] w-full items-center gap-2.5 rounded-md border border-line bg-surface-card px-[13px] text-left transition-colors hover:bg-surface-panel"
     >
       <Icon className="size-[17px] text-fg-secondary" />
       <span className="flex-1 truncate text-[14px] font-semibold text-fg-body">{label}</span>

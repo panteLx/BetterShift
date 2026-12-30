@@ -68,7 +68,7 @@ export function FilterMenuButton({
       aria-label={label}
       title={label}
       className={cn(
-        "relative flex size-[38px] shrink-0 items-center justify-center rounded-[9px] border bg-surface-card transition-colors hover:bg-surface-panel",
+        "relative flex size-[38px] shrink-0 items-center justify-center rounded-md border bg-surface-card transition-colors hover:bg-surface-panel",
         active ? "border-brand text-brand-ink" : "border-line text-fg-secondary"
       )}
       {...props}

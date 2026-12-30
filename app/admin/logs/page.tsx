@@ -218,7 +218,7 @@ export default function AdminAuditLogsPage() {
             <Button
               variant="outline"
               onClick={() => setShowDeleteDialog(true)}
-              className="h-[38px] gap-2 rounded-[9px] border-warning-line bg-warning-surface px-3.5 font-semibold text-warning-title hover:bg-warning-soft hover:text-warning-title dark:border-warning-line dark:bg-warning-surface dark:hover:bg-warning-soft"
+              className="h-[38px] gap-2 rounded-md border-warning-line bg-warning-surface px-3.5 font-semibold text-warning-title hover:bg-warning-soft hover:text-warning-title dark:border-warning-line dark:bg-warning-surface dark:hover:bg-warning-soft"
             >
               <Trash2 className="size-4" />
               {t("admin.deleteOldLogs")}
@@ -232,7 +232,7 @@ export default function AdminAuditLogsPage() {
                 type="button"
                 onClick={() => setShowDeleteDialog(true)}
                 aria-label={t("admin.deleteOldLogs")}
-                className="flex size-[34px] items-center justify-center rounded-[9px] border border-warning-line bg-warning-surface text-warning-title"
+                className="flex size-[34px] items-center justify-center rounded-md border border-warning-line bg-warning-surface text-warning-title"
               >
                 <Trash2 className="size-[17px]" />
               </button>
@@ -242,7 +242,7 @@ export default function AdminAuditLogsPage() {
               onClick={() => setShowFilterSheet(true)}
               aria-label={t("adminAudit.filterTitle")}
               className={cn(
-                "relative flex size-[34px] items-center justify-center rounded-[9px] border",
+                "relative flex size-[34px] items-center justify-center rounded-md border",
                 hasAuditFilters(filterValues) ? "border-brand text-brand-ink" : "border-line text-fg-secondary"
               )}
             >
@@ -264,7 +264,7 @@ export default function AdminAuditLogsPage() {
         />
         <div className="hidden flex-wrap items-center gap-[9px] lg:flex">
           <AuditFilterBar filters={filterValues} onChange={updateFilters} onClear={clearFilters} />
-          <label className="flex h-9 items-center gap-2 rounded-[9px] border border-line bg-surface-card px-3 text-[13.5px] text-fg-body">
+          <label className="flex h-9 items-center gap-2 rounded-md border border-line bg-surface-card px-3 text-[13.5px] text-fg-body">
             <Switch checked={bundleRoutine} onCheckedChange={setBundleRoutine} />
             {t("adminAudit.bundleRoutine")}
           </label>
@@ -273,7 +273,7 @@ export default function AdminAuditLogsPage() {
       <AuditFilterChips filters={filterValues} onOpen={() => setShowFilterSheet(true)} />
 
       {selectedIds.length > 0 && isSuperAdmin && (
-        <div className="hidden items-center justify-between gap-3 rounded-[11px] border border-line bg-surface-panel px-3.5 py-2.5 lg:flex">
+        <div className="hidden items-center justify-between gap-3 rounded-lg border border-line bg-surface-panel px-3.5 py-2.5 lg:flex">
           <div className="flex items-center gap-2">
             <span className="text-[13px] font-semibold text-fg-strong">
               {t("admin.selectedLogs", { count: selectedIds.length })}
@@ -417,7 +417,7 @@ export default function AdminAuditLogsPage() {
       {/* Phone cards */}
       <div className="flex flex-col gap-[9px] lg:hidden">
         {logs.length === 0 && !showRoutineBundles ? (
-          <div className="rounded-[11px] border border-line px-4 py-8 text-center text-[13px] text-fg-tertiary">
+          <div className="rounded-lg border border-line px-4 py-8 text-center text-[13px] text-fg-tertiary">
             {emptyText}
           </div>
         ) : (

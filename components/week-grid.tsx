@@ -22,6 +22,7 @@ import {
   useSignupsEnabled,
 } from "@/components/day-cell-entries";
 import { useCustomFields } from "@/hooks/useCustomFields";
+import type { ShiftPresence } from "@/hooks/useShiftPresence";
 
 interface WeekGridProps {
   variant: "desktop" | "phone";
@@ -38,6 +39,8 @@ interface WeekGridProps {
   highlightColor?: string;
   /** Pending range stamp: marks the picked start day and, once set, the whole span */
   rangeSelection?: RangeSelection;
+  /** Shifts popping in or fading out, plus their stable React keys; see useShiftPresence */
+  shiftPresence?: Pick<ShiftPresence, "motion" | "keyOf">;
   onDayClick: (date: Date) => void;
   onDayContextMenu?: (date: Date) => void;
   /** Phone only: swipe left/right across the grid to step the week */
@@ -60,6 +63,7 @@ export function WeekGrid({
   highlightedWeekdays = [],
   highlightColor,
   rangeSelection,
+  shiftPresence,
   onDayClick,
   onDayContextMenu,
   swipeHandlers,
@@ -103,7 +107,8 @@ export function WeekGrid({
           <ExternalShiftChip key={shift.id} shift={shift} wrap />
         ) : (
           <ShiftChip
-            key={shift.id}
+            key={shiftPresence?.keyOf(shift.id) ?? shift.id}
+            motion={shiftPresence?.motion.get(shift.id)}
             shift={shift}
             showNote={showShiftNotes}
             signupsEnabled={signupsEnabled(shift.calendarId)}
@@ -134,7 +139,7 @@ export function WeekGrid({
       onTouchEnd={swipeHandlers?.onTouchEnd}
       className={cn(
         desktop
-          ? "mx-[18px] mt-3.5 grid min-h-0 flex-1 grid-cols-7 gap-px border-y border-line bg-line-grid"
+          ? "mx-3.5 mt-3 grid min-h-0 flex-1 grid-cols-7 gap-px bg-line-grid"
           : "flex flex-col px-2"
       )}
     >
@@ -167,23 +172,24 @@ export function WeekGrid({
             onTouchMove={press.onTouchMove}
             style={highlighted ? ({ "--highlight": highlightColor } as React.CSSProperties) : undefined}
             className={cn(
-              "relative min-w-0 select-none text-left transition-colors [-webkit-touch-callout:none]",
+              "relative min-w-0 select-none text-left transition-[color,background-color,box-shadow,opacity] [-webkit-touch-callout:none]",
               desktop
                 ? cn(
                     // pb-16: the floating StampDock overlays the bottom of the column, each of which scrolls on its own
                     "flex min-h-0 flex-col items-stretch gap-[3px] overflow-y-auto px-2 pb-16",
                     weekend ? "bg-surface-weekend" : "bg-surface-cell",
                     "hover:bg-surface-panel",
-                    selected && "shadow-[inset_0_0_0_1.5px_var(--brand-dot)]"
+                    selected && "rounded-md shadow-[inset_0_0_0_2px_var(--brand-dot)]"
                   )
                 : cn(
-                    "flex items-start gap-3 rounded-[10px] px-1.5 py-2.5",
-                    selected && "bg-cell-selected"
+                    "flex items-start gap-3 rounded-md px-1.5 py-2.5",
+                    selected && "bg-brand-soft"
                   ),
               highlighted && "day-highlight",
               inRange && "bg-brand-soft hover:bg-brand-soft",
               rangeEdge && "ring-2 ring-inset ring-brand",
-              toggling && "cursor-wait opacity-60"
+              // Late enough that a quick save does not flicker
+              toggling && "cursor-wait opacity-60 [transition-delay:200ms]"
             )}
           >
             {desktop ? (
@@ -192,6 +198,7 @@ export function WeekGrid({
                 <span className="-mx-2 flex shrink-0 items-center gap-1.5 px-2 pb-1.5 pt-2">
                   <button
                     type="button"
+                    data-press="off"
                     disabled={toggling}
                     aria-pressed={selected}
                     aria-label={day.toLocaleDateString()}
@@ -216,6 +223,7 @@ export function WeekGrid({
               <>
                 <button
                   type="button"
+                  data-press="off"
                   disabled={toggling}
                   aria-pressed={selected}
                   aria-label={day.toLocaleDateString()}

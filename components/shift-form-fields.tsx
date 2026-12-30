@@ -104,7 +104,7 @@ export function ShiftFormFields({
           <Field label={t("shiftSheet.duration")} className="w-[74px] shrink-0">
             <output
               aria-live="polite"
-              className="flex h-10 items-center justify-center rounded-[9px] bg-surface-sunken font-mono text-[14px] font-medium text-fg-body"
+              className="flex h-10 items-center justify-center rounded-md bg-surface-sunken font-mono text-[14px] font-medium text-fg-body"
             >
               {duration}
             </output>

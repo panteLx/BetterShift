@@ -63,7 +63,7 @@ export function UserMenu({ onOpenViewSettings, onOpenPhoneMenu }: MenuProps) {
         <button
           type="button"
           onClick={onOpenPhoneMenu ?? (() => setPhoneMenuOpen(true))}
-          className="relative flex size-9 shrink-0 items-center justify-center rounded-lg border border-line text-fg-secondary"
+          className="relative flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-card text-fg-secondary"
           aria-label={t("appMenu.settingsAndAccount")}
         >
           <Settings className="size-4" />

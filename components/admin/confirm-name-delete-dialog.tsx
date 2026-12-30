@@ -92,12 +92,13 @@ export function ConfirmNameDeleteDialog({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isSubmitting}
             variant="destructive"
             onClick={handleConfirm}
             disabled={!isConfirmed || isSubmitting}
             className="h-10 flex-1 font-semibold"
           >
-            {isSubmitting ? t("common.saving") : confirmLabel}
+            {confirmLabel}
           </Button>
         </>
       }

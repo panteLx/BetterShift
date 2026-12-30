@@ -66,7 +66,7 @@ export function PanelBody({
   return (
     <div
       data-panel-scroll=""
-      className={cn("min-h-0 flex-1 overflow-y-auto px-[22px] py-[18px]", className)}
+      className={cn("min-h-0 flex-1 overflow-y-auto px-6 py-4", className)}
     >
       {children}
     </div>
@@ -84,7 +84,7 @@ export function PanelFooter({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center gap-2.5 border-t border-line px-[22px] pb-[max(16px,env(safe-area-inset-bottom))] pt-4 lg:pb-4",
+        "flex shrink-0 items-center gap-2.5 px-6 pb-[max(20px,env(safe-area-inset-bottom))] pt-3 lg:pb-5",
         className
       )}
     >
@@ -166,16 +166,16 @@ export function PanelDialog({
   const header = (
     <div
       className={cn(
-        "flex shrink-0 items-start gap-3 border-b border-line px-[22px]",
-        desktop ? "pb-4 pt-5" : "pb-3.5 pt-1.5"
+        "flex shrink-0 items-start gap-3 px-6",
+        desktop ? "pb-3 pt-6" : "pb-2.5 pt-2"
       )}
     >
       {headerLeading}
       <div className="min-w-0 flex-1">
         <TitleEl
           className={cn(
-            "font-semibold leading-tight tracking-[-0.01em] text-fg-strong",
-            desktop ? "text-[19px]" : "text-[17px]"
+            "font-bold leading-tight tracking-[-0.025em] text-fg-strong",
+            desktop ? "text-[22px]" : "text-[20px]"
           )}
         >
           {title}
@@ -196,7 +196,7 @@ export function PanelDialog({
         <DialogContent
           showCloseButton={false}
           className={cn(
-            "flex max-h-[min(860px,calc(100dvh-48px))] flex-col gap-0 overflow-hidden rounded-2xl border-control p-0 shadow-window",
+            "flex max-h-[min(860px,calc(100dvh-48px))] flex-col gap-0 overflow-hidden rounded-3xl border-transparent p-0 dark:border-line shadow-window",
             WIDTHS[width]
           )}
           style={fixedHeight ? { height: fixedHeight } : undefined}
@@ -214,7 +214,7 @@ export function PanelDialog({
     // pins the sheet to the visible area instead.
     <Drawer open={open} onOpenChange={onOpenChange} repositionInputs={false}>
       <DrawerContent
-        className="rounded-t-[18px] border-line bg-background shadow-sheet data-[vaul-drawer-direction=bottom]:max-h-[calc(100dvh-12px)] data-[vaul-drawer-direction=bottom]:rounded-t-[18px] dark:bg-surface-panel [&>div:first-child]:hidden"
+        className="rounded-t-3xl border-line bg-background shadow-sheet data-[vaul-drawer-direction=bottom]:max-h-[calc(100dvh-12px)] data-[vaul-drawer-direction=bottom]:rounded-t-3xl dark:bg-surface-panel [&>div:first-child]:hidden"
         style={
           keyboard
             ? {

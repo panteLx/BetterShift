@@ -10,7 +10,7 @@ export function FullscreenLoader({ message }: FullscreenLoaderProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-background"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-canvas"
     >
       <Loader2 className="size-7 animate-spin text-brand" aria-hidden />
       {message && <p className="text-[13px] text-fg-tertiary">{message}</p>}

@@ -104,7 +104,7 @@ export function ShiftSignupList({
   };
 
   return (
-    <section className="flex flex-col gap-2.5 rounded-[11px] border border-line bg-surface-panel p-3.5">
+    <section className="flex flex-col gap-2.5 rounded-lg border border-line bg-surface-panel p-3.5">
       <div className="flex items-center justify-between">
         <SectionLabel className="mb-0">{t("shiftSignup.title")}</SectionLabel>
         {capacity != null && (
@@ -138,7 +138,7 @@ export function ShiftSignupList({
       )}
 
       {signupUsers.length === 0 && (
-        <p className="rounded-[11px] border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
+        <p className="rounded-lg border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
           {t("shiftSignup.empty")}
         </p>
       )}
@@ -187,7 +187,7 @@ export function ShiftSignupList({
           {availableMembers.length > 0 && (
             <div className="flex items-center gap-2">
               <Select value={pickedUserId} onValueChange={setPickedUserId}>
-                <SelectTrigger className="h-9 flex-1 rounded-[9px]" aria-label={t("shiftSignup.addOther")}>
+                <SelectTrigger className="h-9 flex-1 rounded-md" aria-label={t("shiftSignup.addOther")}>
                   <SelectValue placeholder={t("shiftSignup.addOtherPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>

@@ -73,10 +73,10 @@ export function RangeStampBar({
     <div
       role="group"
       className={cn(
-        "flex flex-wrap items-center gap-2 border-line bg-surface-panel text-[12.5px] text-fg-secondary",
+        "flex flex-wrap items-center gap-2 text-[12.5px] text-fg-secondary",
         variant === "desktop"
-          ? "mx-[18px] mb-[62px] mt-2 self-center rounded-xl border px-3 py-2 shadow-dock"
-          : "border-t px-3 py-2"
+          ? "mx-[18px] mb-[62px] mt-2 self-center rounded-xl bg-surface-card px-3 py-2 shadow-dock"
+          : "px-3 py-2"
       )}
     >
       <span className="font-medium text-fg-strong">

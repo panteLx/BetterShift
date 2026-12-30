@@ -456,7 +456,7 @@ export function ShiftStats({ calendarId, currentDate }: ShiftStatsProps) {
                   </div>
                 ))}
               </div>
-              <p className="rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-center text-[12px] text-fg-secondary">
+              <p className="rounded-md border border-line bg-surface-panel px-3 py-2.5 text-center text-[12px] text-fg-secondary">
                 {t("stats.radarDescription")}
               </p>
             </div>

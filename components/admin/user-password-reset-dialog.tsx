@@ -63,11 +63,12 @@ export function UserPasswordResetDialog({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isSubmitting}
             onClick={handleConfirm}
             disabled={!passwordFields.isValid || isSubmitting}
             className="h-10 flex-1 font-semibold"
           >
-            {isSubmitting ? t("common.saving") : t("admin.setPassword")}
+            {t("admin.setPassword")}
           </Button>
         </>
       }

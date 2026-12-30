@@ -150,14 +150,13 @@ export function ProfileDetailsSection({
             </Button>
             <Button
               type="submit"
+              aria-busy={busy}
               className="h-10 flex-1 font-semibold lg:flex-none lg:px-4"
               disabled={!form.isDirty || busy}
             >
               {form.isUploadingAvatar
                 ? t("auth.uploadingImage")
-                : form.isSaving
-                  ? t("common.saving")
-                  : t("common.save")}
+                : t("common.save")}
             </Button>
           </div>
         </PanelFooter>

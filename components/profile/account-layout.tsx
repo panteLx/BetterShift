@@ -37,7 +37,7 @@ export function AccountPageHeader({
   return (
     <header
       className={cn(
-        "flex shrink-0 items-center gap-3 border-b border-line bg-background px-4 py-3.5 lg:px-[22px] lg:py-4",
+        "flex shrink-0 items-center gap-3 on-canvas bg-canvas px-4 py-3.5 lg:px-5",
         className
       )}
     >
@@ -51,7 +51,7 @@ export function AccountPageHeader({
         </Link>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[19px] font-semibold leading-tight tracking-[-0.01em] text-fg-strong">
+        <h1 className="truncate text-[21px] font-bold leading-tight tracking-[-0.03em] lg:text-[24px] text-fg-strong">
           {title}
         </h1>
         {subtitle && <p className="mt-0.5 truncate text-[13.5px] text-fg-secondary">{subtitle}</p>}

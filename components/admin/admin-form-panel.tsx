@@ -56,12 +56,13 @@ export function AdminFormPanel({
               {t("common.cancel")}
             </Button>
             <Button
+              aria-busy={isSaving}
               type="button"
               onClick={() => onSave()}
               disabled={saveDisabled || isSaving}
               className="h-10 flex-1 font-semibold"
             >
-              {isSaving ? t("common.saving") : saveLabel || t("common.save")}
+              {saveLabel || t("common.save")}
             </Button>
           </>
         }

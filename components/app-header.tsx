@@ -66,7 +66,7 @@ export function HeaderIconButton({
       title={label}
       aria-label={label}
       className={cn(
-        "relative flex size-9 shrink-0 items-center justify-center rounded-lg border border-line text-fg-secondary transition-colors hover:bg-surface-panel lg:size-8",
+        "relative flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-card text-fg-secondary transition-colors hover:bg-surface-sunken lg:size-9",
         className
       )}
     >
@@ -90,7 +90,7 @@ export function MonthArrows({
     "flex size-9 items-center justify-center text-fg-secondary transition-colors hover:bg-surface-panel";
 
   return (
-    <div className="flex overflow-hidden rounded-[9px] border border-line">
+    <div className="flex overflow-hidden rounded-md border border-line bg-surface-card">
       <button
         type="button"
         className={stepClass}
@@ -179,7 +179,7 @@ export function MonthStepper({
   const t = useTranslations();
   const locale = useLocale();
   const stepClass =
-    "flex size-[30px] items-center justify-center rounded-[7px] border border-line text-fg-secondary transition-colors hover:bg-surface-panel";
+    "flex size-8 items-center justify-center rounded-[9px] border border-line bg-surface-card text-fg-secondary transition-colors hover:bg-surface-sunken";
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
@@ -193,8 +193,8 @@ export function MonthStepper({
       </button>
       <span
         className={cn(
-          "text-center text-[15px] font-semibold text-fg-strong",
-          step === "week" ? "min-w-[232px]" : "min-w-[150px]"
+          "whitespace-nowrap text-center font-bold tracking-[-0.025em] text-fg-strong",
+          step === "week" ? "min-w-[250px] text-[18px]" : "min-w-[190px] text-[22px]"
         )}
       >
         {formatPeriodCaption(currentDate, step, locale)}
@@ -245,9 +245,9 @@ export function AppHeader({
     <Link
       href="/"
       aria-label={t("app.title")}
-      className="flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-brand"
+      className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-brand"
     >
-      <CalendarDays className="size-[15px] text-white" />
+      <CalendarDays className="size-[17px] text-white" />
     </Link>
   );
 
@@ -305,9 +305,9 @@ export function AppHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-background">
+      <header className="on-canvas sticky top-0 z-30 bg-canvas">
         {/* Desktop */}
-        <div className="hidden h-14 items-center gap-3 px-[18px] lg:flex">
+        <div className="hidden h-16 items-center gap-3 px-4 lg:flex">
           {brand}
           <CalendarSwitcher
             calendars={calendars}
@@ -316,7 +316,7 @@ export function AppHeader({
             onCreateNew={onCreateCalendar}
             onCompare={onCompare}
           />
-          <div className="h-6 w-px bg-line" />
+          <div className="hidden h-6 w-px bg-line xl:block" />
           <MonthStepper
             currentDate={currentDate}
             onDateChange={onDateChange}

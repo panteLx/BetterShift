@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { FileUp, Link, Loader2 } from "lucide-react";
+import { FileUp, Link } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { PanelBody, PanelFooter } from "@/components/panel-dialog";
@@ -52,7 +52,7 @@ export function ExternalSyncPanel({
       <PanelBody>
         <div className="flex flex-col gap-3.5">
           {syncs.length === 0 && !formOpen && (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-8 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-8 text-center text-[13px] text-fg-tertiary">
               {t("externalSync.noSyncs")}
             </p>
           )}
@@ -113,14 +113,12 @@ export function ExternalSyncPanel({
               {t("common.cancel")}
             </Button>
             <Button
+              aria-busy={isSubmitting}
               className="h-10 flex-1 font-semibold"
               onClick={editingSync ? handleSave : handleAdd}
               disabled={!canSubmit}
             >
-              {isSubmitting && <Loader2 className="size-4 animate-spin" />}
-              {isSubmitting
-                ? t("common.saving")
-                : editingSync
+              {editingSync
                   ? t("common.save")
                   : values.importType === "file"
                     ? t("syncSheet.sourceFile")

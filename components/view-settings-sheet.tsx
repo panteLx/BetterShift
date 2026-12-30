@@ -57,7 +57,7 @@ function LimitControl({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "flex rounded-[9px] p-[3px]",
+        "flex rounded-md p-[3px]",
         disabled ? "ring-1 ring-inset ring-line" : "bg-surface-sunken"
       )}
     >
@@ -454,11 +454,12 @@ function CalendarViewPanelBody({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={saving}
             className="h-10 flex-1 font-semibold lg:flex-none lg:px-4"
             disabled={!dirty || saving}
             onClick={save}
           >
-            {saving ? t("common.saving") : t("common.save")}
+            {t("common.save")}
           </Button>
         </PanelFooter>
       )}

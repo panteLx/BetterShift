@@ -56,7 +56,7 @@ function ConnectedAccountRow({
   const { label, icon: Icon } = useProviderInfo()(account.provider);
 
   return (
-    <ListRow className={cn(!detailed && "rounded-[10px] py-2.5")}>
+    <ListRow className={cn(!detailed && "rounded-md py-2.5")}>
       <Icon className="size-[17px] shrink-0 text-fg-secondary" />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[14px] text-fg-strong">{label}</div>
@@ -84,7 +84,7 @@ export function ConnectedAccountList({
 
   if (accounts.length === 0) {
     return (
-      <p className="rounded-[11px] border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
+      <p className="rounded-lg border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
         {t("auth.noConnectedAccounts")}
       </p>
     );
@@ -159,7 +159,7 @@ function ConnectProviders({ accounts }: { accounts: ConnectedAccount[] }) {
       {available.map((provider) => {
         const { label, icon: Icon } = providerInfo(provider);
         return (
-          <ListRow key={provider} className="rounded-[10px] py-2.5">
+          <ListRow key={provider} className="rounded-md py-2.5">
             <Icon className="size-[17px] shrink-0 text-fg-secondary" />
             <div className="min-w-0 flex-1 truncate text-[14px] text-fg-strong">{label}</div>
             <Button

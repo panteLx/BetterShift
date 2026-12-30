@@ -334,10 +334,10 @@ function ProfileContent() {
       {label && <div className="eyebrow mb-2 px-1">{label}</div>}
       <div
         className={cn(
-          "divide-y overflow-hidden rounded-[12px] border",
+          "divide-y overflow-hidden",
           danger
-            ? "divide-danger-line border-danger-line bg-danger-surface"
-            : "divide-line-subtle border-line bg-surface-card"
+            ? "divide-danger-line rounded-[22px] border border-danger-line bg-danger-surface"
+            : "panel-card divide-line-subtle"
         )}
       >
         {groupItems.map(renderListRow)}
@@ -348,7 +348,7 @@ function ProfileContent() {
   const inSection = !desktop && !!active;
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div className="flex h-dvh flex-col bg-canvas">
       <AccountPageHeader
         title={inSection && activeItem ? activeItem.title : t("profile.title")}
         subtitle={inSection && activeItem ? activeItem.description : user.email}
@@ -358,18 +358,24 @@ function ProfileContent() {
 
       <div className="flex min-h-0 flex-1">
         {desktop && (
-          <nav className="flex w-[278px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-line bg-surface-panel p-2.5">
+          <nav className="flex w-[278px] shrink-0 flex-col gap-1 overflow-y-auto panel-card rise mb-4 ml-4 mr-3 mt-1 p-3">
             {items.map(renderSidebarItem)}
           </nav>
         )}
 
-        <main className="flex min-w-0 flex-1 flex-col">
+        <main
+          className={cn(
+            "flex min-w-0 flex-1 flex-col",
+            active &&
+              "panel-card rise mx-2 mb-[max(8px,env(safe-area-inset-bottom))] overflow-hidden [--rise:1] lg:mb-4 lg:ml-0 lg:mr-4 lg:mt-1"
+          )}
+        >
           {active ? (
             <div key={active} className="flex min-h-0 flex-1 flex-col">
               {renderSection(active)}
             </div>
           ) : (
-            <PanelBody className="bg-surface-panel px-4">
+            <PanelBody className="px-4">
               <div className="flex flex-col gap-5">
                 {renderGroup(t("profile.groupAccount"), accountItems)}
                 {renderGroup(t("profile.groupSecurity"), securityItems)}

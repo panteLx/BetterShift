@@ -53,7 +53,7 @@ export function AnnouncementTable({
         return (
           <div
             key={announcement.id}
-            className="flex items-start gap-3 rounded-[11px] border border-line bg-surface-card px-3 py-2.5"
+            className="flex items-start gap-3 rounded-lg border border-line bg-surface-card px-3 py-2.5"
           >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">

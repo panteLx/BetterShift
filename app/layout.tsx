@@ -59,8 +59,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c111b" },
+    { media: "(prefers-color-scheme: light)", color: "#eef1f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
   ],
 };
 
@@ -89,7 +89,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${plexSans.variable} ${plexMono.variable} antialiased bg-background text-foreground`}
+        className={`${plexSans.variable} ${plexMono.variable} antialiased bg-canvas text-foreground`}
       >
         <ThemeProvider
           attribute="class"

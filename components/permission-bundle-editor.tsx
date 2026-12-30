@@ -123,11 +123,12 @@ function BundleEditor({
           {t("common.cancel")}
         </Button>
         <Button
+          aria-busy={saving}
           className="h-10 flex-1 font-semibold"
           onClick={save}
           disabled={!form.dirty || !form.name.trim() || saving}
         >
-          {saving ? t("common.saving") : t("common.save")}
+          {t("common.save")}
         </Button>
       </div>
     </div>
@@ -155,7 +156,7 @@ function BundleRow({
     bundle.usage.shareCount + bundle.usage.tokenCount + (bundle.usage.isGuestBundle ? 1 : 0);
 
   return (
-    <div className="rounded-[11px] border border-line">
+    <div className="rounded-lg border border-line">
       <div className="flex items-center gap-1 px-2 py-1.5">
         <div
           role="button"

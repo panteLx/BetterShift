@@ -28,6 +28,8 @@ import { useDayData, usePeriodSummary, StatsPeriod } from "@/hooks/useDaySummary
 import { useStampShortcuts } from "@/hooks/useStampShortcuts";
 import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { useConnectionStatus } from "@/hooks/useConnectionStatus";
+import { useShiftPresence } from "@/hooks/useShiftPresence";
+import { PeriodStage } from "@/components/period-stage";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useAuth } from "@/hooks/useAuth";
 import { CalendarViewMode } from "@/hooks/useCalendarViewMode";
@@ -46,6 +48,8 @@ interface CalendarWorkspaceProps {
   onSelectDay: (day: Date) => void;
   onDayContextMenu: (date: Date) => void;
   shifts: ShiftWithCalendar[];
+  /** False while this calendar's shifts are loading, so they do not all animate in */
+  shiftsReady: boolean;
   notes: CalendarNote[];
   presets: ShiftPreset[];
   externalSyncs: ExternalSync[];
@@ -99,6 +103,7 @@ export function CalendarWorkspace({
   onSelectDay,
   onDayContextMenu,
   shifts,
+  shiftsReady,
   notes,
   presets,
   externalSyncs,
@@ -143,6 +148,11 @@ export function CalendarWorkspace({
     if (!onlyMyShifts || !user) return shifts;
     return shifts.filter((shift) => shift.signups?.some((s) => s.id === user.id));
   }, [shifts, onlyMyShifts, user]);
+  const presence = useShiftPresence(
+    visibleShifts,
+    `${calendarId ?? ""}:${onlyMyShifts}`,
+    shiftsReady
+  );
 
   // Own shifts only: imported calendars (holidays, colleagues) are not "my next shift"
   const nextShift = useMemo(() => {
@@ -201,6 +211,13 @@ export function CalendarWorkspace({
 
   const stampingEnabled = canStampPreset && isOnline && showStampBar;
   const step = viewMode === "week" ? "week" : "month";
+  const stage = {
+    unit: step,
+    start: (step === "week"
+      ? startOfWeek(currentDate, { weekStartsOn: 1 })
+      : startOfMonth(currentDate)
+    ).getTime(),
+  } as const;
   // Month and week grids only: the list already scrolls horizontally for its preset filter chips
   const swipe = useSwipeNavigation(
     () => onDateChange(stepDate(currentDate, step, 1)),
@@ -284,7 +301,8 @@ export function CalendarWorkspace({
         variant={variant}
         days={calendarDays}
         selectedDay={selectedDay}
-        shifts={visibleShifts}
+        shifts={presence.shifts}
+        shiftPresence={presence}
         notes={notes}
         externalSyncs={externalSyncs}
         togglingDates={togglingDates}
@@ -303,7 +321,8 @@ export function CalendarWorkspace({
         calendarDays={calendarDays}
         currentDate={currentDate}
         selectedDay={selectedDay}
-        shifts={visibleShifts}
+        shifts={presence.shifts}
+        shiftPresence={presence}
         notes={notes}
         externalSyncs={externalSyncs}
         togglingDates={togglingDates}
@@ -321,13 +340,21 @@ export function CalendarWorkspace({
 
   if (desktop) {
     return (
-      <div className="flex h-dvh flex-col bg-background">
+      <div className="flex h-dvh flex-col bg-canvas">
         {header}
         <div className="flex min-h-0 flex-1">
-          <main className="relative flex min-w-0 flex-1 flex-col pb-[18px]">
-            <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-[18px] pt-3.5" />
-            {hasBanner && <div className="flex flex-col gap-2 px-[18px] pt-3.5">{banners}</div>}
-            <div className={isOnline ? "contents" : "contents [&>div]:opacity-60"}>{surface}</div>
+          <main className="relative flex min-w-0 flex-1 flex-col overflow-x-clip pb-4 pl-4 pt-1">
+            <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="pb-3" />
+            {hasBanner && <div className="flex flex-col gap-2 pb-3">{banners}</div>}
+            <PeriodStage
+              {...stage}
+              className={cn(
+                "panel-card rise min-h-0 flex-1 pb-2.5",
+                !isOnline && "opacity-60"
+              )}
+            >
+              {surface}
+            </PeriodStage>
             {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("desktop")}
             {stampingEnabled && (
               <StampDock
@@ -347,14 +374,22 @@ export function CalendarWorkspace({
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div className="flex h-dvh flex-col bg-canvas">
       {header}
-      {/* In list mode the list brings its own scroller, so <main> must not scroll too */}
-      <main className={cn("flex min-h-0 flex-1 flex-col", viewMode !== "list" && "overflow-y-auto")}>
+      {/* The card scrolls inside itself; <main> only takes over when banners leave too little room */}
+      <main
+        data-panel-scroll="bottom"
+        className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-clip"
+      >
         <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-3 pt-3" />
         {hasBanner && <div className="flex flex-col gap-2 px-3 pt-3">{banners}</div>}
-        <div className="flex items-center gap-2 px-3.5 pb-[9px] pt-3">
-          <h1 className="min-w-0 flex-1 truncate text-[19px] font-semibold tracking-[-0.015em] text-fg-strong">
+        <div className="on-canvas flex items-center gap-2 px-3.5 pb-3 pt-2">
+          <h1
+            className={cn(
+              "min-w-0 flex-1 truncate font-bold tracking-[-0.03em] text-fg-strong",
+              step === "week" ? "text-[17px]" : "text-[clamp(16px,calc(10vw_-_19.5px),21px)]"
+            )}
+          >
             {formatPeriodCaption(currentDate, step, locale, { compact: true })}
           </h1>
           <ViewModeSwitcher value={viewMode} onChange={onViewModeChange} variant="icon" />
@@ -372,17 +407,32 @@ export function CalendarWorkspace({
             </Button>
           )}
         </div>
-        <div
-          className={cn(
-            "flex flex-1 flex-col pb-1",
-            viewMode === "list" && "min-h-0",
-            !isOnline && "opacity-60"
-          )}
-        >
-          {surface}
+        <div className="panel-card rise mx-2 mb-2 flex min-h-64 flex-1 flex-col">
+          <div
+            data-panel-scroll=""
+            className={cn(
+              "flex min-h-0 flex-1 flex-col overflow-x-clip rounded-[inherit]",
+              // The list brings its own scroller
+              viewMode === "list" ? "overflow-y-clip" : "overflow-y-auto"
+            )}
+          >
+            <PeriodStage
+              {...stage}
+              className={cn(
+                "flex-1 rounded-[inherit] pb-1.5 pt-3",
+                viewMode === "list" && "min-h-0",
+                !isOnline && "opacity-60"
+              )}
+            >
+              {surface}
+            </PeriodStage>
+          </div>
         </div>
       </main>
-      <div className="shrink-0">
+      <div
+        data-slot="phone-dock"
+        className="panel-card rise phone-dock divide-y divide-line-subtle overflow-hidden [--rise:2]"
+      >
         {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("phone")}
         {stampingEnabled && (
           <MobilePresetBar

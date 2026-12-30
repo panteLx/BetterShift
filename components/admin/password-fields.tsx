@@ -118,7 +118,7 @@ export function PasswordFieldsGroup({
         type="button"
         variant="outline"
         onClick={fields.generate}
-        className="h-10 w-full rounded-[9px] font-semibold"
+        className="h-10 w-full rounded-md font-semibold"
       >
         <RefreshCw className="size-4 text-fg-secondary" />
         {t("admin.generatePassword")}
@@ -157,7 +157,7 @@ export function PasswordFieldsGroup({
           type="button"
           variant="secondary"
           onClick={fields.copy}
-          className="h-10 w-full rounded-[9px] font-semibold"
+          className="h-10 w-full rounded-md font-semibold"
         >
           <Copy className="size-4" />
           {t("admin.copyPassword")}

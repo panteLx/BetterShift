@@ -92,7 +92,7 @@ export function AuditLogDetailsDialog({ open, onOpenChange, log }: AuditLogDetai
       <div>
         <SectionLabel>{t("common.labels.user")}</SectionLabel>
         {log.userId != null ? (
-          <div className="flex items-center gap-3 rounded-[11px] border border-line px-3.5 py-3">
+          <div className="flex items-center gap-3 rounded-lg border border-line px-3.5 py-3">
             <UserAvatar name={log.userName} image={log.userImage} size={36} />
             <div className="min-w-0">
               <div className="truncate text-[13.5px] font-semibold text-fg-strong">
@@ -102,7 +102,7 @@ export function AuditLogDetailsDialog({ open, onOpenChange, log }: AuditLogDetai
             </div>
           </div>
         ) : (
-          <div className="rounded-[11px] border border-line px-3.5 py-3 text-[13px] text-fg-secondary">
+          <div className="rounded-lg border border-line px-3.5 py-3 text-[13px] text-fg-secondary">
             {t("admin.systemAction")}
           </div>
         )}
@@ -110,7 +110,7 @@ export function AuditLogDetailsDialog({ open, onOpenChange, log }: AuditLogDetai
 
       <div>
         <SectionLabel>{t("adminAudit.details")}</SectionLabel>
-        <div className="overflow-hidden rounded-[11px] border border-line">
+        <div className="overflow-hidden rounded-lg border border-line">
           {log.resourceType != null && (
             <>
               <DetailRow label={t("admin.resourceType")}>{log.resourceType}</DetailRow>
@@ -145,7 +145,7 @@ export function AuditLogDetailsDialog({ open, onOpenChange, log }: AuditLogDetai
               {t("common.copy")}
             </Button>
           </div>
-          <pre className="overflow-x-auto rounded-[10px] border border-line bg-surface-panel p-3 font-mono text-[12px] leading-relaxed text-fg-body">
+          <pre className="overflow-x-auto rounded-md border border-line bg-surface-panel p-3 font-mono text-[12px] leading-relaxed text-fg-body">
             {JSON.stringify(log.metadata, null, 2)}
           </pre>
         </div>

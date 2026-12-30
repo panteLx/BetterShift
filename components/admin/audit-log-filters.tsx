@@ -58,7 +58,7 @@ function useRangeLabel(filters: AuditFilterValues) {
 }
 
 const triggerClass =
-  "h-9 gap-2 rounded-[9px] border-line bg-surface-card px-3 text-[13.5px] text-fg-body shadow-none data-[size=default]:h-9";
+  "h-9 gap-2 rounded-md border-line bg-surface-card px-3 text-[13.5px] text-fg-body shadow-none data-[size=default]:h-9";
 
 function DateInputs({
   filters,
@@ -143,7 +143,7 @@ export function AuditFilterBar({
           <button
             type="button"
             className={cn(
-              "flex h-9 items-center gap-2 rounded-[9px] border px-3 text-[13.5px] transition-colors hover:bg-surface-panel",
+              "flex h-9 items-center gap-2 rounded-md border px-3 text-[13.5px] transition-colors hover:bg-surface-panel",
               rangeLabel ? "border-brand bg-brand-soft text-brand-ink" : "border-line bg-surface-card text-fg-body"
             )}
           >
@@ -155,7 +155,7 @@ export function AuditFilterBar({
             )}
           </button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-[340px] rounded-[12px] border-line bg-background p-4">
+        <PopoverContent align="start" className="w-[340px] rounded-lg border-line bg-background p-4">
           <DateInputs filters={filters} onChange={onChange} />
           {rangeLabel && (
             <Button

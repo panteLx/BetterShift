@@ -115,7 +115,7 @@ export function CalendarTokenList({ calendarId }: { calendarId: string }) {
       <section className="flex flex-col gap-2">
         <SectionLabel className="mb-0">{t("sharingSheet.activeLinks")}</SectionLabel>
         {active.length === 0 ? (
-          <p className="rounded-[11px] border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
+          <p className="rounded-lg border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
             {t("sharingSheet.noActiveLinks")}
           </p>
         ) : (

@@ -116,7 +116,7 @@ export function SyncNotificationsPanel({
           {isLoading ? (
             <p className="py-8 text-center text-[13px] text-fg-tertiary">{t("common.loading")}</p>
           ) : filteredLogs.length === 0 ? (
-            <p className="rounded-[11px] border border-dashed border-control px-4 py-8 text-center text-[13px] text-fg-tertiary">
+            <p className="rounded-lg border border-dashed border-control px-4 py-8 text-center text-[13px] text-fg-tertiary">
               {logs.length === 0
                 ? t("syncNotifications.noLogs")
                 : t("syncNotifications.noLogsFiltered")}

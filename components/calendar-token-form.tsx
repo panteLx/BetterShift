@@ -180,7 +180,7 @@ export function AccessLinkCreated({
       </Field>
 
       <Field label={t("token.token")}>
-        <div className="select-all break-all rounded-[9px] border border-line bg-surface-panel px-3 py-[11px] font-mono text-[12px] leading-relaxed text-fg-body">
+        <div className="select-all break-all rounded-md border border-line bg-surface-panel px-3 py-[11px] font-mono text-[12px] leading-relaxed text-fg-body">
           {created.token}
         </div>
       </Field>

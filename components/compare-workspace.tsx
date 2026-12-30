@@ -178,8 +178,8 @@ function CompareDesktop({
   const labels = useDayLabels(selectedDay);
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
-      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line px-[18px]">
+    <div className="flex h-dvh flex-col bg-canvas">
+      <header className="on-canvas flex h-16 shrink-0 items-center gap-3 px-4">
         <span className="flex size-[26px] items-center justify-center rounded-[7px] bg-brand">
           <Columns2 className="size-[15px] text-white" />
         </span>
@@ -227,7 +227,7 @@ function CompareDesktop({
         </Button>
       </header>
 
-      <div className="flex min-h-0 flex-1 divide-x divide-line">
+      <div className="flex min-h-0 flex-1 gap-3 px-4 pt-1">
         {calendars.map((calendar) => (
           <CompareColumn
             key={calendar.id}
@@ -243,7 +243,7 @@ function CompareDesktop({
         ))}
       </div>
 
-      <footer className="flex shrink-0 items-center gap-3 border-t border-line bg-surface-panel px-[18px] py-3">
+      <footer className="flex shrink-0 items-center gap-3 p-4 pt-3">
         <div className="w-[150px] shrink-0">
           <div className={cn("eyebrow", labels.isToday && "text-brand-ink")}>{labels.eyebrow}</div>
           <div className="mt-0.5 truncate text-[15px] font-semibold text-fg-strong">
@@ -259,7 +259,7 @@ function CompareDesktop({
               type="button"
               disabled={dayShifts.length === 0}
               onClick={() => onOpenDayShifts(selectedDay, dayShifts)}
-              className="flex min-w-0 flex-1 items-center gap-3 rounded-[11px] border border-line bg-surface-card px-3 py-3 text-left transition-colors enabled:hover:bg-surface-panel"
+              className="flex min-w-0 flex-1 items-center gap-3 panel-card px-3.5 py-3.5 text-left transition-colors enabled:hover:bg-surface-panel"
             >
               <span className="h-6 w-1 shrink-0 rounded-full" style={{ backgroundColor: calendar.color }} />
               <span className="shrink-0 text-[13.5px] font-semibold text-fg-strong">{calendar.name}</span>
@@ -334,7 +334,7 @@ function CompareColumn({
   const [multiMode, setMultiMode] = useState(false);
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col pb-3">
+    <section className="panel-card rise flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-3">
       <div className="px-4 pt-3.5">
         <div className="flex items-center gap-2.5">
           <span className="size-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: calendar.color }} />
@@ -489,8 +489,8 @@ function CompareMobile({
       : t("calendarCompare.laneHintMany", { order: calendars.map((c) => c.name).join(", ") });
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
-      <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-2.5">
+    <div className="flex h-dvh flex-col bg-canvas">
+      <header className="flex shrink-0 items-center gap-3 px-4 py-2.5">
         <button
           type="button"
           onClick={onExit}
@@ -516,13 +516,13 @@ function CompareMobile({
         </button>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto">
-        <div className="flex flex-col gap-2.5 border-b border-line px-4 py-3">
+      <main data-panel-scroll="bottom" className="min-h-0 flex-1 overflow-y-auto">
+        <div className="panel-card rise mx-2 flex flex-col gap-2.5 px-3.5 py-3.5">
           <div className="flex gap-2">
             {calendars.map((calendar) => (
               <span
                 key={calendar.id}
-                className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[10px] border-[1.5px] px-3 text-[13.5px] font-semibold"
+                className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-md border-[1.5px] px-3 text-[13.5px] font-semibold"
                 style={{
                   borderColor: calendar.color,
                   color: calendar.color,
@@ -538,7 +538,7 @@ function CompareMobile({
                 type="button"
                 onClick={onAddCalendar}
                 aria-label={t("calendarCompare.addCalendar")}
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-dashed border-control text-fg-secondary"
+                className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dashed border-control text-fg-secondary"
               >
                 <Plus className="size-4" />
               </button>
@@ -565,21 +565,22 @@ function CompareMobile({
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-4 pt-2">
-          <MonthArrows currentDate={currentDate} onDateChange={onDateChange} />
-        </div>
+        <div className="panel-card rise mx-2 mb-2.5 mt-2.5 pb-1 pt-1 [--rise:1]">
+          <div className="flex items-center justify-end gap-2 px-3 pt-2">
+            <MonthArrows currentDate={currentDate} onDateChange={onDateChange} />
+          </div>
 
-        <div className="grid grid-cols-7 px-2 pt-2">
-          {(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const).map(
-            (key) => (
-              <div
-                key={key}
-                className="pb-2 text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-tertiary"
-              >
-                {t(`calendarView.weekdayShort.${key}`)}
-              </div>
-            )
-          )}
+          <div className="grid grid-cols-7 px-2 pt-2">
+            {(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const).map(
+              (key) => (
+                <div
+                  key={key}
+                  className="pb-2 text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-tertiary"
+                >
+                  {t(`calendarView.weekdayShort.${key}`)}
+                </div>
+              )
+            )}
         </div>
         <div className="mx-2 mb-3 grid grid-cols-7 gap-px bg-line-grid">
           {calendarDays.map((day) => {
@@ -645,9 +646,10 @@ function CompareMobile({
             );
           })}
         </div>
+        </div>
       </main>
 
-      <div className="shrink-0 border-t border-line bg-surface-panel px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
+      <div className="panel-card rise phone-dock px-3.5 py-3 [--rise:2]">
         <div className="mb-2 flex items-center gap-2">
           <span className={cn("eyebrow", labels.isToday && "text-brand-ink")}>{labels.eyebrow}</span>
           <span className="text-[14px] font-semibold text-fg-strong">{labels.long}</span>
@@ -661,7 +663,7 @@ function CompareMobile({
                 type="button"
                 disabled={dayShifts.length === 0}
                 onClick={() => onOpenDayShifts(selectedDay, dayShifts)}
-                className="flex items-center gap-2.5 rounded-[10px] border border-line bg-surface-card px-3 py-2.5 text-left"
+                className="flex items-center gap-2.5 rounded-md border border-line bg-surface-card px-3 py-2.5 text-left"
               >
                 <span className="h-5 w-1 shrink-0 rounded-full" style={{ backgroundColor: calendar.color }} />
                 <span className="min-w-0 flex-1 truncate text-[13.5px] text-fg-strong">

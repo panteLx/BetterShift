@@ -70,12 +70,13 @@ export function UserBanDialog({ open, onOpenChange, user, onConfirm }: UserBanDi
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isSubmitting}
             variant="destructive"
             onClick={handleConfirm}
             disabled={!reason.trim() || isSubmitting}
             className="h-10 flex-1 font-semibold"
           >
-            {isSubmitting ? t("common.saving") : t("admin.confirmBan")}
+            {t("admin.confirmBan")}
           </Button>
         </>
       }
@@ -91,7 +92,7 @@ export function UserBanDialog({ open, onOpenChange, user, onConfirm }: UserBanDi
           onChange={(e) => setReason(e.target.value)}
           placeholder={t("admin.banReasonPlaceholder")}
           rows={3}
-          className="resize-none rounded-[9px] px-3 text-[14px]"
+          className="resize-none rounded-md px-3 text-[14px]"
         />
       </Field>
 

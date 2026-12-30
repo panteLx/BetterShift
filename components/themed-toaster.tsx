@@ -17,7 +17,7 @@ export function ThemedToaster() {
       toastOptions={{
         classNames: {
           toast:
-            "!rounded-[11px] !border !border-line !bg-popover !text-fg-strong !shadow-window !text-[13px] !font-sans",
+            "!rounded-lg !border !border-line !bg-popover !text-fg-strong !shadow-window !text-[13px] !font-sans",
           description: "!text-fg-secondary",
           success: "[&_[data-icon]]:!text-success-dot",
           error: "!border-danger-line !bg-danger-surface [&_[data-icon]]:!text-danger",

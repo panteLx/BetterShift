@@ -258,7 +258,7 @@ function CalendarCard({
   return (
     <div
       className={cn(
-        "flex items-start gap-2.5 rounded-[11px] border py-3 pl-[13px]",
+        "flex items-start gap-2.5 rounded-lg border py-3 pl-[13px]",
         isSelected ? "border-brand bg-brand-soft" : "border-line bg-surface-card"
       )}
     >
@@ -442,12 +442,12 @@ export function CalendarTable({
 
       <div className="flex flex-col gap-[9px] lg:hidden">
         {selectedIds.length > 0 && (
-          <div className="rounded-[11px] border border-line bg-surface-panel px-3.5 py-2.5 text-[12.5px] text-fg-secondary">
+          <div className="rounded-lg border border-line bg-surface-panel px-3.5 py-2.5 text-[12.5px] text-fg-secondary">
             {bulk}
           </div>
         )}
         {calendars.length === 0 ? (
-          <div className="rounded-[11px] border border-line">{empty}</div>
+          <div className="rounded-lg border border-line">{empty}</div>
         ) : (
           calendars.map((calendar) => (
             <CalendarCard

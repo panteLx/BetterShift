@@ -44,7 +44,7 @@ const SOCIAL_ICONS = {
 } as const;
 
 const secondaryButtonClass =
-  "h-10 rounded-[9px] text-[13.5px] font-medium text-fg-body";
+  "h-10 rounded-md text-[13.5px] font-medium text-fg-body";
 
 
 export default function LoginPage() {
@@ -344,11 +344,12 @@ export default function LoginPage() {
         </Field>
 
         <Button
+          aria-busy={isLoading}
           type="submit"
-          className="h-11 w-full rounded-[9px] text-[15px] font-semibold"
+          className="h-11 w-full rounded-md text-[15px] font-semibold"
           disabled={isLoading}
         >
-          {isLoading ? t("common.loading") : t("auth.login")}
+          {t("auth.login")}
         </Button>
       </form>
 
@@ -406,7 +407,7 @@ export default function LoginPage() {
         {allowGuest && (
           <button
             type="button"
-            className="flex h-10 items-center justify-center rounded-[9px] border border-dashed border-control text-[13.5px] font-medium text-fg-secondary transition-colors hover:bg-surface-panel disabled:pointer-events-none disabled:opacity-50"
+            className="flex h-10 items-center justify-center rounded-md border border-dashed border-control text-[13.5px] font-medium text-fg-secondary transition-colors hover:bg-surface-panel disabled:pointer-events-none disabled:opacity-50"
             onClick={() => {
               const returnUrl = safeReturnUrl(searchParams.get("returnUrl"));
               // replace, not push, so Back does not loop into the login redirect

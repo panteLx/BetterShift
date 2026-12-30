@@ -145,7 +145,7 @@ export function SessionsSection({
           }
         />
         {sorted.length === 0 ? (
-          <p className="rounded-[11px] border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
+          <p className="rounded-lg border border-dashed border-control px-3.5 py-3 text-center text-[13px] text-fg-tertiary">
             {t("auth.noActiveSessions")}
           </p>
         ) : (

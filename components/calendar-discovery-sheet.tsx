@@ -176,7 +176,7 @@ export function CalendarDiscoverySheet({
       width="md"
       bare
     >
-      <div className="flex shrink-0 flex-col gap-3 border-b border-line px-[22px] py-3.5">
+      <div className="flex shrink-0 flex-col gap-3 border-b border-line px-6 py-3.5">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-tertiary" />
           <Input

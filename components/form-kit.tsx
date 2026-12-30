@@ -34,7 +34,7 @@ export function Field({
   const t = useTranslations();
   return (
     // min-w-0 lets native date/time inputs shrink instead of overflowing their column
-    <div className={cn("flex min-w-0 flex-col gap-1.5 lg:gap-2", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-2", className)}>
       <Label htmlFor={htmlFor} className="text-[13px] font-semibold text-fg-body">
         {label}
         {optional && (
@@ -54,8 +54,8 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
 
 // text-base (16px) below md prevents iOS Safari's auto-zoom on focus
 export const zoomSafeText = "text-base md:text-[14px]";
-export const inputClass = `h-10 rounded-[9px] px-3 ${zoomSafeText}`;
-export const textareaClass = `resize-none rounded-[9px] px-3 py-2.5 ${zoomSafeText}`;
+export const inputClass = `h-10 rounded-md px-3 ${zoomSafeText}`;
+export const textareaClass = `resize-none rounded-md px-3 py-2.5 ${zoomSafeText}`;
 
 export function ColorSwatches({
   value,
@@ -74,7 +74,7 @@ export function ColorSwatches({
 }) {
   const t = useTranslations();
   const isCustom = !colors.some((c) => c.value.toLowerCase() === value?.toLowerCase());
-  const box = size === "sm" ? "size-8 rounded-lg" : "size-[34px] rounded-[9px]";
+  const box = size === "sm" ? "size-8 rounded-lg" : "size-[34px] rounded-md";
 
   return (
     <div role="radiogroup" className="flex flex-wrap items-center gap-2">
@@ -106,7 +106,7 @@ export function ColorSwatches({
               type="button"
               disabled={disabled}
               className={cn(
-                "flex h-[34px] items-center gap-2 rounded-[9px] border border-dashed px-3 text-[13px] font-medium text-fg-secondary",
+                "flex h-[34px] items-center gap-2 rounded-md border border-dashed px-3 text-[13px] font-medium text-fg-secondary",
                 isCustom ? "border-brand" : "border-control"
               )}
             >
@@ -274,7 +274,7 @@ export function OptionCards<T extends string>({
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "rounded-[10px] border px-3 py-2.5 text-left transition-colors",
+              "rounded-md border px-3 py-2.5 text-left transition-colors",
               option.description ? "" : "text-center",
               selected
                 ? "border-brand bg-brand-soft"
@@ -319,7 +319,7 @@ export function InfoNote({
   return (
     <div
       className={cn(
-        "flex gap-2.5 rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-[12px] leading-relaxed text-fg-secondary",
+        "flex gap-2.5 rounded-md border border-line bg-surface-panel px-3 py-2.5 text-[12px] leading-relaxed text-fg-secondary",
         className
       )}
     >
@@ -342,7 +342,7 @@ export function DangerZone({
   action: ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-[11px] border border-danger-line bg-danger-surface px-4 py-3.5">
+    <div className="flex items-center gap-3 rounded-lg border border-danger-line bg-danger-surface px-4 py-3.5">
       <Icon className="size-[18px] shrink-0 text-danger" />
       <div className="min-w-0 flex-1">
         <div className="text-[14px] font-semibold text-danger">{title}</div>
@@ -366,7 +366,7 @@ export function ListRow({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-[11px] border bg-surface-card px-3.5 py-3",
+        "flex items-center gap-3 rounded-lg border bg-surface-card px-3.5 py-3",
         highlighted ? "border-brand" : "border-line",
         className
       )}

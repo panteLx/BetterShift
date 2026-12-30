@@ -29,7 +29,7 @@ const SAMPLE_VACATION = "#047857";
 
 // 16px on phones keeps iOS from zooming into the field on focus.
 export const authInputClass =
-  "h-[42px] rounded-[9px] px-[13px] text-base sm:text-[14px]";
+  "h-11 rounded-md px-[13px] text-base sm:text-[14px]";
 
 export function AuthShell({
   title,
@@ -41,7 +41,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-background lg:flex-row">
+    <div className="flex min-h-dvh flex-col bg-canvas lg:flex-row">
       <header
         className={cn(
           "flex h-14 shrink-0 items-center px-4 lg:hidden",
@@ -53,7 +53,7 @@ export function AuthShell({
 
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh w-[420px] shrink-0 flex-col overflow-y-auto px-[34px] py-9 lg:flex dark:border-r",
+          "sticky top-3 my-3 ml-3 hidden h-[calc(100dvh-24px)] w-[420px] shrink-0 flex-col overflow-y-auto rounded-2xl px-[34px] py-9 lg:flex dark:border",
           BRAND_SURFACE,
         )}
       >
@@ -62,20 +62,22 @@ export function AuthShell({
         <InstanceFacts />
       </aside>
 
-      <main className="flex flex-1 justify-center px-4 py-8 sm:py-12 lg:items-center lg:p-9">
-        <div className="flex w-full max-w-[380px] flex-col gap-[18px]">
+      <main className="flex flex-1 justify-center px-4 py-6 sm:py-12 lg:items-center lg:p-9">
+        <div className="flex w-full max-w-[448px] flex-col gap-4">
           <AnnouncementBanners placement="auth" />
-          <div>
-            <h1 className="text-[21px] font-semibold tracking-[-0.02em] text-fg-strong">
-              {title}
-            </h1>
-            {description && (
-              <p className="mt-1 text-[14px] text-fg-secondary">
-                {description}
-              </p>
-            )}
+          <div className="panel-card rise flex flex-col gap-[18px] rounded-3xl p-6 sm:p-9">
+            <div>
+              <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-fg-strong">
+                {title}
+              </h1>
+              {description && (
+                <p className="mt-1 text-[14px] text-fg-secondary">
+                  {description}
+                </p>
+              )}
+            </div>
+            {children}
           </div>
-          {children}
         </div>
       </main>
     </div>
@@ -223,7 +225,7 @@ export function PasswordInput({
         aria-label={label}
         aria-pressed={visible}
         title={label}
-        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[9px] text-fg-tertiary outline-none transition-colors hover:text-fg-body focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-fg-tertiary outline-none transition-colors hover:text-fg-body focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
       >
         <Icon className="size-[17px]" />
       </button>

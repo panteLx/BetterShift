@@ -107,18 +107,19 @@ export function AuditLogDeleteDialog({
             {t("common.cancel")}
           </Button>
           <Button
+            aria-busy={isLoading}
             variant="destructive"
             onClick={handleDelete}
             disabled={isLoading || (!deleteByIds && !beforeDate) || !confirmed}
             className="h-10 flex-1 font-semibold"
           >
-            {isLoading ? t("common.loading") : title}
+            {title}
           </Button>
         </>
       }
     >
       {deleteByIds ? (
-        <div className="rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
+        <div className="rounded-md border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
           {t("admin.willDeleteSelectedLogs", { count: selectedLogIds.length })}
         </div>
       ) : (
@@ -135,7 +136,7 @@ export function AuditLogDeleteDialog({
             />
           </Field>
           {beforeDate && (
-            <div className="rounded-[10px] border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
+            <div className="rounded-md border border-line bg-surface-panel px-3 py-2.5 text-[13px] text-fg-secondary">
               {t("admin.willDeleteLogsOlderThan", {
                 date: format(parseLocalDate(beforeDate), "PP", { locale: dateLocale }),
               })}
