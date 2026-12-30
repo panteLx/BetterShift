@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { startOfMonth, startOfWeek } from "date-fns";
 import { RefreshCw, WifiOff } from "lucide-react";
@@ -28,6 +28,7 @@ import { useDayData, usePeriodSummary, StatsPeriod } from "@/hooks/useDaySummary
 import { useStampShortcuts } from "@/hooks/useStampShortcuts";
 import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { useConnectionStatus } from "@/hooks/useConnectionStatus";
+import { usePeriodMotion } from "@/hooks/usePeriodMotion";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useAuth } from "@/hooks/useAuth";
 import { CalendarViewMode } from "@/hooks/useCalendarViewMode";
@@ -201,6 +202,14 @@ export function CalendarWorkspace({
 
   const stampingEnabled = canStampPreset && isOnline && showStampBar;
   const step = viewMode === "week" ? "week" : "month";
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  usePeriodMotion(surfaceRef, {
+    unit: step,
+    start: (step === "week"
+      ? startOfWeek(currentDate, { weekStartsOn: 1 })
+      : startOfMonth(currentDate)
+    ).getTime(),
+  });
   // Month and week grids only: the list already scrolls horizontally for its preset filter chips
   const swipe = useSwipeNavigation(
     () => onDateChange(stepDate(currentDate, step, 1)),
@@ -324,10 +333,19 @@ export function CalendarWorkspace({
       <div className="flex h-dvh flex-col bg-background">
         {header}
         <div className="flex min-h-0 flex-1">
-          <main className="relative flex min-w-0 flex-1 flex-col pb-[18px]">
+          <main className="relative flex min-w-0 flex-1 flex-col overflow-x-clip pb-[18px]">
             <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-[18px] pt-3.5" />
             {hasBanner && <div className="flex flex-col gap-2 px-[18px] pt-3.5">{banners}</div>}
-            <div className={isOnline ? "contents" : "contents [&>div]:opacity-60"}>{surface}</div>
+            <div
+              ref={surfaceRef}
+              data-slot="calendar-surface"
+              className={cn(
+                "flex min-h-0 flex-1 flex-col",
+                !isOnline && "opacity-60"
+              )}
+            >
+              {surface}
+            </div>
             {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("desktop")}
             {stampingEnabled && (
               <StampDock
@@ -350,7 +368,12 @@ export function CalendarWorkspace({
     <div className="flex h-dvh flex-col bg-background">
       {header}
       {/* In list mode the list brings its own scroller, so <main> must not scroll too */}
-      <main className={cn("flex min-h-0 flex-1 flex-col", viewMode !== "list" && "overflow-y-auto")}>
+      <main
+        className={cn(
+          "relative flex min-h-0 flex-1 flex-col overflow-x-clip",
+          viewMode !== "list" && "overflow-y-auto"
+        )}
+      >
         <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-3 pt-3" />
         {hasBanner && <div className="flex flex-col gap-2 px-3 pt-3">{banners}</div>}
         <div className="flex items-center gap-2 px-3.5 pb-[9px] pt-3">
@@ -373,6 +396,8 @@ export function CalendarWorkspace({
           )}
         </div>
         <div
+          ref={surfaceRef}
+          data-slot="calendar-surface"
           className={cn(
             "flex flex-1 flex-col pb-1",
             viewMode === "list" && "min-h-0",

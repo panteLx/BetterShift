@@ -32,6 +32,7 @@ import { CompareWorkspace } from "@/components/compare-workspace";
 import { CalendarWorkspace } from "@/components/calendar-workspace";
 import { RangeStampBar } from "@/components/range-stamp-bar";
 import { WEEKDAY_ORDER, expandRange } from "@/lib/shift-range";
+import { dissolve } from "@/lib/motion";
 import { AppHeader } from "@/components/app-header";
 import { DialogManager } from "@/components/dialog-manager";
 import { ShiftFormData } from "@/components/shift-sheet";
@@ -327,6 +328,9 @@ function HomeContent() {
 
   const handleViewModeChange = (mode: CalendarViewMode) => {
     // Week anchors on the focused day; leaving week re-anchors on it when the two drifted apart
+    if (mode !== viewMode) {
+      dissolve(document.querySelector<HTMLElement>('[data-slot="calendar-surface"]'));
+    }
     if (!isSameMonth(selectedDay, currentDate) || mode === "week") setCurrentDate(selectedDay);
     setViewMode(mode);
   };

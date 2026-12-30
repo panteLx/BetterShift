@@ -116,7 +116,6 @@
   --ease-smooth: cubic-bezier(0.2, 0, 0, 1);
   --press-scale: 0.98;
   --pop-scale: 0.96;
-  --slide: 24px;
 
   --fg-strong: #101828;
   --fg-body: #344054;
@@ -419,7 +418,6 @@ a[data-slot="button"]:active {
     --dur-slow: 0ms;
     --press-scale: 1;
     --pop-scale: 1;
-    --slide: 0px;
   }
   /* Safety net for motion that does not read the tokens; busy indicators keep moving */
   *:not(.animate-spin, [aria-busy="true"]),
