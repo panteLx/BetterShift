@@ -491,7 +491,10 @@ export function MobilePresetBar({
         </div>
       )}
       <div className="flex items-center gap-2 py-2.5 pl-3 pr-3">
-        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-0.5 [scrollbar-width:thin]">
+        <div
+          data-panel-scroll="x"
+          className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-0.5 [scrollbar-width:thin]"
+        >
           {primary.length === 0 && secondary.length === 0 && (
             <button
               type="button"

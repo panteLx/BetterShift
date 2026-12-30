@@ -87,7 +87,7 @@ export function MobileDayFooter({
     : null;
 
   return (
-    <div className="flex items-center gap-2.5 px-3.5 pb-[max(9px,env(safe-area-inset-bottom))] pt-[9px]">
+    <div className="flex items-center gap-2.5 px-3.5 py-[9px]">
       {list ? (
         <>
           <button

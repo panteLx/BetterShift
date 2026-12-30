@@ -173,7 +173,7 @@ export function AdminMobileNav() {
   const sections = useAdminSections();
 
   return (
-    <nav className="grid shrink-0 grid-cols-5 gap-1 rounded-t-3xl bg-surface-card shadow-panel px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 lg:hidden">
+    <nav className="panel-card phone-dock grid grid-cols-5 gap-1 p-2 lg:hidden">
       {sections.map((section) => {
         const active = isActiveSection(pathname, section.href);
         return (

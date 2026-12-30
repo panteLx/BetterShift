@@ -40,7 +40,7 @@ export function CalendarSkeleton() {
             <Bone className="h-9 w-48" />
           </div>
 
-          <div className="panel-card mx-2 mb-2.5 flex min-h-0 flex-1 flex-col pb-1.5 pt-3 lg:mx-0 lg:mb-0 lg:pb-2.5 lg:pt-0">
+          <div className="panel-card mx-2 mb-2 flex min-h-0 flex-1 flex-col pb-1.5 pt-3 lg:mx-0 lg:mb-0 lg:pb-2.5 lg:pt-0">
             <div className="grid grid-cols-7 px-1 pb-[5px] lg:px-3.5 lg:pb-0 lg:pt-4">
               {COLUMNS.map((column) => (
                 <span
@@ -67,7 +67,7 @@ export function CalendarSkeleton() {
           </div>
           </div>
 
-          <div className="flex h-[152px] shrink-0 flex-col justify-between rounded-t-3xl bg-surface-card shadow-panel px-3.5 py-3 lg:hidden">
+          <div className="flex h-[152px] shrink-0 flex-col justify-between panel-card phone-dock px-3.5 py-3 lg:hidden">
             <span className="flex gap-2">
               <Bone className="h-12 flex-1" />
               <Bone className="h-12 flex-1" />

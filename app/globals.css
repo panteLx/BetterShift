@@ -542,6 +542,20 @@ button[aria-busy="true"]::after {
       0 20px,
       calc(100% - 20px) 100%;
   }
+  [data-panel-scroll="x"] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+    animation-timeline: scroll(self inline), scroll(self inline);
+  }
+}
+/* Below a sticky heading or a canvas edge only the bottom may fade */
+[data-panel-scroll="bottom"] {
+  animation-name: none, panel-fade-bottom;
 }
 @keyframes panel-fade-top {
   to {
@@ -563,6 +577,14 @@ button[aria-busy="true"]::after {
   background-color: var(--surface-card);
   border-radius: 22px;
   box-shadow: var(--elevation-panel);
+}
+
+/* Bar at the bottom of a phone screen: a card of its own, so nothing ends in a
+   straight edge above the browser bar or the home indicator */
+@utility phone-dock {
+  flex-shrink: 0;
+  margin-inline: 8px;
+  margin-bottom: max(8px, env(safe-area-inset-bottom));
 }
 
 /* Controls that sit on the canvas instead of on a card need stronger tones */

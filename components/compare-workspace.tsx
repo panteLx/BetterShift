@@ -516,7 +516,7 @@ function CompareMobile({
         </button>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto">
+      <main data-panel-scroll="bottom" className="min-h-0 flex-1 overflow-y-auto">
         <div className="panel-card rise mx-2 flex flex-col gap-2.5 px-3.5 py-3.5">
           <div className="flex gap-2">
             {calendars.map((calendar) => (
@@ -649,7 +649,7 @@ function CompareMobile({
         </div>
       </main>
 
-      <div className="relative z-10 shrink-0 rounded-t-3xl bg-surface-card shadow-panel px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
+      <div className="panel-card rise phone-dock px-3.5 py-3 [--rise:2]">
         <div className="mb-2 flex items-center gap-2">
           <span className={cn("eyebrow", labels.isToday && "text-brand-ink")}>{labels.eyebrow}</span>
           <span className="text-[14px] font-semibold text-fg-strong">{labels.long}</span>

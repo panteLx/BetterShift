@@ -367,7 +367,7 @@ function ProfileContent() {
           className={cn(
             "flex min-w-0 flex-1 flex-col",
             active &&
-              "rise overflow-hidden rounded-t-3xl bg-surface-card shadow-panel [--rise:1] lg:mb-4 lg:mr-4 lg:mt-1 lg:rounded-[22px]"
+              "panel-card rise mx-2 mb-[max(8px,env(safe-area-inset-bottom))] overflow-hidden [--rise:1] lg:mb-4 lg:ml-0 lg:mr-4 lg:mt-1"
           )}
         >
           {active ? (

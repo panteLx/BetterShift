@@ -342,6 +342,7 @@ export function ShiftListView({
       {/* pb-16: the floating StampDock overlays the bottom of the scroller */}
       <div
         ref={scroller}
+        data-panel-scroll="bottom"
         className={cn("relative min-h-0 flex-1 overflow-y-auto", desktop ? "px-[18px] pb-16" : "px-2")}
       >
         {weeks.length === 0 ? (

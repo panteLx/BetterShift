@@ -376,12 +376,10 @@ export function CalendarWorkspace({
   return (
     <div className="flex h-dvh flex-col bg-canvas">
       {header}
-      {/* In list mode the list brings its own scroller, so <main> must not scroll too */}
+      {/* The card scrolls inside itself; <main> only takes over when banners leave too little room */}
       <main
-        className={cn(
-          "relative flex min-h-0 flex-1 flex-col overflow-x-clip",
-          viewMode !== "list" && "overflow-y-auto"
-        )}
+        data-panel-scroll="bottom"
+        className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-clip"
       >
         <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-3 pt-3" />
         {hasBanner && <div className="flex flex-col gap-2 px-3 pt-3">{banners}</div>}
@@ -409,18 +407,32 @@ export function CalendarWorkspace({
             </Button>
           )}
         </div>
-        <PeriodStage
-          {...stage}
-          className={cn(
-            "panel-card rise mx-2 mb-2.5 flex-1 pb-1.5 pt-3",
-            viewMode === "list" && "min-h-0",
-            !isOnline && "opacity-60"
-          )}
-        >
-          {surface}
-        </PeriodStage>
+        <div className="panel-card rise mx-2 mb-2 flex min-h-64 flex-1 flex-col">
+          <div
+            data-panel-scroll=""
+            className={cn(
+              "flex min-h-0 flex-1 flex-col overflow-x-clip rounded-[inherit]",
+              // The list brings its own scroller
+              viewMode === "list" ? "overflow-y-clip" : "overflow-y-auto"
+            )}
+          >
+            <PeriodStage
+              {...stage}
+              className={cn(
+                "flex-1 rounded-[inherit] pb-1.5 pt-3",
+                viewMode === "list" && "min-h-0",
+                !isOnline && "opacity-60"
+              )}
+            >
+              {surface}
+            </PeriodStage>
+          </div>
+        </div>
       </main>
-      <div className="relative z-10 shrink-0 divide-y divide-line-subtle rounded-t-3xl bg-surface-card shadow-panel">
+      <div
+        data-slot="phone-dock"
+        className="panel-card rise phone-dock divide-y divide-line-subtle overflow-hidden [--rise:2]"
+      >
         {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("phone")}
         {stampingEnabled && (
           <MobilePresetBar

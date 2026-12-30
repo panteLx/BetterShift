@@ -19,7 +19,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <AdminHeader />
       <div className="flex min-h-0 flex-1">
         <AdminSidebar />
-        <main className="min-w-0 flex-1 overflow-y-auto">
+        <main data-panel-scroll="bottom" className="min-w-0 flex-1 overflow-y-auto">
           {/* Phones: no top padding, each page's AdminPageHeader is the sticky top bar */}
           <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 lg:pb-8 lg:pl-3 lg:pr-5 lg:pt-3">{children}</div>
         </main>
