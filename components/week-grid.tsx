@@ -22,6 +22,7 @@ import {
   useSignupsEnabled,
 } from "@/components/day-cell-entries";
 import { useCustomFields } from "@/hooks/useCustomFields";
+import type { ShiftPresence } from "@/hooks/useShiftPresence";
 
 interface WeekGridProps {
   variant: "desktop" | "phone";
@@ -38,6 +39,8 @@ interface WeekGridProps {
   highlightColor?: string;
   /** Pending range stamp: marks the picked start day and, once set, the whole span */
   rangeSelection?: RangeSelection;
+  /** Shifts popping in or fading out, plus their stable React keys; see useShiftPresence */
+  shiftPresence?: Pick<ShiftPresence, "motion" | "keyOf">;
   onDayClick: (date: Date) => void;
   onDayContextMenu?: (date: Date) => void;
   /** Phone only: swipe left/right across the grid to step the week */
@@ -60,6 +63,7 @@ export function WeekGrid({
   highlightedWeekdays = [],
   highlightColor,
   rangeSelection,
+  shiftPresence,
   onDayClick,
   onDayContextMenu,
   swipeHandlers,
@@ -103,7 +107,8 @@ export function WeekGrid({
           <ExternalShiftChip key={shift.id} shift={shift} wrap />
         ) : (
           <ShiftChip
-            key={shift.id}
+            key={shiftPresence?.keyOf(shift.id) ?? shift.id}
+            motion={shiftPresence?.motion.get(shift.id)}
             shift={shift}
             showNote={showShiftNotes}
             signupsEnabled={signupsEnabled(shift.calendarId)}
@@ -167,7 +172,7 @@ export function WeekGrid({
             onTouchMove={press.onTouchMove}
             style={highlighted ? ({ "--highlight": highlightColor } as React.CSSProperties) : undefined}
             className={cn(
-              "relative min-w-0 select-none text-left transition-colors [-webkit-touch-callout:none]",
+              "relative min-w-0 select-none text-left transition-[color,background-color,box-shadow,opacity] [-webkit-touch-callout:none]",
               desktop
                 ? cn(
                     // pb-16: the floating StampDock overlays the bottom of the column, each of which scrolls on its own
@@ -183,7 +188,8 @@ export function WeekGrid({
               highlighted && "day-highlight",
               inRange && "bg-brand-soft hover:bg-brand-soft",
               rangeEdge && "ring-2 ring-inset ring-brand",
-              toggling && "cursor-wait opacity-60"
+              // Late enough that a quick save does not flicker
+              toggling && "cursor-wait opacity-60 [transition-delay:200ms]"
             )}
           >
             {desktop ? (

@@ -411,6 +411,26 @@ a[data-slot="button"]:active {
   transition-duration: var(--dur-slow);
 }
 
+/* A stamped shift pops in, a removed one fades out; see hooks/useShiftPresence.ts */
+[data-motion="enter"] {
+  animation: shift-enter var(--dur-base) var(--ease-smooth);
+}
+[data-motion="leave"] {
+  animation: shift-leave var(--dur-fast) ease-out forwards;
+  pointer-events: none;
+}
+@keyframes shift-enter {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes shift-leave {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur-fast: 0ms;

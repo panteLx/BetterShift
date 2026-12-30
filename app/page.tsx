@@ -583,6 +583,7 @@ function HomeContent() {
         }}
         onDayContextMenu={(date) => openNotesForDay(notes, date)}
         shifts={shifts}
+        shiftsReady={shiftsLoadedOnce && !shiftsLoading}
         notes={notes}
         presets={presets}
         externalSyncs={externalSyncs}

@@ -144,7 +144,8 @@ export function useShifts(calendarId: string | undefined) {
     queryKey: queryKeys.shifts.byCalendar(calendarId!),
     queryFn: () => fetchShiftsApi(calendarId!),
     enabled: accessible,
-    refetchInterval: LIVE_REFETCH_INTERVAL,
+    // A poll landing in a running save would drop the optimistic shift and bring it back
+    refetchInterval: () => (queryClient.isMutating() > 0 ? false : LIVE_REFETCH_INTERVAL),
   });
 
   // Create mutation with optimistic update

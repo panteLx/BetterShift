@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { CalendarClock, RefreshCw, Split, StickyNote, UserPlus } from "lucide-react";
 import { ShiftWithCalendar } from "@/lib/types";
+import type { ShiftMotion } from "@/lib/shift-presence";
 import { CalendarNote, ExternalSync } from "@/lib/db/schema";
 import { formatDateToLocal } from "@/lib/date-utils";
 import { findNotesForDate } from "@/lib/event-utils";
@@ -262,6 +263,7 @@ export function ShiftChip({
   wrap = false,
   titleLines = 1,
   interactive = false,
+  motion,
 }: {
   shift: ShiftWithCalendar;
   showNote: boolean;
@@ -272,6 +274,7 @@ export function ShiftChip({
   titleLines?: 1 | 2;
   /** Week view only: the cell is a div, not a button, so a nested signup button is valid here */
   interactive?: boolean;
+  motion?: ShiftMotion;
 }) {
   const title = `${shift.title}${shift.notes ? `\n${shift.notes}` : ""}`;
 
@@ -279,7 +282,12 @@ export function ShiftChip({
   // so it moves below the title/note; only the signup badge stays on the title's row.
   if (wrap) {
     return (
-      <span className={cn(CHIP, "pl-[5px]")} style={shiftVars(shift.color)} title={title}>
+      <span
+        data-motion={motion}
+        className={cn(CHIP, "pl-[5px]")}
+        style={shiftVars(shift.color)}
+        title={title}
+      >
         <span className="shift-rail w-[3px] shrink-0 self-stretch rounded-full" />
         <span className="min-w-0 flex-1">
           <span className="flex items-start gap-1.5">
@@ -306,7 +314,12 @@ export function ShiftChip({
   }
 
   return (
-    <span className={cn(CHIP, "pl-[5px]")} style={shiftVars(shift.color)} title={title}>
+    <span
+        data-motion={motion}
+        className={cn(CHIP, "pl-[5px]")}
+        style={shiftVars(shift.color)}
+        title={title}
+      >
       <span className="shift-rail w-[3px] shrink-0 self-stretch rounded-full" />
       <span className="min-w-0 flex-1">
         <span className={cn(titleClass(wrap, titleLines), "text-[11.5px] font-medium leading-4")}>

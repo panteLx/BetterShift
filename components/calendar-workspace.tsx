@@ -28,6 +28,7 @@ import { useDayData, usePeriodSummary, StatsPeriod } from "@/hooks/useDaySummary
 import { useStampShortcuts } from "@/hooks/useStampShortcuts";
 import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { useConnectionStatus } from "@/hooks/useConnectionStatus";
+import { useShiftPresence } from "@/hooks/useShiftPresence";
 import { usePeriodMotion } from "@/hooks/usePeriodMotion";
 import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { useAuth } from "@/hooks/useAuth";
@@ -47,6 +48,8 @@ interface CalendarWorkspaceProps {
   onSelectDay: (day: Date) => void;
   onDayContextMenu: (date: Date) => void;
   shifts: ShiftWithCalendar[];
+  /** False while this calendar's shifts are loading, so they do not all animate in */
+  shiftsReady: boolean;
   notes: CalendarNote[];
   presets: ShiftPreset[];
   externalSyncs: ExternalSync[];
@@ -100,6 +103,7 @@ export function CalendarWorkspace({
   onSelectDay,
   onDayContextMenu,
   shifts,
+  shiftsReady,
   notes,
   presets,
   externalSyncs,
@@ -144,6 +148,11 @@ export function CalendarWorkspace({
     if (!onlyMyShifts || !user) return shifts;
     return shifts.filter((shift) => shift.signups?.some((s) => s.id === user.id));
   }, [shifts, onlyMyShifts, user]);
+  const presence = useShiftPresence(
+    visibleShifts,
+    `${calendarId ?? ""}:${onlyMyShifts}`,
+    shiftsReady
+  );
 
   // Own shifts only: imported calendars (holidays, colleagues) are not "my next shift"
   const nextShift = useMemo(() => {
@@ -293,7 +302,8 @@ export function CalendarWorkspace({
         variant={variant}
         days={calendarDays}
         selectedDay={selectedDay}
-        shifts={visibleShifts}
+        shifts={presence.shifts}
+        shiftPresence={presence}
         notes={notes}
         externalSyncs={externalSyncs}
         togglingDates={togglingDates}
@@ -312,7 +322,8 @@ export function CalendarWorkspace({
         calendarDays={calendarDays}
         currentDate={currentDate}
         selectedDay={selectedDay}
-        shifts={visibleShifts}
+        shifts={presence.shifts}
+        shiftPresence={presence}
         notes={notes}
         externalSyncs={externalSyncs}
         togglingDates={togglingDates}

@@ -10,6 +10,7 @@ import { formatDateToLocal } from "@/lib/date-utils";
 import { DayLayoutOptions, shiftVars } from "@/lib/shift-display";
 import { isDayInRange, type RangeSelection } from "@/lib/shift-range";
 import { cn } from "@/lib/utils";
+import type { ShiftPresence } from "@/hooks/useShiftPresence";
 import {
   DayContent,
   EventChip,
@@ -165,6 +166,8 @@ interface MonthGridProps {
   highlightColor?: string;
   /** Pending range stamp: marks the picked start day and, once set, the whole span */
   rangeSelection?: RangeSelection;
+  /** Shifts popping in or fading out, plus their stable React keys; see useShiftPresence */
+  shiftPresence?: Pick<ShiftPresence, "motion" | "keyOf">;
   onDayClick: (date: Date) => void;
   onDayContextMenu?: (date: Date) => void;
   /** "compare" is the narrow desktop column used side by side in compare mode */
@@ -190,6 +193,7 @@ export function MonthGrid({
   highlightedWeekdays = [],
   highlightColor,
   rangeSelection,
+  shiftPresence,
   onDayClick,
   onDayContextMenu,
   variant = "desktop",
@@ -382,7 +386,8 @@ export function MonthGrid({
             case "shift":
               return (
                 <ShiftChip
-                  key={entry.key}
+                  key={shiftPresence?.keyOf(entry.key) ?? entry.key}
+                  motion={shiftPresence?.motion.get(entry.key)}
                   shift={entry.shift}
                   showNote={showShiftNotes}
                   signupsEnabled={signupsEnabled(entry.shift.calendarId)}
@@ -442,7 +447,8 @@ export function MonthGrid({
       <span className="flex min-w-0 flex-col gap-[2px]">
         {fields.slice(0, shown).map((field) => (
           <span
-            key={field.key}
+            key={shiftPresence?.keyOf(field.key) ?? field.key}
+            data-motion={shiftPresence?.motion.get(field.key)}
             className={cn(
               "shift-field flex shrink-0 items-center gap-[2px] overflow-hidden rounded-[4px] px-1 text-[11px] font-semibold",
               wrapTitles
@@ -682,7 +688,8 @@ export function MonthGrid({
                 inRange && "bg-brand-soft hover:bg-brand-soft",
                 rangeEdge && "ring-2 ring-inset ring-brand",
                 !inMonth && (phone ? "opacity-30" : desktop ? "opacity-35" : "opacity-45"),
-                toggling && "cursor-wait opacity-60",
+                // Late enough that a quick save does not flicker
+                toggling && "cursor-wait opacity-60 [transition-delay:200ms]",
                 "focus-visible:shadow-[inset_0_0_0_2px_var(--ring)]"
               )}
             >
