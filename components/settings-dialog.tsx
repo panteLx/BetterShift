@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   ArrowDownUp,
@@ -32,6 +32,7 @@ import { useShifts } from "@/hooks/useShifts";
 import { useExternalSync } from "@/hooks/useExternalSync";
 import { useCalendarTokens } from "@/hooks/useCalendarTokens";
 import { useAuthFeatures } from "@/hooks/useAuthFeatures";
+import { markerClass, useGlidingMarker } from "@/hooks/useGlidingMarker";
 import { cn } from "@/lib/utils";
 import { useGuardedAction, useReportDirty } from "@/hooks/useDirtyState";
 
@@ -327,6 +328,30 @@ export function CalendarSettingsPanel({
   }
 }
 
+/** Its own component so the marker measures once the dialog content is mounted. */
+function SectionNav({
+  active,
+  className,
+  children,
+}: {
+  active: string | null | undefined;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { listRef, markerRef } = useGlidingMarker<HTMLElement>(active);
+  return (
+    <nav ref={listRef} className={cn("relative", className)}>
+      <span
+        ref={markerRef}
+        data-marker=""
+        aria-hidden
+        className={cn(markerClass, "rounded-lg bg-brand-soft shadow-[inset_2px_0_0_var(--brand)]")}
+      />
+      {children}
+    </nav>
+  );
+}
+
 /** Desktop calendar settings; phones reach the same sections through the phone menu. */
 export function SettingsDialog({
   open,
@@ -378,7 +403,7 @@ export function SettingsDialog({
         description={t("settings.description")}
       >
         <div className="flex min-h-0 flex-1">
-          <nav className="flex w-[278px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-line bg-surface-panel p-2.5">
+          <SectionNav active={active} className="flex w-[278px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-line bg-surface-panel p-2.5">
             {items.map((item) => {
               const selected = item.id === active;
               return (
@@ -387,11 +412,10 @@ export function SettingsDialog({
                   type="button"
                   onClick={() => openSection(item.id)}
                   aria-current={selected ? "page" : undefined}
+                  data-marker-active={selected ? "" : undefined}
                   className={cn(
-                    "flex items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
-                    selected
-                      ? "bg-brand-soft shadow-[inset_2px_0_0_var(--brand)]"
-                      : "hover:bg-surface-sunken"
+                    "relative flex items-start gap-3 rounded-lg px-3 py-2.5 text-left",
+                    !selected && "hover:bg-surface-sunken"
                   )}
                 >
                   <item.icon
@@ -420,7 +444,7 @@ export function SettingsDialog({
                 </button>
               );
             })}
-          </nav>
+          </SectionNav>
           <div key={active} className="flex min-w-0 flex-1 flex-col">
             {active && calendarId && (
               <CalendarSettingsPanel

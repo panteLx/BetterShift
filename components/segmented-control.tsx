@@ -1,5 +1,6 @@
 "use client";
 
+import { markerClass, useGlidingMarker } from "@/hooks/useGlidingMarker";
 import { cn } from "@/lib/utils";
 
 interface SegmentedControlProps<T extends string> {
@@ -11,7 +12,7 @@ interface SegmentedControlProps<T extends string> {
   className?: string;
 }
 
-/** Track with at most three segments; the active one is lifted onto a card surface. */
+/** Track with at most three segments; a card surface glides under the active one. */
 export function SegmentedControl<T extends string>({
   value,
   onChange,
@@ -20,12 +21,21 @@ export function SegmentedControl<T extends string>({
   size = "md",
   className,
 }: SegmentedControlProps<T>) {
+  const { listRef, markerRef } = useGlidingMarker<HTMLDivElement>(value);
+
   return (
     <div
+      ref={listRef}
       role="tablist"
       aria-label={label}
-      className={cn("flex rounded-[10px] bg-surface-sunken p-[3px]", className)}
+      className={cn("relative flex rounded-[10px] bg-surface-sunken p-[3px]", className)}
     >
+      <span
+        ref={markerRef}
+        data-marker=""
+        aria-hidden
+        className={cn(markerClass, "rounded-lg bg-surface-card shadow-segment dark:bg-control")}
+      />
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -34,14 +44,15 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="tab"
             aria-selected={active}
+            data-marker-active={active ? "" : undefined}
             aria-label={option.ariaLabel}
             title={option.ariaLabel}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-lg font-medium transition-colors",
+              "relative flex flex-1 items-center justify-center gap-1.5 rounded-lg font-medium",
               size === "lg" ? "h-[34px] text-[13.5px]" : "h-[30px] text-[13px]",
               active
-                ? "bg-surface-card font-semibold text-fg-strong shadow-segment dark:bg-control"
+                ? "font-semibold text-fg-strong"
                 : "text-fg-secondary hover:text-fg-strong"
             )}
           >
