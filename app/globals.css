@@ -47,6 +47,7 @@
   --color-fg-faint: var(--fg-faint);
 
   /* Surfaces and lines */
+  --color-canvas: var(--canvas);
   --color-surface-panel: var(--surface-panel);
   --color-surface-card: var(--surface-card);
   --color-surface-sunken: var(--surface-sunken);
@@ -99,7 +100,9 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 20px;
+  --radius-3xl: 24px;
 
+  --shadow-panel: var(--elevation-panel);
   --shadow-window: var(--elevation-window);
   --shadow-sheet: var(--elevation-sheet);
   --shadow-segment: var(--elevation-segment);
@@ -115,7 +118,7 @@
   --dur-slow: 280ms;
   --ease-smooth: cubic-bezier(0.2, 0, 0, 1);
   --press-scale: 0.98;
-  --pop-scale: 0.96;
+  --pop-scale: 0.94;
 
   --fg-strong: #101828;
   --fg-body: #344054;
@@ -123,11 +126,12 @@
   --fg-tertiary: #667085;
   --fg-faint: #98a2b3;
 
-  --surface-panel: #fafbfc;
+  --canvas: #eef1f7;
+  --surface-panel: #f7f8fb;
   --surface-card: #ffffff;
   --surface-sunken: #f2f4f7;
   --surface-cell: #ffffff;
-  --surface-weekend: #fbfbfc;
+  --surface-weekend: #f9fafc;
   --surface-today: #f7faff;
   --line: #e4e7ec;
   --line-subtle: #f2f4f7;
@@ -166,6 +170,7 @@
   --dock-line: rgb(255 255 255 / 0.14);
   --dock-ink: #e4e7ec;
 
+  --elevation-panel: 0 1px 2px rgb(16 24 40 / 0.05), 0 8px 28px -10px rgb(16 24 40 / 0.14);
   --elevation-window: 0 2px 4px rgb(16 24 40 / 0.04), 0 20px 48px -12px rgb(16 24 40 / 0.2);
   --elevation-sheet: 0 -1px 3px rgb(16 24 40 / 0.05), 0 -16px 44px -12px rgb(16 24 40 / 0.22);
   --elevation-segment: 0 1px 2px rgb(16 24 40 / 0.08);
@@ -220,11 +225,12 @@
   --fg-tertiary: #98a2b3;
   --fg-faint: #667085;
 
+  --canvas: #070b14;
   --surface-panel: #0e141f;
   --surface-card: #141b28;
   --surface-sunken: #1b2333;
-  --surface-cell: #121926;
-  --surface-weekend: #0e141f;
+  --surface-cell: #141b28;
+  --surface-weekend: #111723;
   --surface-today: #13203a;
   --line: #1e2637;
   --line-subtle: #1a2130;
@@ -263,6 +269,7 @@
   --dock-line: #29334a;
   --dock-ink: #e4e7ec;
 
+  --elevation-panel: inset 0 0 0 1px rgb(255 255 255 / 0.05), 0 12px 30px -12px rgb(0 0 0 / 0.8);
   --elevation-window: 0 2px 4px rgb(0 0 0 / 0.3), 0 20px 48px -12px rgb(0 0 0 / 0.6);
   --elevation-sheet: 0 -1px 3px rgb(0 0 0 / 0.3), 0 -16px 44px -12px rgb(0 0 0 / 0.6);
   --elevation-segment: 0 1px 2px rgb(0 0 0 / 0.3);
@@ -316,7 +323,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-canvas text-foreground font-sans antialiased;
     font-feature-settings: "tnum" 1;
   }
   :focus-visible {
@@ -492,6 +499,10 @@ button[aria-busy="true"]::after {
     animation-duration: 0s !important;
     transition-duration: 0s !important;
   }
+  .rise,
+  .stagger > * {
+    animation: none;
+  }
 }
 
 /* Menus and popovers share one soft shadow and corner */
@@ -547,6 +558,54 @@ button[aria-busy="true"]::after {
 }
 
 /* Uppercase section label from the design system */
+/* The floating card every screen is built from; it sits on bg-canvas */
+@utility panel-card {
+  background-color: var(--surface-card);
+  border-radius: 22px;
+  box-shadow: var(--elevation-panel);
+}
+
+/* Controls that sit on the canvas instead of on a card need stronger tones */
+@utility on-canvas {
+  --surface-sunken: #e1e6f0;
+  --surface-panel: #ffffff;
+  --line: #dde3ed;
+  &:is(.dark *) {
+    --surface-sunken: #141b28;
+    --surface-panel: #1b2333;
+    --line: #1e2637;
+  }
+}
+
+/* Cards and rows come in one after another; --rise is the position in line */
+@utility rise {
+  animation: rise 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--rise, 0) * 55ms) backwards;
+}
+/* Direct children rise in turn, the tail together */
+@utility stagger {
+  & > * {
+    animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  & > :nth-child(2) {
+    animation-delay: 45ms;
+  }
+  & > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+  & > :nth-child(4) {
+    animation-delay: 135ms;
+  }
+  & > :nth-child(n + 5) {
+    animation-delay: 180ms;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
 @utility eyebrow {
   font-size: 11.5px;
   font-weight: 600;

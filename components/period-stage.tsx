@@ -63,7 +63,7 @@ export class PeriodStage extends Component<PeriodStageProps> {
       <div
         ref={this.stage}
         data-slot="calendar-surface"
-        className={cn("flex flex-col overflow-x-clip", this.props.className)}
+        className={cn("flex flex-col overflow-clip", this.props.className)}
       >
         {this.props.children}
       </div>

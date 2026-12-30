@@ -8,7 +8,7 @@ export default async function SystemUnavailablePage() {
   const t = await getTranslations();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-canvas">
       <AuthHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-10 sm:p-10">
         <EmptyStateBlock

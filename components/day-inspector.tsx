@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { formatLongDate } from "@/lib/date-utils";
+import { formatDateToLocal, formatLongDate } from "@/lib/date-utils";
 import { format, getISOWeek, isToday, isTomorrow, isYesterday } from "date-fns";
 import { ArrowUpRight, List, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -88,8 +88,8 @@ export function DayInspector({
   const monthName = format(currentDate, "LLLL", { locale: getDateLocale(locale) });
 
   return (
-    <aside className="flex w-[344px] shrink-0 flex-col border-l border-line bg-surface-panel">
-      <div className="border-b border-line px-[18px] pb-3.5 pt-4">
+    <aside className="flex w-[352px] shrink-0 flex-col gap-3 px-4 pb-4 pl-3.5 pt-1">
+      <div className="panel-card rise px-[18px] pb-4 pt-[18px] [--rise:1]">
         <div className="flex items-start justify-between gap-2.5">
           <div className="min-w-0">
             <div
@@ -100,7 +100,7 @@ export function DayInspector({
             >
               {labels.eyebrow}
             </div>
-            <h2 className="mt-[3px] truncate text-[19px] font-semibold tracking-[-0.01em] text-fg-strong">
+            <h2 className="mt-[3px] truncate text-[22px] font-bold tracking-[-0.025em] text-fg-strong">
               {labels.short}
             </h2>
           </div>
@@ -108,7 +108,7 @@ export function DayInspector({
             <Button
               size="sm"
               onClick={actions.onAddShift}
-              className="h-[30px] gap-1.5 rounded-lg px-[11px] text-[13px] font-semibold"
+              className="h-9 gap-1.5 rounded-lg px-3 text-[13px] font-semibold"
             >
               <Plus className="size-[15px]" />
               {t("calendarView.shift")}
@@ -122,44 +122,50 @@ export function DayInspector({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-[18px] py-3.5">
-        {dayShifts.map((shift) => (
-          <ShiftDetailRow
-            key={shift.id}
-            shift={shift}
-            canEdit={canEditShift(shift)}
-            canDelete={canDeleteShift(shift)}
-            actions="menu"
-            onEdit={actions.onEditShift}
-            onDelete={actions.onDeleteShift}
-          />
-        ))}
-        {dayNotes.map((note) => (
-          <NoteDetailCard
-            key={note.id}
-            note={note}
-            onOpen={canAddNote ? actions.onOpenNote : undefined}
-          />
-        ))}
-        {dayShifts.length === 0 && dayNotes.length === 0 && (
-          <p className="px-1 py-2 text-[13px] text-fg-tertiary">
-            {t("calendarView.dayEmpty")}
-          </p>
-        )}
-        {canAddNote && (
-          <button
-            type="button"
-            onClick={actions.onAddNote}
-            className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-control p-2.5 text-[13px] font-medium text-fg-secondary transition-colors hover:bg-surface-card"
-          >
-            <Plus className="size-[15px]" />
-            {t("calendarView.addNoteOrEvent")}
-          </button>
-        )}
+      <div className="panel-card rise flex min-h-0 flex-1 flex-col overflow-hidden [--rise:2]">
+        <div
+          key={formatDateToLocal(selectedDay)}
+          data-panel-scroll=""
+          className="stagger flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3.5 py-3.5"
+        >
+          {dayShifts.map((shift) => (
+            <ShiftDetailRow
+              key={shift.id}
+              shift={shift}
+              canEdit={canEditShift(shift)}
+              canDelete={canDeleteShift(shift)}
+              actions="menu"
+              onEdit={actions.onEditShift}
+              onDelete={actions.onDeleteShift}
+            />
+          ))}
+          {dayNotes.map((note) => (
+            <NoteDetailCard
+              key={note.id}
+              note={note}
+              onOpen={canAddNote ? actions.onOpenNote : undefined}
+            />
+          ))}
+          {dayShifts.length === 0 && dayNotes.length === 0 && (
+            <p className="px-1 py-2 text-[13px] text-fg-tertiary">
+              {t("calendarView.dayEmpty")}
+            </p>
+          )}
+          {canAddNote && (
+            <button
+              type="button"
+              onClick={actions.onAddNote}
+              className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-control p-2.5 text-[13px] font-medium text-fg-secondary transition-colors hover:bg-surface-panel"
+            >
+              <Plus className="size-[15px]" />
+              {t("calendarView.addNoteOrEvent")}
+            </button>
+          )}
+        </div>
       </div>
 
       {(canViewStats || actions.onShowList) && (
-        <div className="border-t border-line px-[18px] py-3.5">
+        <div className="panel-card rise px-[18px] py-4 [--rise:3]">
           <div className={cn("flex items-center justify-between", canViewStats && "mb-2.5")}>
             <span className="eyebrow">
               {canViewStats

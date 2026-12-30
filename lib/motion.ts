@@ -27,6 +27,7 @@ export function takeGhost(element: HTMLElement): HTMLElement | null {
     width: `${box.width}px`,
     height: `${Math.max(0, Math.min(box.bottom, frame.bottom) - top)}px`,
     overflow: "hidden",
+    borderRadius: getComputedStyle(element).borderRadius,
     pointerEvents: "none",
   });
 
@@ -38,6 +39,9 @@ export function takeGhost(element: HTMLElement): HTMLElement | null {
     top: `${box.top - top}px`,
     width: `${box.width}px`,
     height: `${box.height}px`,
+    margin: "0",
+    borderRadius: "0",
+    animation: "none",
   });
   // A copied entrance would play a second time
   copy.querySelectorAll<HTMLElement>("[data-motion]").forEach((node) => delete node.dataset.motion);
@@ -62,7 +66,7 @@ export function dissolve(element: HTMLElement | null): void {
   const ghost = element && !prefersReducedMotion() ? takeGhost(element) : null;
   if (!element || !ghost) return;
 
-  ghost.style.background = "var(--background)";
+  ghost.style.background = "var(--surface-card)";
   showGhost(element, ghost);
 
   // Clones start scrolled to the top

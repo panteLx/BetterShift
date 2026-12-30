@@ -41,7 +41,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-background lg:flex-row">
+    <div className="flex min-h-dvh flex-col bg-canvas lg:flex-row">
       <header
         className={cn(
           "flex h-14 shrink-0 items-center px-4 lg:hidden",
@@ -62,20 +62,22 @@ export function AuthShell({
         <InstanceFacts />
       </aside>
 
-      <main className="flex flex-1 justify-center px-4 py-8 sm:py-12 lg:items-center lg:p-9">
-        <div className="flex w-full max-w-[380px] flex-col gap-[18px]">
+      <main className="flex flex-1 justify-center px-4 py-6 sm:py-12 lg:items-center lg:p-9">
+        <div className="flex w-full max-w-[448px] flex-col gap-4">
           <AnnouncementBanners placement="auth" />
-          <div>
-            <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-fg-strong">
-              {title}
-            </h1>
-            {description && (
-              <p className="mt-1 text-[14px] text-fg-secondary">
-                {description}
-              </p>
-            )}
+          <div className="panel-card rise flex flex-col gap-[18px] rounded-3xl p-6 sm:p-9">
+            <div>
+              <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-fg-strong">
+                {title}
+              </h1>
+              {description && (
+                <p className="mt-1 text-[14px] text-fg-secondary">
+                  {description}
+                </p>
+              )}
+            </div>
+            {children}
           </div>
-          {children}
         </div>
       </main>
     </div>

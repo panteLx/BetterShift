@@ -87,7 +87,7 @@ export function MobileDayFooter({
     : null;
 
   return (
-    <div className="flex items-center gap-2.5 border-t border-line bg-surface-panel px-3.5 pb-[max(9px,env(safe-area-inset-bottom))] pt-[9px]">
+    <div className="flex items-center gap-2.5 px-3.5 pb-[max(9px,env(safe-area-inset-bottom))] pt-[9px]">
       {list ? (
         <>
           <button
@@ -255,7 +255,7 @@ export function MobileDaySheet({
     >
       <DrawerContent
         style={{ height: tall }}
-        className="rounded-t-2xl border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-none data-[vaul-drawer-direction=bottom]:rounded-t-2xl"
+        className="rounded-t-3xl border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-none data-[vaul-drawer-direction=bottom]:rounded-t-3xl"
       >
         <div
           style={{ height: expanded ? tall : low }}
@@ -409,7 +409,7 @@ export function MobileStatsSheet({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="rounded-t-2xl border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-[92dvh] data-[vaul-drawer-direction=bottom]:rounded-t-2xl">
+      <DrawerContent className="rounded-t-3xl border-line bg-background shadow-sheet dark:bg-surface-panel [&>div:first-child]:hidden data-[vaul-drawer-direction=bottom]:max-h-[92dvh] data-[vaul-drawer-direction=bottom]:rounded-t-3xl">
         <div className="flex justify-center pb-1 pt-2">
           <span className="h-1 w-[34px] rounded-full bg-control" />
         </div>

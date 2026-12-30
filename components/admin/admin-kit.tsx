@@ -35,16 +35,16 @@ export function AdminPageHeader({
   const t = useTranslations();
   const desktop = useMediaQuery(DESKTOP_QUERY, true);
   return (
-    <div className="sticky top-0 z-20 -mx-4 flex items-center gap-2.5 border-b border-line bg-background px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] lg:static lg:mx-0 lg:flex-wrap lg:items-end lg:justify-between lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0">
+    <div className="sticky top-0 z-20 -mx-4 flex items-center gap-2.5 on-canvas bg-canvas px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] lg:static lg:mx-0 lg:flex-wrap lg:items-end lg:justify-between lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0">
       <Link
         href="/"
         aria-label={t("admin.backToApp")}
-        className="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-line text-fg-secondary lg:hidden"
+        className="flex size-[34px] shrink-0 items-center justify-center rounded-md border border-line bg-surface-card text-fg-secondary lg:hidden"
       >
         <ArrowLeft className="size-[17px]" />
       </Link>
       <div className="min-w-0 flex-1 lg:flex-none">
-        <h1 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-fg-strong lg:text-[21px]">{title}</h1>
+        <h1 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-fg-strong lg:text-[26px] lg:font-bold lg:tracking-[-0.03em]">{title}</h1>
         {subtitle && (
           <p className="truncate text-[11.5px] text-fg-tertiary lg:mt-1 lg:text-[13.5px] lg:text-fg-secondary">
             {subtitle}
@@ -80,7 +80,7 @@ export function AdminSearch({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-[38px] rounded-md pl-9 text-[13.5px]"
+        className="h-[38px] rounded-md bg-surface-card pl-9 text-[13.5px] dark:bg-surface-card"
       />
     </div>
   );
@@ -97,7 +97,7 @@ export function AdminTableCard({
   className?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden rounded-lg border border-line bg-surface-card", className)}>
+    <div className={cn("panel-card rise overflow-hidden", className)}>
       {children}
       {footer && (
         <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-panel px-4 py-3 text-[12.5px] text-fg-secondary">
@@ -169,8 +169,8 @@ export function AdminMobileCard({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-lg border border-line px-3.5 py-3 text-left lg:hidden",
-        muted ? "bg-surface-panel" : "bg-surface-card"
+        "flex w-full flex-col gap-2 panel-card px-4 py-3.5 text-left lg:hidden",
+        muted && "bg-surface-panel"
       )}
     >
       {children}

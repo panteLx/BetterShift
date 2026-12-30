@@ -74,7 +74,7 @@ export default function AdminAnnouncementsPage() {
       />
 
       {announcements.length === 0 ? (
-        <div className="rounded-lg border border-line bg-surface-card px-4 py-8 text-center">
+        <div className="panel-card px-4 py-8 text-center">
           <p className="text-[14px] font-semibold text-fg-strong">
             {t("admin.announcements.empty")}
           </p>

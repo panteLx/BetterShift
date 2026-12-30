@@ -229,7 +229,7 @@ export function ActivitySection() {
   );
 
   const renderTable = () => (
-    <div className="overflow-hidden rounded-lg border border-line bg-surface-card">
+    <div className="overflow-hidden rounded-xl border border-line bg-surface-card">
       <div className="overflow-x-auto">
         <table className="w-full text-left">
           <thead className="bg-surface-panel">

@@ -605,8 +605,8 @@ export function MonthGrid({
       <div
         className={cn(
           "grid grid-cols-7",
-          phone ? "px-1 pb-[5px]" : "border-b border-line",
-          desktop && "px-[18px] pt-3.5",
+          phone ? "px-1 pb-[5px]" : "",
+          desktop && "px-3.5 pt-4",
           variant === "compare" && "px-4 pt-3"
         )}
       >
@@ -642,7 +642,7 @@ export function MonthGrid({
           phone
             ? "auto-rows-[minmax(84px,1fr)] gap-y-[2px] px-1"
             : "min-h-0 auto-rows-[minmax(0,1fr)] gap-px bg-line-grid",
-          desktop && "mx-[18px]",
+          desktop && "mx-3.5",
           variant === "compare" && "mx-4"
         )}
       >
@@ -680,7 +680,7 @@ export function MonthGrid({
                   : cn(
                       weekend ? "bg-surface-weekend" : "bg-surface-cell",
                       "hover:bg-surface-panel",
-                      selected && "shadow-[inset_0_0_0_1.5px_var(--brand-dot)]"
+                      selected && "rounded-md shadow-[inset_0_0_0_2px_var(--brand-dot)]"
                     ),
                 desktop && "gap-[3px] px-2 py-[7px]",
                 variant === "compare" && "px-[9px] py-2",

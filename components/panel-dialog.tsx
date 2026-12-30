@@ -174,8 +174,8 @@ export function PanelDialog({
       <div className="min-w-0 flex-1">
         <TitleEl
           className={cn(
-            "font-semibold leading-tight tracking-[-0.01em] text-fg-strong",
-            desktop ? "text-[19px]" : "text-[17px]"
+            "font-bold leading-tight tracking-[-0.025em] text-fg-strong",
+            desktop ? "text-[22px]" : "text-[20px]"
           )}
         >
           {title}
@@ -196,7 +196,7 @@ export function PanelDialog({
         <DialogContent
           showCloseButton={false}
           className={cn(
-            "flex max-h-[min(860px,calc(100dvh-48px))] flex-col gap-0 overflow-hidden rounded-2xl border-control p-0 shadow-window",
+            "flex max-h-[min(860px,calc(100dvh-48px))] flex-col gap-0 overflow-hidden rounded-3xl border-transparent p-0 dark:border-line shadow-window",
             WIDTHS[width]
           )}
           style={fixedHeight ? { height: fixedHeight } : undefined}
@@ -214,7 +214,7 @@ export function PanelDialog({
     // pins the sheet to the visible area instead.
     <Drawer open={open} onOpenChange={onOpenChange} repositionInputs={false}>
       <DrawerContent
-        className="rounded-t-2xl border-line bg-background shadow-sheet data-[vaul-drawer-direction=bottom]:max-h-[calc(100dvh-12px)] data-[vaul-drawer-direction=bottom]:rounded-t-2xl dark:bg-surface-panel [&>div:first-child]:hidden"
+        className="rounded-t-3xl border-line bg-background shadow-sheet data-[vaul-drawer-direction=bottom]:max-h-[calc(100dvh-12px)] data-[vaul-drawer-direction=bottom]:rounded-t-3xl dark:bg-surface-panel [&>div:first-child]:hidden"
         style={
           keyboard
             ? {

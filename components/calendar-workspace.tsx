@@ -340,16 +340,16 @@ export function CalendarWorkspace({
 
   if (desktop) {
     return (
-      <div className="flex h-dvh flex-col bg-background">
+      <div className="flex h-dvh flex-col bg-canvas">
         {header}
         <div className="flex min-h-0 flex-1">
-          <main className="relative flex min-w-0 flex-1 flex-col overflow-x-clip pb-[18px]">
-            <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-[18px] pt-3.5" />
-            {hasBanner && <div className="flex flex-col gap-2 px-[18px] pt-3.5">{banners}</div>}
+          <main className="relative flex min-w-0 flex-1 flex-col overflow-x-clip pb-4 pl-4 pt-1">
+            <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="pb-3" />
+            {hasBanner && <div className="flex flex-col gap-2 pb-3">{banners}</div>}
             <PeriodStage
               {...stage}
               className={cn(
-                "min-h-0 flex-1",
+                "panel-card rise min-h-0 flex-1 pb-2.5",
                 !isOnline && "opacity-60"
               )}
             >
@@ -374,7 +374,7 @@ export function CalendarWorkspace({
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div className="flex h-dvh flex-col bg-canvas">
       {header}
       {/* In list mode the list brings its own scroller, so <main> must not scroll too */}
       <main
@@ -385,8 +385,13 @@ export function CalendarWorkspace({
       >
         <AnnouncementBanners placement="dashboard" calendarId={calendarId} className="px-3 pt-3" />
         {hasBanner && <div className="flex flex-col gap-2 px-3 pt-3">{banners}</div>}
-        <div className="flex items-center gap-2 px-3.5 pb-[9px] pt-3">
-          <h1 className="min-w-0 flex-1 truncate text-[19px] font-semibold tracking-[-0.015em] text-fg-strong">
+        <div className="on-canvas flex items-center gap-2 px-3.5 pb-3 pt-2">
+          <h1
+            className={cn(
+              "min-w-0 flex-1 truncate font-bold tracking-[-0.03em] text-fg-strong",
+              step === "week" ? "text-[17px]" : "text-[clamp(16px,calc(10vw_-_19.5px),21px)]"
+            )}
+          >
             {formatPeriodCaption(currentDate, step, locale, { compact: true })}
           </h1>
           <ViewModeSwitcher value={viewMode} onChange={onViewModeChange} variant="icon" />
@@ -407,7 +412,7 @@ export function CalendarWorkspace({
         <PeriodStage
           {...stage}
           className={cn(
-            "flex-1 pb-1",
+            "panel-card rise mx-2 mb-2.5 flex-1 pb-1.5 pt-3",
             viewMode === "list" && "min-h-0",
             !isOnline && "opacity-60"
           )}
@@ -415,7 +420,7 @@ export function CalendarWorkspace({
           {surface}
         </PeriodStage>
       </main>
-      <div className="shrink-0">
+      <div className="relative z-10 shrink-0 divide-y divide-line-subtle rounded-t-3xl bg-surface-card shadow-panel">
         {stampingEnabled && rangeMode && selectedPresetIds.length > 0 && renderRangeBar("phone")}
         {stampingEnabled && (
           <MobilePresetBar

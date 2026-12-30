@@ -345,7 +345,7 @@ export function StampDock({
     <div
       role="toolbar"
       aria-label={t("calendarView.stamp")}
-      className="absolute bottom-5 left-1/2 z-20 flex max-w-[calc(100%-36px)] -translate-x-1/2 items-center gap-1.5 rounded-xl border border-transparent bg-dock p-1.5 shadow-dock dark:border-dock-line"
+      className="rise absolute bottom-7 left-1/2 z-20 flex max-w-[calc(100%-36px)] -translate-x-1/2 [--rise:5] items-center gap-1.5 rounded-xl border border-transparent bg-dock p-1.5 shadow-dock dark:border-dock-line"
     >
       <span className="shrink-0 pl-2 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-faint dark:text-fg-tertiary">
         {t("calendarView.stamp")}
@@ -473,7 +473,7 @@ export function MobilePresetBar({
   if (moreOpen && secondary.length === 0) setMoreOpen(false);
 
   return (
-    <div className="border-t border-line bg-surface-panel">
+    <div>
       {moreOpen && (
         <div className="px-3 pt-2.5">
           <div className="rounded-md border border-line bg-surface-card p-1">

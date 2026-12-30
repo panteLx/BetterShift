@@ -139,7 +139,7 @@ export function WeekGrid({
       onTouchEnd={swipeHandlers?.onTouchEnd}
       className={cn(
         desktop
-          ? "mx-[18px] mt-3.5 grid min-h-0 flex-1 grid-cols-7 gap-px border-y border-line bg-line-grid"
+          ? "mx-3.5 mt-3 grid min-h-0 flex-1 grid-cols-7 gap-px bg-line-grid"
           : "flex flex-col px-2"
       )}
     >
@@ -179,11 +179,11 @@ export function WeekGrid({
                     "flex min-h-0 flex-col items-stretch gap-[3px] overflow-y-auto px-2 pb-16",
                     weekend ? "bg-surface-weekend" : "bg-surface-cell",
                     "hover:bg-surface-panel",
-                    selected && "shadow-[inset_0_0_0_1.5px_var(--brand-dot)]"
+                    selected && "rounded-md shadow-[inset_0_0_0_2px_var(--brand-dot)]"
                   )
                 : cn(
                     "flex items-start gap-3 rounded-md px-1.5 py-2.5",
-                    selected && "bg-cell-selected"
+                    selected && "bg-brand-soft"
                   ),
               highlighted && "day-highlight",
               inRange && "bg-brand-soft hover:bg-brand-soft",

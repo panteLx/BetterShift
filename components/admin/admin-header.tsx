@@ -15,7 +15,7 @@ export function AdminHeader() {
   const current = sections.find((section) => isActiveSection(pathname, section.href));
 
   return (
-    <header className="hidden h-14 shrink-0 items-center gap-2.5 border-b border-line bg-background px-[18px] lg:flex">
+    <header className="on-canvas hidden h-14 shrink-0 items-center gap-2.5 bg-canvas px-5 lg:flex">
       <nav aria-label={t("adminShell.breadcrumb")} className="flex min-w-0 flex-1 items-center gap-2.5">
         <Link href="/admin" className="text-[13.5px] text-fg-tertiary transition-colors hover:text-fg-body">
           {t("admin.title")}

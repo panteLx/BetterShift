@@ -22,7 +22,7 @@ export function AuthHeader({ showUserMenu = false }: AuthHeaderProps) {
   const t = useTranslations();
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-background px-4 lg:px-[18px]">
+    <header className="on-canvas sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 bg-canvas px-4">
       <Link href="/" className="flex min-w-0 items-center gap-3">
         <span className="flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-brand">
           <CalendarDays className="size-[15px] text-white" />

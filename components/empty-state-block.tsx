@@ -23,17 +23,17 @@ export function EmptyStateBlock({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex w-full max-w-[520px] flex-col items-center gap-4 text-center">
+    <div className="panel-card rise flex w-full max-w-[520px] flex-col items-center gap-4 rounded-3xl px-6 py-10 text-center sm:px-10 sm:py-12">
       <div
         className={cn(
-          "flex size-[52px] items-center justify-center rounded-xl",
+          "flex size-[60px] items-center justify-center rounded-2xl",
           TONES[tone]
         )}
       >
         <Icon className="size-6" />
       </div>
       <div>
-        <h1 className="text-[21px] font-semibold leading-tight tracking-[-0.02em] text-fg-strong">
+        <h1 className="text-[24px] font-bold leading-tight tracking-[-0.02em] text-fg-strong">
           {title}
         </h1>
         <p className="mt-[7px] text-pretty text-[14.5px] leading-[1.6] text-fg-secondary">
